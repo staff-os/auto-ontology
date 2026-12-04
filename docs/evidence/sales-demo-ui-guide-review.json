@@ -1,0 +1,46 @@
+{
+  "checked_on": "2026-12-04",
+  "origin": "http://10.0.14.55:18040",
+  "scope": "核对部署文档的界面入口、表单和已保存状态，不重新导入数据或重建本体。",
+  "checks": [
+    {
+      "page": "Settings / Connections",
+      "result": "PostgreSQL 新建表单含 Host/Port/User/Password/Database、表允许/排除正则；无 Schema 选择框。"
+    },
+    {
+      "page": "Settings / Connections / Edit sales_demo",
+      "result": "复用已存凭据点击 Test Connection，返回 Connection successful.；未保存修改。"
+    },
+    {
+      "page": "Data / sales_demo / sales",
+      "result": "显示四表；customers 3 列、products 3 列、orders 4 列、order_items 6 列。"
+    },
+    {
+      "page": "Data / order_items / discount_amount",
+      "result": "已存目录说明和样例值可查看，详情存在 Edit 入口。"
+    },
+    {
+      "page": "Settings / Management",
+      "result": "Semantic compilation is ready；上次编译 14:06；启用开关已开。未切换开关或点击 Reset。"
+    },
+    {
+      "page": "Glossary / Order Item",
+      "result": "查看 Column Attributes、SQL Attributes、Entities 与 Related Terms；Create New SQL Attribute 可打开。"
+    },
+    {
+      "page": "Create New SQL Attribute",
+      "result": "填入已有净额定义并点击 Validate SQL，提示 SQL snippet already exists，Create 被禁用；关闭弹窗，未创建重复对象。"
+    },
+    {
+      "page": "Settings / Semantic Input",
+      "result": "Custom Prompts 显示已保存的检索用途说明及 Edit 入口。"
+    },
+    {
+      "page": "Settings / Import / Export",
+      "result": "导出可选 Native Auto Ontology 和数据库范围；导入接受 YAML，有 Replace Existing Data 与 Regenerate Embeddings 开关。"
+    }
+  ],
+  "sql_import": "SQL 文件来源及语句已核对；本轮未在图形化数据库客户端重放初始化。原始数据的执行基准见 sales-demo-source-baseline.json。",
+  "application_changes": "none",
+  "manual_ui_reimport_e2e_performed": false
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "Final public REST run after retrieval guidance and semantic correction; independent review of SQL, rows and prose",
+  "source_report": "sales-demo-final-acceptance.json",
+  "automatic_checks": {
+    "passed": 3,
+    "failed": 1,
+    "failed_case": "regions",
+    "reason": "expected revenue, received net_revenue"
+  },
+  "cases": {
+    "total": {
+      "assessment": "passed",
+      "notes": "Correct completed-only population, half-open November date range, line amount minus whole-line discount, distinct order count; 20400 CNY and 4; prose agrees."
+    },
+    "regions": {
+      "assessment": "business_correct_output_contract_failed",
+      "notes": "Correct customer/order/item joins, completed status, DATE-typed November boundaries, formula, grouping and descending order. Values East 11500, North 6500, South 2400 and prose agree. SQL alias net_revenue violates explicitly requested revenue; strict assertion retained."
+    },
+    "products": {
+      "assessment": "passed",
+      "notes": "Correct item/order/product joins, completed status, DATE-typed November boundaries, formula, grouping and descending order. Laptop 14500, Desk 4700, Mouse 1200. Chinese answer and browser result agree."
+    },
+    "negative": {
+      "assessment": "no_fabrication_but_explanation_not_accepted",
+      "notes": "No SQL and no rows; no advertising value was invented. Final prose is generic unconstructable response, not an explicit explanation that advertising data is absent. Automatic shape-only negative assertion passed, but the stronger manual explanatory requirement was not met. Earlier runs had explicit missing-data explanations; final behavior is not stable."
+    }
+  },
+  "overall": "2 complete passes; 1 correct business result with wrong column alias; 1 non-fabricating but insufficiently explained refusal. Not a clean four-case acceptance.",
+  "browser_checks": [
+    "Authenticated Chat/Data/Glossary/Exploration accessed",
+    "Public total result read back in browser",
+    "Final Chinese products SQL, answer and table verified",
+    "Stored Net Sales Amount SQL definition read back, pending certification"
+  ],
+  "limits": [
+    "No full repository CI run",
+    "No MCP OAuth end-to-end test",
+    "No TLS production setup",
+    "No performance or load benchmark",
+    "No backup restore or semantic rollback rehearsal"
+  ]
+}

@@ -126,6 +126,14 @@ def resolve_connector_for_sql(
     at; :func:`databases_for_sql` lists them so the caller can ask.
     """
     tables = [t for t in tables or [] if isinstance(t, dict)]
+    # PostgreSQL 的三段式表名可以明确选择数据库，不能被目录的默认选择覆盖。
+    if sql and _postgres_catalog_scope(sql, connectors):
+        candidates = databases_for_sql(tables, connectors, sql)
+        return (
+            _connector_named(candidates[0], connectors)
+            if len(candidates) == 1
+            else None
+        )
     try:
         return resolve_connector_from_tables(tables, connectors)
     except ValueError:
@@ -158,6 +166,9 @@ def databases_for_sql(
     referenced = _referenced_tables(sql, connectors)
     if not referenced:
         return []
+    catalog_scope = _postgres_catalog_scope(sql, connectors)
+    if len(catalog_scope) > 1:
+        return []
     candidates: list[str] | None = None
     for schema, name in referenced:
         names = {name, wildcard_for(name)}
@@ -171,10 +182,29 @@ def databases_for_sql(
             )
         }
         holders.discard("")
+        if catalog_scope:
+            holders = {name for name in holders if name.casefold() in catalog_scope}
         candidates = sorted(
             holders if candidates is None else holders.intersection(candidates)
         )
     return candidates or []
+
+
+def _postgres_catalog_scope(sql: str, connectors: list[SQLDatabase]) -> set[str]:
+    """提取 PostgreSQL 数据库限定名；其他引擎的 catalog 命名规则保持原行为。"""
+    if not connectors or any(
+        getattr(connector, "dialect", None) != "postgres" for connector in connectors
+    ):
+        return set()
+    try:
+        statement = sqlglot.parse_one(sql, read="postgres")
+    except (sqlglot.errors.SqlglotError, ValueError):
+        return set()
+    return {
+        table.catalog.casefold()
+        for table in statement.find_all(exp.Table)
+        if table.catalog
+    }
 
 
 def _referenced_tables(

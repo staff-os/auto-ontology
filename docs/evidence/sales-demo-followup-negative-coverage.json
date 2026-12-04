@@ -1,0 +1,26 @@
+{
+  "data": {
+    "coverage": 1.0,
+    "candidates": [
+      {
+        "label": "ColumnAttribute",
+        "attribute": "Order Date",
+        "term": "Order",
+        "id": "f12f7df7-1159-45f0-8406-c97605c6c211"
+      },
+      {
+        "label": "ColumnAttribute",
+        "attribute": "Discount Amount",
+        "term": "Order Item",
+        "id": "e13c3674-f004-4e81-9249-a1f06131677c"
+      },
+      {
+        "label": "ColumnAttribute",
+        "attribute": "Quantity",
+        "term": "Order Item",
+        "id": "5c0e7323-b667-4dae-90eb-b0b2e978b92b"
+      }
+    ],
+    "uncovered_entities": null
+  }
+}

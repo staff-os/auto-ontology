@@ -301,6 +301,9 @@ their own.
 Full pipeline detail, with tool-flow diagrams for generating an ontology and
 answering a question: [docs/architecture.md](./docs/architecture.md).
 
+中文源码解读与实测材料：[架构分析](./docs/architecture-analysis.zh-CN.md)、
+[部署与使用指南](./docs/deployment-and-usage.zh-CN.md)。
+
 ## Use it from your agent
 
 ### MCP server

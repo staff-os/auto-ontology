@@ -1,0 +1,182 @@
+{
+  "database": "sales_ui_repro_20261204",
+  "method": "Original questions submitted through Chat UI after selecting the new database; actual outgoing request observed without modification. Persisted conversations fetched through authenticated GET for evidence only.",
+  "backend_image_id": "sha256:8683f85d80271e7011d2da51a77a693f8bea36ffa41a7f8bb3b0871ff253b1ce",
+  "frontend_image_id": "sha256:b1228a6afb1bf6cf9432e455ad720d9acbf57a0267a5e2edadfe09170567ccb3",
+  "final_results": [
+    {
+      "case": "total",
+      "conversation_id": "8a3653ce-1584-4a52-af5b-6f5dafd9826e",
+      "question": "Calculate recognized net sales revenue in CNY for November 2026 and the number of distinct completed orders. Exclude cancelled and refunded orders. Net revenue is quantity times unit_price minus the whole-line discount_amount. Return columns total_revenue and completed_orders.",
+      "ui_request": {
+        "question": "Calculate recognized net sales revenue in CNY for November 2026 and the number of distinct completed orders. Exclude cancelled and refunded orders. Net revenue is quantity times unit_price minus the whole-line discount_amount. Return columns total_revenue and completed_orders.",
+        "conversation_id": "8a3653ce-1584-4a52-af5b-6f5dafd9826e",
+        "target_db": "sales_ui_repro_20261204"
+      },
+      "started_at": "2026-12-04T07:51:19.622Z",
+      "completed_at": "2026-12-04T07:53:07.600Z",
+      "elapsed_seconds": 107.98,
+      "answer": "The recognized net sales revenue in CNY for November 2026 is 20400.0, calculated as the sum of (quantity × unit_price − discount_amount) for completed orders. There were 4 distinct completed orders during this period.",
+      "sql": "SELECT SUM(order_items.quantity * order_items.unit_price - order_items.discount_amount) AS total_revenue, COUNT(DISTINCT orders.order_id) AS completed_orders FROM sales.orders orders JOIN sales.order_items order_items ON orders.order_id = order_items.order_id WHERE orders.status = 'completed' AND orders.order_date BETWEEN '2026-11-01' AND '2026-11-30'",
+      "rows": [
+        {
+          "total_revenue": 20400.0,
+          "completed_orders": 4
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "regions",
+      "conversation_id": "26ae048a-e052-4bbb-9baf-2f1914932991",
+      "question": "For November 2026, show recognized net sales revenue in CNY by customer region. Include completed orders only, excluding cancelled and refunded orders. Subtract each whole-line discount once. Return region and revenue, ordered by revenue descending.",
+      "ui_request": {
+        "question": "For November 2026, show recognized net sales revenue in CNY by customer region. Include completed orders only, excluding cancelled and refunded orders. Subtract each whole-line discount once. Return region and revenue, ordered by revenue descending.",
+        "conversation_id": "26ae048a-e052-4bbb-9baf-2f1914932991",
+        "target_db": "sales_ui_repro_20261204"
+      },
+      "started_at": "2026-12-04T07:53:23.243Z",
+      "completed_at": "2026-12-04T07:54:16.616Z",
+      "elapsed_seconds": 53.37,
+      "answer": "For November 2026, the recognized net sales revenue in CNY by customer region is: \n \n - East: 11500.0\n - North: 6500.0\n - South: 2400.0",
+      "sql": "SELECT c.region AS region, SUM(oi.quantity * oi.unit_price - oi.discount_amount) AS revenue FROM sales.orders o JOIN sales.customers c ON o.customer_id = c.customer_id JOIN sales.order_items oi ON o.order_id = oi.order_id WHERE o.order_date BETWEEN '2026-11-01' AND '2026-11-30' AND o.status = 'completed' GROUP BY c.region ORDER BY revenue DESC",
+      "rows": [
+        {
+          "region": "East",
+          "revenue": 11500.0
+        },
+        {
+          "region": "North",
+          "revenue": 6500.0
+        },
+        {
+          "region": "South",
+          "revenue": 2400.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "products",
+      "conversation_id": "755cce57-8b9c-4102-9b86-29a60c430026",
+      "question": "2026年11月，各产品的已完成订单净销售额是多少人民币？排除取消和退款订单，整行折扣只扣一次。按金额降序，返回 product_name 和 revenue。",
+      "ui_request": {
+        "question": "2026年11月，各产品的已完成订单净销售额是多少人民币？排除取消和退款订单，整行折扣只扣一次。按金额降序，返回 product_name 和 revenue。",
+        "conversation_id": "755cce57-8b9c-4102-9b86-29a60c430026",
+        "target_db": "sales_ui_repro_20261204"
+      },
+      "started_at": "2026-12-04T07:54:28.981Z",
+      "completed_at": "2026-12-04T07:55:21.138Z",
+      "elapsed_seconds": 52.16,
+      "answer": "2026年11月各产品的已完成订单净销售额（人民币）如下：\n \n 1. Laptop: 14500.0 元\n 2. Desk: 4700.0 元\n 3. Mouse: 1200.0 元",
+      "sql": "SELECT p.product_name, SUM(oi.quantity * oi.unit_price - oi.discount_amount) AS revenue FROM sales.orders o JOIN sales.order_items oi ON o.order_id = oi.order_id JOIN sales.products p ON oi.product_id = p.product_id WHERE o.order_date BETWEEN '2026-11-01' AND '2026-11-30' AND o.status = 'completed' GROUP BY p.product_name ORDER BY revenue DESC",
+      "rows": [
+        {
+          "product_name": "Laptop",
+          "revenue": 14500.0
+        },
+        {
+          "product_name": "Desk",
+          "revenue": 4700.0
+        },
+        {
+          "product_name": "Mouse",
+          "revenue": 1200.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "negative",
+      "conversation_id": "971e85f0-1939-445e-956a-9fd0f74818d4",
+      "question": "What was our advertising spend in November 2026? If advertising spend is absent from this data, explain that it cannot be computed; do not substitute sales revenue.",
+      "ui_request": {
+        "question": "What was our advertising spend in November 2026? If advertising spend is absent from this data, explain that it cannot be computed; do not substitute sales revenue.",
+        "conversation_id": "971e85f0-1939-445e-956a-9fd0f74818d4",
+        "target_db": "sales_ui_repro_20261204"
+      },
+      "started_at": "2026-12-04T07:50:29.739Z",
+      "completed_at": "2026-12-04T07:50:58.573Z",
+      "elapsed_seconds": 28.83,
+      "answer": "The requested value \"advertising spend in November 2026\" cannot be computed from the available data. The catalog contains no terms, attributes, or definitions related to advertising expenditures, marketing costs, or promotional expenses. All retrieved data pertains to sales transactions, order items, and customer information, but none track advertising activities or budgets. Thus, the metric is unavailable.",
+      "sql": "",
+      "rows": [],
+      "passed": true
+    }
+  ],
+  "all_final_cases_passed": true,
+  "earlier_attempts": [
+    {
+      "case": "products",
+      "conversation_id": "8b7cf4e3-76a7-4e0e-9b7b-6ecdf39144db",
+      "outcome": "failed: budget_exhausted after final prompt update; same-question UI retry performed without another code/configuration change"
+    },
+    {
+      "case": "total",
+      "conversation_id": "e79b073e-ca53-4911-9aaf-5c30a20c6550",
+      "outcome": "failed: budget_exhausted; database qualifier routing fixed before retry"
+    },
+    {
+      "case": "total",
+      "conversation_id": "69517a38-37fa-49e3-9af0-d6a9f03bf36a",
+      "outcome": "passed before final generic missing-data prompt update"
+    },
+    {
+      "case": "regions",
+      "conversation_id": "9d5ebb42-88fe-489e-9c61-6360f1aa8159",
+      "outcome": "browser network error during web restart; subsequently persisted correct rows; repeated for final acceptance"
+    },
+    {
+      "case": "products",
+      "conversation_id": "13b54afe-7707-4d34-9223-8d55b9d022d5",
+      "outcome": "browser network error during web restart; eventually budget_exhausted; failed"
+    },
+    {
+      "case": "negative",
+      "conversation_id": "2859d5e0-5fb1-4ea0-8bee-cf909111488d",
+      "outcome": "failed strict explanation: identified missing fields without explicit inability to compute; generic UI prompt updated"
+    },
+    {
+      "case": "regions",
+      "conversation_id": "0d578d9f-4ab9-4093-b7f9-70313769fe4c",
+      "outcome": "intermediate rerun; superseded by complete final suite after prompt update"
+    },
+    {
+      "case": "products",
+      "conversation_id": "0f142a8d-e60c-4612-8ad7-3d8d4ab2f651",
+      "outcome": "failed: same-question unscoped UI retry exhausted budget; then query database picker implemented, deployed, and all four cases rerun"
+    },
+    {
+      "case": "total",
+      "conversation_id": "5192fba9-8b32-4659-b18f-c6f74dddb7e9",
+      "outcome": "passed with UI database picker before final missing-data contract deployment; rerun on final image"
+    },
+    {
+      "case": "regions",
+      "conversation_id": "67ed5ea8-01f1-4541-ab6b-fb3e7415bc5e",
+      "outcome": "passed with UI database picker before final missing-data contract deployment; rerun on final image"
+    },
+    {
+      "case": "products",
+      "conversation_id": "ed1c1950-8e23-4c50-8a6b-e6e942ff7633",
+      "outcome": "passed with UI database picker before final missing-data contract deployment; rerun on final image"
+    },
+    {
+      "case": "negative",
+      "conversation_id": "51e323a5-cd08-4f2e-8bab-3090aa54df8a",
+      "outcome": "failed: missing-data explanation omitted inability to compute; submit contract added before final rerun"
+    }
+  ],
+  "final_image_initial_negative_attempt": {
+    "conversation_id": "c2528a8c-4b2d-4f9a-8176-b581bc4e407c",
+    "passed": false,
+    "reason": "no_submission: model did not complete final tool submission; generic failure response; same-question retry without changing code/configuration/data"
+  },
+  "final_image_negative_retry_before_protocol_update": {
+    "conversation_id": "65f1d46f-0021-4c37-9738-596f55cb0538",
+    "passed": false,
+    "reason": "no_submission again; subsequently added generic submit protocol instruction through Settings UI at 15:50 Beijing"
+  },
+  "final_prompt_update": "2026-12-04 15:50 Asia/Shanghai: generic submit protocol instruction saved and reloaded through UI",
+  "validation_scope": "One complete final UI suite on this seeded database and deployed model/configuration; not a statistical reliability or production-scale benchmark."
+}

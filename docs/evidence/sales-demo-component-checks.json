@@ -1,0 +1,47 @@
+{
+  "scope": "2026-12-04 sales demo validation",
+  "source_commit": "a397a691000819ffd86457d9a09d1ee8c3ee7291",
+  "patch": "Positive EMBED_DIMENSIONS (default 2048) and positive finite EMBED_INTERACTIVE_TIMEOUT_S (default 60)",
+  "vdb_tests": {
+    "result": "27 passed",
+    "duration_seconds": 92.79,
+    "database": "dedicated ontology-demo-postgres via SSH tunnel",
+    "scope": "auto_ontology/vdb/tests",
+    "environment": "temporary uv environment with selected dependencies, not full repository suite"
+  },
+  "model_protocol": {
+    "model": "qwen3-30b-a3b",
+    "plain_response": "OK",
+    "structured_output": {
+      "word": "ready"
+    },
+    "tool_call": {
+      "name": "lookup",
+      "args": {
+        "query": "Order"
+      }
+    }
+  },
+  "embedding_roundtrip": {
+    "model": "bge-m3",
+    "rows": 2,
+    "dimensions": 1024,
+    "result": "passed"
+  },
+  "source_permissions": {
+    "reader": "ontology_demo_reader",
+    "select_orders": 8,
+    "insert_in_read_write_transaction": "InsufficientPrivilege",
+    "transaction": "rolled back"
+  },
+  "full_product_acceptance": "recorded separately after application deployment",
+  "embedding_tests": {
+    "result": "48 passed",
+    "duration_seconds": 6.73,
+    "scope": [
+      "auto_ontology/utils/tests/test_embedding.py",
+      "auto_ontology/utils/tests/test_catalog_reembed.py"
+    ],
+    "environment": "temporary uv environment with selected dependencies, not full repository suite"
+  }
+}

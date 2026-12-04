@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 860">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M1 1 L8 4 L1 7" fill="none" stroke="#63615c" stroke-width="1.4"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#34332f}.title{font-size:28px;font-weight:700}.name{font-size:18px;font-weight:600}.note{font-size:14px;fill:#727069}.box{stroke:#69665f;stroke-width:1.4;rx:9}.line{fill:none;stroke:#77736a;stroke-width:1.5;stroke-linecap:round;marker-end:url(#arrow)}.label{font-size:13px;fill:#6b675f}</style>
+<rect width="1180" height="860" fill="#fff"/>
+<text class="title" x="42" y="52">Auto Ontology 架构</text>
+<text class="note" x="42" y="81">先建立可复用的业务含义，再沿着含义查询真实数据</text>
+<path d="M36 297 Q36 290 44 291 L1136 290 Q1145 290 1144 299 L1143 792 Q1144 800 1136 799 L43 800 Q35 800 36 791 Z" fill="#fcfbf8" stroke="#b4b0a6" stroke-width="1.2" stroke-dasharray="7 6"/>
+<text class="label" x="59" y="317">后端处理链路与依赖 · 业务库与模型可部署在不同网络</text>
+<path class="line" d="M214 174 L214 198 L540 198 L540 218"/>
+<path class="line" d="M620 143 L745 143"/>
+<path class="line" d="M923 176 L923 198 L650 198 L650 218"/>
+<path class="line" d="M590 283 L590 328 L313 328 L313 365"/>
+<path class="line" d="M487 412 L683 412"/>
+<text class="label" x="543" y="400">触发采集</text>
+<path class="line" d="M238 469 L238 576"/>
+<path class="line" d="M350 469 L350 520 L586 520 L586 576"/>
+<path class="line" d="M835 469 L835 521 L964 521 L964 576"/>
+<path class="line" d="M746 469 L746 542 L650 542 L650 576"/>
+<path class="line" d="M914 469 L914 497 L280 497 L280 576"/>
+<path class="line" d="M444 469 L444 555 L906 555 L906 576"/>
+<text class="label" x="66" y="555">执行查询 / 采样</text>
+<path class="line" d="M780 251 L1109 251 L1109 737 L766 737"/>
+<text class="label" x="1010" y="720">用户与设置</text>
+<rect class="box" x="70" y="110" width="288" height="64" fill="#fff"/><text class="name" x="214" y="137" text-anchor="middle">浏览器 / REST 脚本</text><text class="note" x="214" y="159" text-anchor="middle">Chat · 目录 · 术语 · 管理</text>
+<rect class="box" x="408" y="110" width="212" height="64" fill="#fff"/><text class="name" x="514" y="137" text-anchor="middle">外部 AI 代理</text><text class="note" x="514" y="159" text-anchor="middle">MCP 客户端</text>
+<rect class="box" x="745" y="110" width="355" height="64" fill="#f2f1ed"/><text class="name" x="922" y="137" text-anchor="middle">MCP Server · 独立部署</text><text class="note" x="922" y="159" text-anchor="middle">只读语义工具 · 每用户 OAuth</text>
+<rect class="box" x="400" y="218" width="380" height="65" fill="#eaf0e9"/><text class="name" x="590" y="245" text-anchor="middle">Next.js 公共网关 · 3000</text><text class="note" x="590" y="268" text-anchor="middle">Better Auth · RBAC · 会话 · SSE</text>
+<rect class="box" x="115" y="365" width="372" height="104" fill="#edf1f4"/><text class="name" x="301" y="395" text-anchor="middle">FastAPI 后端 · 3001</text><text class="note" x="301" y="422" text-anchor="middle">语义 API · 预热问答子进程</text><text class="note" x="301" y="448" text-anchor="middle">retrieve → run_sql → submit</text>
+<rect class="box" x="683" y="365" width="372" height="104" fill="#f8efdf"/><text class="name" x="869" y="395" text-anchor="middle">采集与语义编译 · 3002</text><text class="note" x="869" y="422" text-anchor="middle">目录 → 画像 → 术语 → 语义关联</text><text class="note" x="869" y="448" text-anchor="middle">启动 / 周期 / 按需触发</text>
+<rect class="box" x="65" y="576" width="300" height="95" fill="#fff"/><text class="name" x="215" y="608" text-anchor="middle">业务源数据库</text><text class="note" x="215" y="635" text-anchor="middle">11 类连接器 · 实际 SQL 计算</text><text class="note" x="215" y="657" text-anchor="middle">本次测试：独立销售库</text>
+<rect class="box" x="438" y="576" width="327" height="188" fill="#eeeaf3"/><text class="name" x="601" y="608" text-anchor="middle">PostgreSQL + pgvector</text><text class="note" x="601" y="638" text-anchor="middle">public：目录 / 术语 / 关系</text><text class="note" x="601" y="668" text-anchor="middle">vdb：目录 / 语义向量</text><text class="note" x="601" y="698" text-anchor="middle">frontend：用户 / 会话 / 配置</text><text class="note" x="601" y="741" text-anchor="middle">Alembic 与 Prisma 分别迁移</text>
+<rect class="box" x="837" y="576" width="279" height="95" fill="#fff"/><text class="name" x="976" y="608" text-anchor="middle">模型服务</text><text class="note" x="976" y="635" text-anchor="middle">推理 / 辅助 / 嵌入 / 重排</text><text class="note" x="976" y="657" text-anchor="middle">NIM 或经实测的兼容端点</text>
+<text class="note" x="42" y="836">业务含义可以编辑与认证；正确性仍需要用真实问题、SQL 和结果行验证。</text>
+</svg>

@@ -336,10 +336,15 @@ def test_embed_rows_raises_when_the_endpoint_fails(endpoint) -> None:
         embed_rows(_rows("a"), _params(), what="Thing")
 
 
+@pytest.mark.parametrize("timeout", [None, "300"])
 def test_embed_rows_is_bounded_for_interactive_callers(
     monkeypatch: pytest.MonkeyPatch,
+    timeout: str | None,
 ) -> None:
-    """A save in a request handler must fail in about a minute, not an hour."""
+    """默认保留较短超时，兼容端点可以显式设置更长的等待时间。"""
+    monkeypatch.delenv("EMBED_INTERACTIVE_TIMEOUT_S", raising=False)
+    if timeout is not None:
+        monkeypatch.setenv("EMBED_INTERACTIVE_TIMEOUT_S", timeout)
     seen: list[dict] = []
 
     def _embed(texts: list[str], params: Any, input_type: str, **kw: Any) -> list:
@@ -348,7 +353,16 @@ def test_embed_rows_is_bounded_for_interactive_callers(
 
     monkeypatch.setattr(embedding, "embed_texts", _embed)
     embed_rows(_rows("a"), _params(), what="Thing")
-    assert seen == [{"timeout": 60.0, "retries": 1}]
+    assert seen == [{"timeout": float(timeout or 60), "retries": 1}]
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "nan", "inf", "invalid"])
+def test_interactive_timeout_rejects_invalid_configuration(
+    monkeypatch: pytest.MonkeyPatch, value: str
+) -> None:
+    monkeypatch.setenv("EMBED_INTERACTIVE_TIMEOUT_S", value)
+    with pytest.raises(ValueError, match="EMBED_INTERACTIVE_TIMEOUT_S"):
+        embedding._interactive_timeout()
 
 
 def test_embed_rows_raises_when_nothing_embeds(endpoint) -> None:

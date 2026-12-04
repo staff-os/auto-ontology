@@ -150,3 +150,47 @@ def test_a_shard_name_routes_to_the_database_with_its_wildcard_table() -> None:
         connectors,
         "SELECT COUNT(*) FROM `proj.ga.ga_sessions_2017*` WHERE _TABLE_SUFFIX > '07'",
     ) == ["ga360"]
+
+
+@pytest.mark.parametrize("catalog", ["new_db", '"new_db"', "NEW_DB"])
+def test_postgres_catalog_selects_same_named_new_database(catalog: str) -> None:
+    old, new = _connector("old_db", "postgres"), _connector("new_db", "postgres")
+    shown = [_table("old_db", "sales", "orders"), _table("new_db", "sales", "orders")]
+    sql = f"SELECT amount FROM {catalog}.sales.orders"
+    assert databases_for_sql(shown, [old, new], sql) == ["new_db"]
+    assert resolve_connector_for_sql(shown, [old, new], sql) is new
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "SELECT amount FROM unknown_db.sales.orders",
+        "SELECT a.amount FROM old_db.sales.orders a JOIN new_db.sales.orders b ON a.id=b.id",
+    ],
+)
+def test_postgres_unknown_or_cross_database_is_not_routed(sql: str) -> None:
+    old, new = _connector("old_db", "postgres"), _connector("new_db", "postgres")
+    shown = [_table("old_db", "sales", "orders"), _table("new_db", "sales", "orders")]
+    assert resolve_connector_for_sql(shown, [old, new], sql) is None
+
+
+def test_postgres_qualified_sql_cannot_fall_back_to_only_shown_old_database() -> None:
+    old, new = _connector("old_db", "postgres"), _connector("new_db", "postgres")
+    shown = [_table("old_db", "sales", "orders")]
+    assert (
+        resolve_connector_for_sql(
+            shown, [old, new], "SELECT * FROM new_db.sales.orders"
+        )
+        is None
+    )
+
+
+def test_postgres_literal_does_not_choose_a_database() -> None:
+    old, new = _connector("old_db", "postgres"), _connector("new_db", "postgres")
+    shown = [_table("old_db", "sales", "orders"), _table("new_db", "sales", "orders")]
+    assert (
+        resolve_connector_for_sql(
+            shown, [old, new], "SELECT 'new_db.sales.orders' FROM sales.orders"
+        )
+        is None
+    )

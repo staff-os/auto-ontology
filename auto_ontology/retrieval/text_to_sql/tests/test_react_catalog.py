@@ -605,6 +605,8 @@ def test_tables_in_another_database_are_left_out(
 def test_tables_in_another_database_do_not_use_up_the_limit(
     calls: dict, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    # 本用例使用虚构表 ID；语义覆盖也应由夹具提供，避免意外访问真实数据库。
+    monkeypatch.setattr(tool, "fetch_semantic_coverage", lambda *_: (set(), set()))
     monkeypatch.setattr(tool.config, "max_tables_per_retrieve", lambda: 1)
     monkeypatch.setattr(
         tool,

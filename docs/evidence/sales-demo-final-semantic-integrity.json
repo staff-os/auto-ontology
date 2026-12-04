@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-04T05:24:43.800143+00:00",
+  "counts": {
+    "tables": "4",
+    "columns": "16",
+    "terms": "4",
+    "attributes": "13",
+    "sql_attributes": "1",
+    "semantic_fk": "3",
+    "catalog_vectors": "20",
+    "semantic_vectors": "18"
+  }
+}

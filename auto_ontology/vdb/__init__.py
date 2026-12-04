@@ -5,6 +5,7 @@
 """VDB initialization — data layer, semantic layer and conversation collections."""
 
 import functools
+import os
 
 from auto_ontology.infra.postgres import get_postgres_connection_string
 from auto_ontology.vdb.postgres import PostgresVDB
@@ -64,10 +65,15 @@ def get_vdb(
     When database_name is provided, the VDB will use it to reset old embeddings for the given database.
     """
     connection_string = get_postgres_connection_string()
+    # 本地兼容模型可能输出不同维度；已有向量表仍需显式重建，不能原地混用。
+    vector_size = int(os.environ.get("EMBED_DIMENSIONS", "2048"))
+    if vector_size <= 0:
+        raise ValueError("EMBED_DIMENSIONS must be a positive integer")
     kwargs: dict = {
         "connection_string": connection_string,
         "collection_name": collection_name,
         "schema_name": VDB_SCHEMA,
+        "vector_size": vector_size,
     }
     if database_name:
         kwargs["database_name"] = database_name

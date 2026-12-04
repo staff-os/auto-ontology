@@ -1,0 +1,5 @@
+# 在本机已构建并验证的基础镜像上追加源码修复，不重新解析依赖。
+# BASE_IMAGE 必须对应部署文档中记录的原始镜像 ID。
+ARG BASE_IMAGE=auto-ontology:a397a691
+FROM ${BASE_IMAGE}
+COPY --chown=auto_ontology:auto_ontology auto_ontology/ /app/auto_ontology/

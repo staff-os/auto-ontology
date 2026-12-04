@@ -1,0 +1,13 @@
+{
+  "deployed_at": "2026-12-04T07:31:50.780209+00:00",
+  "previous_frontend_image_id": "sha256:6cb13da774bd550db21bd12b15b8aa41fb535f16b6c9880e7e1ee9297e64646d",
+  "frontend_image": "auto-ontology-frontend:a397a691-ui-repro-db-picker",
+  "frontend_image_id": "sha256:b1228a6afb1bf6cf9432e455ad720d9acbf57a0267a5e2edadfe09170567ccb3",
+  "backend_unchanged": true,
+  "files": {
+    "frontend/components/chatPage/ChatView.tsx": "16de87dad919808cfc13031cef8815d605eb03bff1c65d4a53cd89208745915c",
+    "frontend/lib/useChat.ts": "6526bb21fe05a0ee9720304ade5ef8e1cc40e229d41ab44f1320b6c63a07da1f",
+    "frontend/lib/i18n/zh-CN.json": "2ea0bab6571d0369ca7a1b4716b335cd7c91fe2b70e3253966e6a807769a24a8",
+    "dev_tools/sales_demo/compose.override.yml": "598af071cde43f1016ad8609b0fd7e0b70c0f7c4d1fd71a17e141222c2e29d1c"
+  }
+}

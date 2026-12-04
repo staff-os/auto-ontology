@@ -14,6 +14,9 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any
 
+import sqlglot
+from sqlglot import exp
+
 from auto_ontology.catalog.store.queries import add_query
 from auto_ontology.catalog.model import CatalogNode
 from auto_ontology.catalog.constants import Props
@@ -83,26 +86,58 @@ def _resolve_connector(connector: str) -> str:
     raise ValueError(f"Connector {connector!r} not found among loaded connectors")
 
 
-def _resolve_database_name(connector: str | None) -> str | None:
-    """Resolve which database to validate SQL against.
-
-    The public create/update/validate API never asks the client for a
-    connector (see ``auto_ontology/connectors/registry.py`` — connectors are a
-    server-side concept). When *connector* is omitted we resolve it
-    automatically: with exactly one configured connector there's no
-    ambiguity, so validation is scoped to its dialect/catalog; with zero
-    or multiple connectors we fall back to validating against the full
-    catalog (all dialects, all schemas), same as CustomAnalysis.
-
-    Internal callers that already know the target database (e.g. the
-    semantic pipeline, which processes one database at a time) may still
-    pass *connector* explicitly to keep that precision.
-    """
-    if connector is not None:
-        return _resolve_connector(connector)
+def _resolve_database_name(
+    connector: str | None, expression: str | None = None
+) -> str | None:
+    """按连接或 SQL 中的数据库限定名选定目录，避免同名 schema 混入其他库。"""
     connectors = get_connectors()
+    requested = _resolve_connector(connector) if connector is not None else None
+    catalogs: set[str] = set()
+    if expression:
+        dialects = list(dict.fromkeys(c.dialect for c in connectors)) or [None]
+        for dialect in dialects:
+            try:
+                statement = sqlglot.parse_one(expression, read=dialect)
+            except (sqlglot.errors.SqlglotError, ValueError):
+                continue
+            catalogs = {
+                table.catalog
+                for table in statement.find_all(exp.Table)
+                if table.catalog
+            }
+            break
+        else:
+            raise SqlAttributeSqlError(
+                "SQL could not be parsed in any configured dialect."
+            )
+
+    if len(catalogs) > 1:
+        raise SqlAttributeSqlError("A SQL attribute must reference one database only.")
+    if catalogs and connectors:
+        catalog = next(iter(catalogs))
+        names = {c.database_name for c in connectors}
+        matches = [name for name in names if name == catalog] or [
+            name for name in names if name.casefold() == catalog.casefold()
+        ]
+        if len(matches) != 1:
+            raise SqlAttributeSqlError(
+                f"Database {catalog!r} does not identify one configured connection."
+            )
+        if requested is not None and matches[0] != requested:
+            raise SqlAttributeSqlError(
+                "SQL database does not match the selected connector."
+            )
+        return matches[0]
+    if requested is not None:
+        return requested
     if len(connectors) == 1:
         return connectors[0].database_name
+    if len(connectors) > 1:
+        # 全目录按 schema 名组装；两个库同名时会合并节点，不能作为校验依据。
+        raise SqlAttributeSqlError(
+            "Multiple databases are configured. Qualify table references as "
+            "database.schema.table before validating or saving this SQL attribute."
+        )
     return None
 
 
@@ -186,7 +221,7 @@ def validate_sql_attribute(
         if conflict is not None:
             raise SqlAttributeExpressionConflict("SQL snippet already exists")
 
-    database_name = _resolve_database_name(connector)
+    database_name = _resolve_database_name(connector, expression)
     validate_sql(
         expression,
         get_dialects(database_name),
@@ -235,7 +270,7 @@ def create_sql_attribute(
     Raises :class:`SqlAttributeSqlError` when the SQL can't be resolved.
     Raises ``ValueError`` when the Term doesn't exist.
     """
-    database_name = _resolve_database_name(connector)
+    database_name = _resolve_database_name(connector, expression)
 
     conflict = find_attr_by_name(name, exclude_id=None)
     if conflict is not None:
@@ -340,7 +375,7 @@ def update_sql_attribute(
         next_description = (
             description if description is not None else existing.get("description", "")
         )
-        database_name = _resolve_database_name(connector)
+        database_name = _resolve_database_name(connector, expression)
 
         name_changed = (existing.get("name") or "").strip() != next_name
         expression_changed = (

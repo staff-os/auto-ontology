@@ -1,0 +1,11 @@
+{
+  "original_model_unchanged_after_normalizing_list_order": true,
+  "new_model_change_paths": [
+    "/semantic_layer/sql_attributes/manual",
+    "/semantic_layer/terms/717e0d9a-e5b2-464f-a01c-bd4cdd7fb561/columns_attributes/4ab9fd7f-1385-4293-82de-ebdfa4e590a1/description",
+    "/data_layer/databases/9e17910e-d93d-4510-a508-f81d4f29de61/schemas/d7c9511c-0530-48af-8fed-8e8c030fa29c/tables/b03b8e7a-183d-4ef7-8f44-9f409671e8c0/columns/6035dc84-51f3-45cc-bfa9-1975a88d2c62/description"
+  ],
+  "new_database_columns": 16,
+  "sql_attribute_referenced_columns": 6,
+  "all_sql_attribute_columns_in_new_database": true
+}

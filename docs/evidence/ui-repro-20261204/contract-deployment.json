@@ -1,0 +1,15 @@
+{
+  "deployed_at": "2026-12-04T07:44:47.775512+00:00",
+  "previous_backend_image_id": "sha256:d69fc0ae6ea471fa547215b236a3d8a08adee4cb65ae5952952c0a427e19b6fa",
+  "backend_image": "auto-ontology:a397a691-ui-repro-contract",
+  "backend_image_id": "sha256:8683f85d80271e7011d2da51a77a693f8bea36ffa41a7f8bb3b0871ff253b1ce",
+  "frontend_unchanged": true,
+  "pytest_summary": "938 passed, 2 warnings in 14.72s",
+  "files": {
+    "auto_ontology/retrieval/text_to_sql/react/output_contract.py": "f19a92cb85ed29ebafc45bea61328afb0e384dcb7fad05e252ab2444d596a71e",
+    "auto_ontology/retrieval/text_to_sql/react/loop.py": "7be38921b133820e1e7e501fbe015bc1839a70c1b34936c18df53b9f878cd6ad",
+    "auto_ontology/retrieval/text_to_sql/tests/test_output_contract.py": "9dc26d44bb2eaa1a3c52cd6e85f73ebb7da2dbc6d4391a194a742c72c794cace",
+    "auto_ontology/retrieval/text_to_sql/tests/test_answer_contract_integration.py": "5217fcf1f08eebb8815c9ee0aa58d896b769b537fa13e803b0564b720fe3efb0",
+    "dev_tools/sales_demo/compose.override.yml": "4bed6e2bfba4b1b2304c6f797de5c7b717ae6693a89b426eb0aed9d7d8d9afe9"
+  }
+}

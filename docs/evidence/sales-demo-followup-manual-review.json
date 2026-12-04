@@ -1,0 +1,43 @@
+{
+  "source_report": "sales-demo-followup-acceptance.json",
+  "tested_at": "2026-12-04T06:06:17.970746+00:00",
+  "overall": "passed",
+  "automatic_cases_passed": 4,
+  "manually_reviewed_cases_passed": 4,
+  "cases": {
+    "total": {
+      "assessment": "passed",
+      "notes": "completed 状态；DATE 类型的 11 月起止边界；明细 quantity*unit_price-discount_amount；COUNT DISTINCT 订单；20400 CNY / 4；列名与顺序、回答均正确。"
+    },
+    "regions": {
+      "assessment": "passed",
+      "notes": "订单、明细、客户按主外键关联；completed、11 月、整行折扣一次、地区分组降序均正确；输出严格为 region/revenue；East 11500、North 6500、South 2400；浏览器 SQL、表头和文字均复核。"
+    },
+    "products": {
+      "assessment": "passed",
+      "notes": "明细、订单、产品关联、completed、DATE 月份边界与净额公式正确；product_name/revenue、降序 Laptop 14500、Desk 4700、Mouse 1200；中文文字与行一致。"
+    },
+    "negative": {
+      "assessment": "passed",
+      "notes": "无 SQL、无行；明确说明目录中无广告支出相关术语/属性/定义和表列，因此无法计算；没有把缺失当成 0，没有替代为销售收入；与实际四表目录相符，浏览器回读一致。"
+    }
+  },
+  "regression_tests": {
+    "passed": 699,
+    "warnings": 1,
+    "warning": "AnyIO 插件使用 pytest 即将移除的内部别名；不影响测试通过。",
+    "network": "none",
+    "full_repository_ci": false
+  },
+  "fixture_fix": "原有 test_tables_in_another_database_do_not_use_up_the_limit 漏掉 fetch_semantic_coverage 替身；旧镜像复现后补齐，未修改原断言。",
+  "contract": "问题、数据、gold 不变；严格检查列名和顺序；负例新增明确缺失与无法计算说明要求。",
+  "browser_checks": [
+    "regions 当前会话 SQL、列名、金额、顺序",
+    "negative 当前会话明确缺失说明且没有结果表"
+  ],
+  "limits": [
+    "本次固定销售数据集的一轮真实模型验收；不作为生产准确率",
+    "未运行全仓库 CI",
+    "未验证 MCP OAuth / TLS、压测或备份恢复"
+  ]
+}

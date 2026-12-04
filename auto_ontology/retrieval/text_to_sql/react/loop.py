@@ -51,10 +51,17 @@ from auto_ontology.retrieval.text_to_sql.react.empty_result import (
 from auto_ontology.retrieval.text_to_sql.react.grep import grep
 from auto_ontology.retrieval.text_to_sql.react.information import information
 from auto_ontology.retrieval.text_to_sql.react.mode import EpisodeMode, ToolName
+from auto_ontology.retrieval.text_to_sql.react.output_contract import (
+    missing_data_contract_rejection,
+    output_contract_rejection,
+)
 from auto_ontology.retrieval.text_to_sql.react.predict import Prediction, predict
 from auto_ontology.retrieval.text_to_sql.react.catalog import retrieve
 from auto_ontology.retrieval.text_to_sql.react.requirements import (
     requirements_rejection,
+)
+from auto_ontology.retrieval.text_to_sql.react.text_submission import (
+    recover_text_submission,
 )
 from auto_ontology.utils.llm_invoke import invoke_with_retry
 from auto_ontology.retrieval.text_to_sql.react.run_sql import (
@@ -163,6 +170,9 @@ def submit(
                 "write a query.",
                 None,
             )
+        # 缺失说明的明确要求与列名要求一样，最后一次提交也不能跳过。
+        if refusal := missing_data_contract_rejection(ctx.question, response):
+            return refusal, None
         return "Accepted.", Submission("", response, assumptions, None)
     connector = connector_for(ctx, sql)
     if connector is None:
@@ -170,6 +180,11 @@ def submit(
     check = check_query(ctx, connector, sql)
     if check.problems:
         return "Not accepted. Fix these first:\n- " + "\n- ".join(check.problems), None
+    # 明确的列名约定不能因重复提交或最后一次尝试而跳过。
+    if refusal := output_contract_rejection(
+        ctx.question, check.statement, connector.dialect
+    ):
+        return refusal, None
     fanouts = join_fanouts(ctx, connector, check.statement)
     if refusal := fanout.submit_refusal(ctx, fanouts, sql, resubmit):
         return refusal, None
@@ -388,6 +403,7 @@ def run_episode(
     # A predict episode ends with a prediction; a no-calculation episode
     # cannot write a query at all. Neither wants the dialect rules, the
     # exemplars or the value anchors, all of which only shape SQL.
+    ctx.question = question
     writes_sql = mode != EpisodeMode.PREDICT and ctx.calculation_answers
     system_prompt = prompts.system_prompt_for(
         mode,
@@ -485,6 +501,8 @@ def run_episode(
             trajectory.append({"role": "error", "content": str(error)})
             return EpisodeResult(None, "model_error", calls, trajectory)
 
+        original_reply = reply
+        reply = recover_text_submission(reply, offered)
         messages.append(reply)
         tool_calls = list(getattr(reply, "tool_calls", None) or [])
         trajectory.append(
@@ -494,6 +512,11 @@ def run_episode(
                 "tool_calls": [
                     {"name": c["name"], "args": c["args"]} for c in tool_calls
                 ],
+                **(
+                    {"tool_call_source": "text_json"}
+                    if reply is not original_reply
+                    else {}
+                ),
             }
         )
 

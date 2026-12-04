@@ -1,0 +1,42 @@
+{
+  "total": [
+    {
+      "total_revenue": 20400.0,
+      "completed_orders": 4
+    }
+  ],
+  "regions": [
+    {
+      "region": "East",
+      "revenue": 11500.0
+    },
+    {
+      "region": "North",
+      "revenue": 6500.0
+    },
+    {
+      "region": "South",
+      "revenue": 2400.0
+    }
+  ],
+  "products": [
+    {
+      "product_name": "Laptop",
+      "revenue": 14500.0
+    },
+    {
+      "product_name": "Desk",
+      "revenue": 4700.0
+    },
+    {
+      "product_name": "Mouse",
+      "revenue": 1200.0
+    }
+  ],
+  "source_rows": {
+    "customers": 4,
+    "products": 3,
+    "orders": 8,
+    "order_items": 11
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "checked_at": "2026-12-04T06:07:04.506981+00:00",
+  "semantic_model_unchanged_except_reference_order": true,
+  "semantic_ready": {
+    "calculated": true,
+    "running": false,
+    "last_success_at": "2026-12-04T06:06:15.156339+00:00",
+    "last_failure_at": null
+  },
+  "source_baseline_unchanged": true,
+  "source_baseline": {
+    "total": [
+      {
+        "total_revenue": 20400.0,
+        "completed_orders": 4
+      }
+    ],
+    "regions": [
+      {
+        "region": "East",
+        "revenue": 11500.0
+      },
+      {
+        "region": "North",
+        "revenue": 6500.0
+      },
+      {
+        "region": "South",
+        "revenue": 2400.0
+      }
+    ],
+    "products": [
+      {
+        "product_name": "Laptop",
+        "revenue": 14500.0
+      },
+      {
+        "product_name": "Desk",
+        "revenue": 4700.0
+      },
+      {
+        "product_name": "Mouse",
+        "revenue": 1200.0
+      }
+    ],
+    "source_rows": {
+      "customers": 4,
+      "products": 3,
+      "orders": 8,
+      "order_items": 11
+    }
+  },
+  "containers": [
+    {
+      "name": "ontology-demo-postgres",
+      "image": "sha256:e8d5705906235eb37953eaba46b51a273440dc3552fe1c8b5f2d743cfcb31350",
+      "status": "running",
+      "exit_code": 0,
+      "health": "healthy"
+    },
+    {
+      "name": "ontology-demo-api",
+      "image": "sha256:dac4e4540315bda542a66b890a7e5e440f842a0c084a1121f42bcbdd77917171",
+      "status": "running",
+      "exit_code": 0,
+      "health": "healthy"
+    },
+    {
+      "name": "ontology-demo-ingestion",
+      "image": "sha256:dac4e4540315bda542a66b890a7e5e440f842a0c084a1121f42bcbdd77917171",
+      "status": "running",
+      "exit_code": 0,
+      "health": "healthy"
+    },
+    {
+      "name": "ontology-demo-web",
+      "image": "sha256:9d527db7d564c35085de94340f251147bd371d818dbe282c099bed5c9c0ec4ea",
+      "status": "running",
+      "exit_code": 0,
+      "health": "healthy"
+    },
+    {
+      "name": "ontology-demo-migrate",
+      "image": "sha256:dac4e4540315bda542a66b890a7e5e440f842a0c084a1121f42bcbdd77917171",
+      "status": "exited",
+      "exit_code": 0,
+      "health": "unhealthy"
+    },
+    {
+      "name": "ontology-demo-frontend-migrate",
+      "image": "sha256:9d527db7d564c35085de94340f251147bd371d818dbe282c099bed5c9c0ec4ea",
+      "status": "exited",
+      "exit_code": 0,
+      "health": "unhealthy"
+    }
+  ],
+  "http": {
+    "health": 200,
+    "anonymous_terms": 401
+  },
+  "expected_json_sha256": "6f402392a59b85685d15307839f0d91511cef2f452dfd74841c317d1ffdf4c36"
+}

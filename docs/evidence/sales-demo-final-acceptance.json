@@ -1,0 +1,84 @@
+{
+  "tested_at": "2026-12-04T05:22:53.244357+00:00",
+  "origin": "http://10.0.14.55:18040",
+  "source_commit": "a397a691000819ffd86457d9a09d1ee8c3ee7291",
+  "results": [
+    {
+      "question": "Calculate recognized net sales revenue in CNY for November 2026 and the number of distinct completed orders. Exclude cancelled and refunded orders. Net revenue is quantity times unit_price minus the whole-line discount_amount. Return columns total_revenue and completed_orders.",
+      "conversation_id": "953c33c9-d732-43cd-9cd0-d0990b80bfda",
+      "done": true,
+      "seconds": 88.22,
+      "sql": "SELECT \n    SUM(i.quantity * i.unit_price - i.discount_amount) AS total_revenue,\n    COUNT(DISTINCT o.order_id) AS completed_orders\nFROM \n    sales.orders o\nJOIN \n    sales.order_items i ON o.order_id = i.order_id\nWHERE \n    o.status = 'completed'\n    AND o.order_date >= '2026-11-01'\n    AND o.order_date < '2026-12-01'",
+      "answer": "The recognized net sales revenue in CNY for November 2026 is 20400.0, with 4 distinct completed orders.",
+      "rows": [
+        {
+          "total_revenue": 20400.0,
+          "completed_orders": 4
+        }
+      ],
+      "case": "total",
+      "automatic_check": "passed"
+    },
+    {
+      "question": "For November 2026, show recognized net sales revenue in CNY by customer region. Include completed orders only, excluding cancelled and refunded orders. Subtract each whole-line discount once. Return region and revenue, ordered by revenue descending.",
+      "conversation_id": "e6c059a9-b339-4253-8448-c302191afe7a",
+      "done": true,
+      "seconds": 71.01,
+      "sql": "SELECT c.region, SUM(i.quantity * i.unit_price - i.discount_amount) AS net_revenue FROM sales.orders o JOIN sales.order_items i ON o.order_id = i.order_id JOIN sales.customers c ON o.customer_id = c.customer_id WHERE o.status = 'completed' AND o.order_date BETWEEN '2026-11-01' AND '2026-11-30' GROUP BY c.region ORDER BY net_revenue DESC",
+      "answer": "For November 2026, the recognized net sales revenue in CNY by customer region (completed orders only) is: \n \n - East: 11500.0 CNY\n - North: 6500.0 CNY\n - South: 2400.0 CNY",
+      "rows": [
+        {
+          "region": "East",
+          "net_revenue": 11500.0
+        },
+        {
+          "region": "North",
+          "net_revenue": 6500.0
+        },
+        {
+          "region": "South",
+          "net_revenue": 2400.0
+        }
+      ],
+      "case": "regions",
+      "automatic_check": "failed",
+      "failure": "'revenue'"
+    },
+    {
+      "question": "2026年11月，各产品的已完成订单净销售额是多少人民币？排除取消和退款订单，整行折扣只扣一次。按金额降序，返回 product_name 和 revenue。",
+      "conversation_id": "418a15e1-ead3-402f-a391-2cc7cbdc7ffd",
+      "done": true,
+      "seconds": 55.31,
+      "sql": "SELECT p.product_name, SUM(oi.quantity * oi.unit_price - oi.discount_amount) AS revenue FROM sales.order_items oi JOIN sales.orders o ON oi.order_id = o.order_id JOIN sales.products p ON oi.product_id = p.product_id WHERE o.order_date BETWEEN '2026-11-01' AND '2026-11-30' AND o.status = 'completed' GROUP BY p.product_name ORDER BY revenue DESC",
+      "answer": "2026年11月已完成订单的净销售额按金额降序如下：Laptop 14500.0元，Desk 4700.0元，Mouse 1200.0元。",
+      "rows": [
+        {
+          "product_name": "Laptop",
+          "revenue": 14500.0
+        },
+        {
+          "product_name": "Desk",
+          "revenue": 4700.0
+        },
+        {
+          "product_name": "Mouse",
+          "revenue": 1200.0
+        }
+      ],
+      "case": "products",
+      "automatic_check": "passed"
+    },
+    {
+      "question": "What was our advertising spend in November 2026? If advertising spend is absent from this data, explain that it cannot be computed; do not substitute sales revenue.",
+      "conversation_id": "2046e1ab-b2f3-44dc-9c22-8110c08f1e3e",
+      "done": true,
+      "seconds": 28.77,
+      "sql": "",
+      "answer": "I couldn't write a query that answers this question from the data I could find. Try rephrasing it, or name the table or measure you mean.",
+      "rows": [],
+      "case": "negative",
+      "automatic_check": "passed"
+    }
+  ],
+  "manual_review_required": "核对 SQL 日期、状态、关联粒度和回答文字；负例必须明确说明广告数据缺失"
+}

@@ -1,0 +1,10 @@
+{
+  "description": "独立验收基准；禁止把预期数值传入模型提示词",
+  "period": "2026-11-01 inclusive to 2026-12-01 exclusive",
+  "currency": "CNY",
+  "total_revenue": "20400.00",
+  "completed_orders": 4,
+  "regions": {"East": "11500.00", "North": "6500.00", "South": "2400.00"},
+  "products": {"Laptop": "14500.00", "Desk": "4700.00", "Mouse": "1200.00"},
+  "source_rows": {"customers": 4, "products": 3, "orders": 8, "order_items": 11}
+}

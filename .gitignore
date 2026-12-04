@@ -94,3 +94,9 @@ helm.sh
 /temp.txt
 /vectors_wiki.py
 /vectors_wiki_load.py
+
+# 本机部署状态、测试会话和凭据不进入源码版本库。
+/.deploy/
+# 浏览器验收的临时快照与运行输出；可共享证据另存 docs/evidence。
+/.playwright-cli/
+/output/playwright/

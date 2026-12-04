@@ -1,0 +1,17 @@
+{
+  "response": "The recognized net sales revenue in CNY for November 2026 is 20400.0, and there were 4 distinct completed orders.",
+  "sql_code": "SELECT \n    SUM(order_items.quantity * order_items.unit_price - order_items.discount_amount) AS total_revenue,\n    COUNT(DISTINCT orders.order_id) AS completed_orders\nFROM \n    sales.orders\nJOIN \n    sales.order_items ON orders.order_id = order_items.order_id\nWHERE \n    orders.order_date BETWEEN '2026-11-01' AND '2026-11-30'\n    AND orders.status = 'completed'",
+  "sql_columns": [],
+  "custom_analyses_used": [],
+  "sql_response_from_db": [
+    "[{\"total_revenue\":20400.0,\"completed_orders\":4}]"
+  ],
+  "execution": "Diagnostic Python call inside the backend container, not a public REST acceptance result",
+  "max_tool_calls": 8,
+  "end_reason": "submitted",
+  "tool_names": [
+    "retrieve",
+    "retrieve",
+    "submit"
+  ]
+}

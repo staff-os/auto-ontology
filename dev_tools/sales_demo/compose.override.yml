@@ -1,0 +1,30 @@
+# 在仓库原生 Compose 上叠加隔离名称与端口；不替代官方安装入口。
+services:
+  postgres:
+    container_name: ontology-demo-postgres
+    ports: !override
+      - "127.0.0.1:15440:5432"
+  pgadmin:
+    container_name: ontology-demo-pgadmin
+    profiles: [admin]
+    ports: !override
+      - "127.0.0.1:15050:80"
+  auto-ontology:
+    image: auto-ontology:a397a691-ui-repro-contract
+    container_name: ontology-demo-api
+    ports: !reset []
+  ingestion-service:
+    image: auto-ontology:a397a691-query-fix
+    container_name: ontology-demo-ingestion
+    ports: !reset []
+  auto-ontology-migrate:
+    image: auto-ontology:a397a691-query-fix
+    container_name: ontology-demo-migrate
+  frontend-migrate:
+    image: auto-ontology-frontend:a397a691
+    container_name: ontology-demo-frontend-migrate
+  auto-ontology-frontend:
+    image: auto-ontology-frontend:a397a691-ui-repro-db-picker
+    container_name: ontology-demo-web
+    ports: !override
+      - "18040:3000"

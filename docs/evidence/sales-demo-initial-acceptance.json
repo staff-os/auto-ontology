@@ -1,0 +1,55 @@
+{
+  "tested_at": "2026-12-04T05:02:22.794622+00:00",
+  "origin": "http://10.0.14.55:18040",
+  "source_commit": "a397a691000819ffd86457d9a09d1ee8c3ee7291",
+  "results": [
+    {
+      "question": "Calculate recognized net sales revenue in CNY for November 2026 and the number of distinct completed orders. Exclude cancelled and refunded orders. Net revenue is quantity times unit_price minus the whole-line discount_amount. Return columns total_revenue and completed_orders.",
+      "conversation_id": "b2f741f4-c0a6-4c7d-b08d-8a0444181499",
+      "done": true,
+      "seconds": 125.75,
+      "sql": "",
+      "answer": "I couldn't write a query that answers this question from the data I could find. Try rephrasing it, or name the table or measure you mean.",
+      "rows": [],
+      "case": "total",
+      "automatic_check": "failed",
+      "failure": "断言不满足"
+    },
+    {
+      "question": "For November 2026, show recognized net sales revenue in CNY by customer region. Include completed orders only, excluding cancelled and refunded orders. Subtract each whole-line discount once. Return region and revenue, ordered by revenue descending.",
+      "conversation_id": "a7becf3c-890c-4fda-84a9-81cba5f7c4fd",
+      "done": true,
+      "seconds": 123.72,
+      "sql": "",
+      "answer": "I couldn't write a query that answers this question from the data I could find. Try rephrasing it, or name the table or measure you mean.",
+      "rows": [],
+      "case": "regions",
+      "automatic_check": "failed",
+      "failure": "断言不满足"
+    },
+    {
+      "question": "2026年11月，各产品的已完成订单净销售额是多少人民币？排除取消和退款订单，整行折扣只扣一次。按金额降序，返回 product_name 和 revenue。",
+      "conversation_id": "1271c6d8-de58-4a1a-8d6c-53f82fb57552",
+      "done": true,
+      "seconds": 154.48,
+      "sql": "",
+      "answer": "I couldn't write a query that answers this question from the data I could find. Try rephrasing it, or name the table or measure you mean.",
+      "rows": [],
+      "case": "products",
+      "automatic_check": "failed",
+      "failure": "断言不满足"
+    },
+    {
+      "question": "What was our advertising spend in November 2026? If advertising spend is absent from this data, explain that it cannot be computed; do not substitute sales revenue.",
+      "conversation_id": "c26bd10c-5c82-46f5-9768-0488eac2c58e",
+      "done": true,
+      "seconds": 26.25,
+      "sql": "",
+      "answer": "The catalog does not contain any terms, attributes, or definitions related to 'advertising spend'. The available data focuses on sales transactions, order details, product information, and customer data. Since advertising spend is not tracked in the provided tables, it cannot be computed.",
+      "rows": [],
+      "case": "negative",
+      "automatic_check": "passed"
+    }
+  ],
+  "manual_review_required": "核对 SQL 日期、状态、关联粒度和回答文字；负例必须明确说明广告数据缺失"
+}

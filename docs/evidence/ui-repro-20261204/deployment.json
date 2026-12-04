@@ -1,0 +1,15 @@
+{
+  "deployed_at": "2026-12-04T07:11:59.677425+00:00",
+  "previous_backend_image_id": "sha256:04ba7f59378997b598df31b43bde3a2f9386fd381f2aea56719ad441d58e11a7",
+  "backend_image": "auto-ontology:a397a691-ui-repro-routing",
+  "backend_image_id": "sha256:d69fc0ae6ea471fa547215b236a3d8a08adee4cb65ae5952952c0a427e19b6fa",
+  "services_updated": [
+    "auto-ontology"
+  ],
+  "pytest": "737 passed",
+  "files": {
+    "auto_ontology/retrieval/text_to_sql/connector_routing.py": "bae600e928dbf204b1706f9caafdfb98e70766f6d2f2dd3f919b8333fc639cfa",
+    "auto_ontology/retrieval/text_to_sql/tests/test_connector_routing.py": "bf4372003d317a8e7ab4ac2fa66cb118b64ef5bb31a63ebb776cf5d04279f3ad",
+    "dev_tools/sales_demo/compose.override.yml": "fb57bdbcd5f35d219119f38d4f02a9279527365f881ca8a14569750663b63c9c"
+  }
+}

@@ -23,6 +23,7 @@ from __future__ import annotations
 import itertools
 import logging
 import math
+import os
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -68,6 +69,21 @@ _REQUEST_RETRIES = 5
 # 600s and five retries.
 _INTERACTIVE_TIMEOUT_S = 60.0
 _INTERACTIVE_RETRIES = 1
+
+
+def _interactive_timeout() -> float:
+    """允许慢速兼容端点调整超时，默认仍为 60 秒。"""
+    raw = os.environ.get("EMBED_INTERACTIVE_TIMEOUT_S", str(_INTERACTIVE_TIMEOUT_S))
+    try:
+        value = float(raw)
+    except ValueError as exc:
+        raise ValueError(
+            "EMBED_INTERACTIVE_TIMEOUT_S must be a positive finite number"
+        ) from exc
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError("EMBED_INTERACTIVE_TIMEOUT_S must be a positive finite number")
+    return value
+
 
 # Retry policy for a chunk the endpoint refused. Delays are long on purpose:
 # the failure being retried is a rate limit, and the quota needs wall-clock time
@@ -481,7 +497,7 @@ def embed_rows(
             [row.get("text") or "" for row in rows],
             params,
             "passage",
-            timeout=_INTERACTIVE_TIMEOUT_S,
+            timeout=_interactive_timeout(),
             retries=_INTERACTIVE_RETRIES,
         )
     except Exception as exc:

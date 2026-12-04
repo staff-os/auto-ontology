@@ -1,0 +1,20 @@
+{
+  "data": {
+    "coverage": 1.0,
+    "candidates": [
+      {
+        "label": "ColumnAttribute",
+        "attribute": "Discount Amount",
+        "term": "Order Item",
+        "id": "e13c3674-f004-4e81-9249-a1f06131677c"
+      },
+      {
+        "label": "ColumnAttribute",
+        "attribute": "Quantity",
+        "term": "Order Item",
+        "id": "5c0e7323-b667-4dae-90eb-b0b2e978b92b"
+      }
+    ],
+    "uncovered_entities": null
+  }
+}

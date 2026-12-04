@@ -1,0 +1,25 @@
+{
+  "deployed_at": "2026-12-04T06:03:11.641413+00:00",
+  "base_image_id": "sha256:e9ba4d3c45651e40b87b5fe7942f5d63d43eb1ff0c49afb71aaa848f6d863831",
+  "image": "auto-ontology:a397a691-query-fix",
+  "image_id": "sha256:dac4e4540315bda542a66b890a7e5e440f842a0c084a1121f42bcbdd77917171",
+  "files": {
+    "auto_ontology/retrieval/text_to_sql/react/loop.py": "607869a3c4a99bf0f60987966852c061ee0c1b1ec6af71353d8038e13ea21ed2",
+    "auto_ontology/retrieval/text_to_sql/react/output_contract.py": "60644aa43e1f35eea1a584a87131bfbf905db561c07ad1ff7b5497ae99393b3c",
+    "auto_ontology/retrieval/text_to_sql/react/text_submission.py": "f95c7b0a5a146ced2f1929a780fef4b56ee92c881c230f4071634af459de2181",
+    "auto_ontology/retrieval/text_to_sql/tests/test_output_contract.py": "bedada97fa5cb03c1b7a7ba1824a852b22c1e5a5cf3588d5361c99dc36e7529d",
+    "auto_ontology/retrieval/text_to_sql/tests/test_text_submission.py": "2b2f48be596efc55d4511708caf899ab654019d57dc7604e32f7cf9ec6fbf375",
+    "auto_ontology/retrieval/text_to_sql/tests/test_answer_contract_integration.py": "c7217fb2881d38859d34031c516101514984950ca50406f7c9ba56f65a9e5b2e",
+    "auto_ontology/retrieval/text_to_sql/tests/test_react_catalog.py": "9b287c22994f1da55588b2c76f20ed50e744bf5367dece08273ce6a869b09e85",
+    "dev_tools/sales_demo/verify.py": "3d9f2d7b4acc44b3358868a20fbda071f5c68ae5ccb7592dc24bcc793e951ddb",
+    "dev_tools/sales_demo/test_verify.py": "718b35d6a03823c0fb7024f818582645428694a1be13057108a431ead4110495",
+    "dev_tools/sales_demo/Dockerfile.patch": "06bf3c82e9a8af84d6cc37b76f23a8ba21592d7535afd55b90113594d2e90d41",
+    "dev_tools/sales_demo/compose.override.yml": "1ebd332f3c57e294d4f7a3c5419a5fc585df635a641da0785368977f09a2ca3b"
+  },
+  "pytest": "699 passed",
+  "services_updated": [
+    "auto-ontology",
+    "ingestion-service",
+    "auto-ontology-migrate"
+  ]
+}

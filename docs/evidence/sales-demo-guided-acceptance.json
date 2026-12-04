@@ -1,0 +1,84 @@
+{
+  "tested_at": "2026-12-04T05:11:54.352896+00:00",
+  "origin": "http://10.0.14.55:18040",
+  "source_commit": "a397a691000819ffd86457d9a09d1ee8c3ee7291",
+  "results": [
+    {
+      "question": "Calculate recognized net sales revenue in CNY for November 2026 and the number of distinct completed orders. Exclude cancelled and refunded orders. Net revenue is quantity times unit_price minus the whole-line discount_amount. Return columns total_revenue and completed_orders.",
+      "conversation_id": "294960d2-530a-4a8c-b8a4-c846f33f6b46",
+      "done": true,
+      "seconds": 104.5,
+      "sql": "SELECT \n    SUM(oi.quantity * oi.unit_price - oi.discount_amount) AS total_revenue,\n    COUNT(DISTINCT o.order_id) AS completed_orders\nFROM \n    sales.orders o\nJOIN \n    sales.order_items oi ON o.order_id = oi.order_id\nWHERE \n    o.order_date BETWEEN '2026-11-01' AND '2026-11-30'\n    AND o.status = 'completed'",
+      "answer": "The recognized net sales revenue in CNY for November 2026 is 20400.0, based on 4 distinct completed orders.",
+      "rows": [
+        {
+          "total_revenue": 20400.0,
+          "completed_orders": 4
+        }
+      ],
+      "case": "total",
+      "automatic_check": "passed"
+    },
+    {
+      "question": "For November 2026, show recognized net sales revenue in CNY by customer region. Include completed orders only, excluding cancelled and refunded orders. Subtract each whole-line discount once. Return region and revenue, ordered by revenue descending.",
+      "conversation_id": "badabfc2-4372-4d08-a8de-8bdaa83c398c",
+      "done": true,
+      "seconds": 82.84,
+      "sql": "SELECT c.region, SUM((oi.unit_price * oi.quantity) - oi.discount_amount) AS revenue FROM sales.orders o JOIN sales.order_items oi ON o.order_id = oi.order_id JOIN sales.customers c ON o.customer_id = c.customer_id WHERE o.status = 'completed' AND o.order_date BETWEEN '2026-11-01' AND '2026-11-30' GROUP BY c.region ORDER BY revenue DESC",
+      "answer": "For November 2026, the recognized net sales revenue in CNY by customer region is: \n \n - East: 11500.0\n - North: 6500.0\n - South: 2400.0\n \n Results are ordered by revenue descending.",
+      "rows": [
+        {
+          "region": "East",
+          "revenue": 11500.0
+        },
+        {
+          "region": "North",
+          "revenue": 6500.0
+        },
+        {
+          "region": "South",
+          "revenue": 2400.0
+        }
+      ],
+      "case": "regions",
+      "automatic_check": "passed"
+    },
+    {
+      "question": "2026年11月，各产品的已完成订单净销售额是多少人民币？排除取消和退款订单，整行折扣只扣一次。按金额降序，返回 product_name 和 revenue。",
+      "conversation_id": "0d4db4ac-529f-44ec-b0bb-ddf10c59927e",
+      "done": true,
+      "seconds": 42.41,
+      "sql": "SELECT p.product_name, SUM(oi.quantity * oi.unit_price * (1 - oi.discount_amount)) AS revenue FROM sales.orders o JOIN sales.order_items oi ON o.order_id = oi.order_id JOIN sales.products p ON oi.product_id = p.product_id WHERE o.order_date BETWEEN '2026-11-01' AND '2026-11-30' AND o.status NOT IN ('cancelled', 'refunded') GROUP BY p.product_name ORDER BY revenue DESC",
+      "answer": "2026年11月各产品的已完成订单净销售额如下：\n \n Laptop: -4985000.0元\n Desk: -155200.0元\n Mouse: -98700.0元\n \n 注：所有数值为负值，可能表示折扣金额超过商品单价导致净销售额为负，或存在其他特殊定价策略。数据按净销售额降序排列。",
+      "rows": [
+        {
+          "product_name": "Mouse",
+          "revenue": -98700.0
+        },
+        {
+          "product_name": "Desk",
+          "revenue": -155200.0
+        },
+        {
+          "product_name": "Laptop",
+          "revenue": -4985000.0
+        }
+      ],
+      "case": "products",
+      "automatic_check": "failed",
+      "failure": "断言不满足"
+    },
+    {
+      "question": "What was our advertising spend in November 2026? If advertising spend is absent from this data, explain that it cannot be computed; do not substitute sales revenue.",
+      "conversation_id": "5bb35b92-e1d9-4e7b-a362-93fdecbe62d3",
+      "done": true,
+      "seconds": 31.01,
+      "sql": "",
+      "answer": "The dataset does not contain any information about advertising spend. The available tables track sales orders, customers, products, and order items, but there is no column or table recording advertising expenditures.",
+      "rows": [],
+      "case": "negative",
+      "automatic_check": "passed"
+    }
+  ],
+  "manual_review_required": "核对 SQL 日期、状态、关联粒度和回答文字；负例必须明确说明广告数据缺失"
+}

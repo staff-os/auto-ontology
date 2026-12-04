@@ -802,5 +802,8 @@
 	"One fully qualified project.dataset per line. Commas are also accepted.": "每行填写一个完整的 project.dataset，也可用逗号分隔。",
 	"Optional BigQuery processing location, for example US or EU.": "BigQuery 处理位置（可选），例如 US 或 EU。",
 	"Ingest only tables whose name matches. Unanchored and case-sensitive, so \"fact_\" matches \"fact_sales\"; anchor with ^ and $ for an exact name.": "仅采集名称匹配的表。默认进行区分大小写的部分匹配，例如 fact_ 可匹配 fact_sales；使用 ^ 和 $ 可匹配完整名称。",
-	"Skip tables whose name matches, even if the allowlist also matches them. Use this for relations the warehouse lists but cannot actually read, such as a broken Distributed table or a Kafka queue.": "跳过名称匹配的表，即使白名单也匹配它们。可用于排除仓库中可列出但无法读取的对象，例如失效的分布式表或 Kafka 队列。"
+	"Skip tables whose name matches, even if the allowlist also matches them. Use this for relations the warehouse lists but cannot actually read, such as a broken Distributed table or a Kafka queue.": "跳过名称匹配的表，即使白名单也匹配它们。可用于排除仓库中可列出但无法读取的对象，例如失效的分布式表或 Kafka 队列。",
+	"Query database": "查询数据库",
+	"All connected databases": "所有已接入数据库",
+	"Could not load query databases. Refresh to try again.": "无法加载查询数据库，请刷新后重试。"
 }

@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-12-04T05:05:13.883155+00:00",
+  "counts": {
+    "exit_code": 0,
+    "result": "tables|4\ncolumns|16\nterms|4\nattributes|13\nsemantic_fk|3\ncatalog_vectors|20\nsemantic_vectors|17\n",
+    "error": ""
+  },
+  "term_status": {
+    "exit_code": 0,
+    "result": "Customer|generated\nOrder|generated\nOrder Item|generated\nProduct|generated\n",
+    "error": ""
+  },
+  "mappings": {
+    "exit_code": 0,
+    "result": "customers|Customer\norder_items|Order Item\norders|Order\nproducts|Product\n",
+    "error": ""
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "ontology-demo-postgres",
+    "image": "sha256:e8d5705906235eb37953eaba46b51a273440dc3552fe1c8b5f2d743cfcb31350",
+    "status": "running",
+    "health": "healthy",
+    "exit_code": 0,
+    "ports": {
+      "5432/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "15440"
+        }
+      ]
+    }
+  },
+  {
+    "name": "ontology-demo-api",
+    "image": "sha256:e9ba4d3c45651e40b87b5fe7942f5d63d43eb1ff0c49afb71aaa848f6d863831",
+    "status": "running",
+    "health": "healthy",
+    "exit_code": 0,
+    "ports": {
+      "3001/tcp": null
+    }
+  },
+  {
+    "name": "ontology-demo-ingestion",
+    "image": "sha256:e9ba4d3c45651e40b87b5fe7942f5d63d43eb1ff0c49afb71aaa848f6d863831",
+    "status": "running",
+    "health": "healthy",
+    "exit_code": 0,
+    "ports": {
+      "3001/tcp": null
+    }
+  },
+  {
+    "name": "ontology-demo-web",
+    "image": "sha256:9d527db7d564c35085de94340f251147bd371d818dbe282c099bed5c9c0ec4ea",
+    "status": "running",
+    "health": "healthy",
+    "exit_code": 0,
+    "ports": {
+      "3000/tcp": [
+        {
+          "HostIp": "0.0.0.0",
+          "HostPort": "18040"
+        },
+        {
+          "HostIp": "::",
+          "HostPort": "18040"
+        }
+      ]
+    }
+  },
+  {
+    "name": "ontology-demo-migrate",
+    "image": "sha256:e9ba4d3c45651e40b87b5fe7942f5d63d43eb1ff0c49afb71aaa848f6d863831",
+    "status": "exited",
+    "health": "unhealthy",
+    "exit_code": 0,
+    "ports": {}
+  },
+  {
+    "name": "ontology-demo-frontend-migrate",
+    "image": "sha256:9d527db7d564c35085de94340f251147bd371d818dbe282c099bed5c9c0ec4ea",
+    "status": "exited",
+    "health": "unhealthy",
+    "exit_code": 0,
+    "ports": {}
+  }
+]

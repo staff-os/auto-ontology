@@ -1,0 +1,39 @@
+{
+  "source_commit": "a397a691000819ffd86457d9a09d1ee8c3ee7291",
+  "ossie_converter_commit": "ba8c7b8eb9be74f46a75c0389f2057f463e7eeb6",
+  "ossie_core_submodule_commit": "35a2ea37e0d852a4da142344f743e5e6981d0598",
+  "frontend_image": "sha256:9d527db7d564c35085de94340f251147bd371d818dbe282c099bed5c9c0ec4ea",
+  "frontend_migration_exit_code": 0,
+  "files_sha256": {
+    "Dockerfile": "42e4acab8c486422b1a483f6d5370e96ac38b18a5878f0fbb177d8f49ed5ac4e",
+    "frontend/Dockerfile": "c74ba4a6f77df85ac14fac1d5b2c789398fba35ca89cee3b2c13aff9de49aa3c",
+    "uv.lock": "295b00b108c4c79483e29080383db4431b2c3542d54d35d8e29608a51d77b4fd",
+    "frontend/pnpm-lock.yaml": "2587515aae61add6751d18b7bd6c8bd07662dd59b0b5651412a8329a97725943",
+    "auto_ontology/vdb/__init__.py": "fb8a37d3eba723f03b805732083ecc13e77ecdc59429e70f8b827d38b06d2741",
+    "dev_tools/sales_demo/seed.sql": "9a09c6eec08d10fc76a5a0c8ae73486609e834fde29bb2b1c12c9abf96228bd0",
+    "dev_tools/sales_demo/verify.py": "27dd943874062416be40f3106ff7cac8a969cc6cbe17d159ea019bcd95eb7ba9",
+    "auto_ontology/utils/embedding.py": "6536d82f2a3041b979752dd8521219ad8d58d8b9e72224e6c390d8028d9081b3"
+  },
+  "build_network": "Temporary SSH HTTPS proxy for public dependency hosts; no proxy configured in application environment",
+  "patch": "EMBED_DIMENSIONS=1024; EMBED_INTERACTIVE_TIMEOUT_S=300; defaults remain 2048 and 60",
+  "backend_image": "sha256:e9ba4d3c45651e40b87b5fe7942f5d63d43eb1ff0c49afb71aaa848f6d863831",
+  "backend_build_proxy_persisted": false,
+  "backend_migration": {
+    "exit_code": 0,
+    "status": "exited"
+  },
+  "frontend_migration": {
+    "exit_code": 0,
+    "status": "exited"
+  },
+  "initial_backend_image": "sha256:88b067bd82fc88d85efbffd94c403e09a58ffb7ed9b01d36d24d9d198b2bb09d",
+  "runtime_versions": {
+    "python": "3.12.16",
+    "fastapi": "0.141.1",
+    "sqlalchemy": "2.0.52",
+    "langchain-nvidia-ai-endpoints": "1.4.3",
+    "langchain-postgres": "0.0.17",
+    "next": "16.4.6",
+    "node": "22.23.5"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "database_id": "00336670-989e-4819-8922-97651ac868ea",
+  "column_id": "3e435f98-5779-4a88-a130-b08c002f5bcb",
+  "term_id": "cabf3b7a-84bc-4d54-855d-cb127f740768",
+  "attribute_id": "e13c3674-f004-4e81-9249-a1f06131677c",
+  "description": "整行折扣金额，单位人民币 CNY；不是百分比，也不是单件折扣。Whole-line discount amount in CNY, not a rate or percentage. Subtract it exactly once per order_items row: quantity * unit_price - discount_amount.",
+  "validation": {
+    "data": {
+      "valid": true,
+      "expression": "SELECT i.quantity * i.unit_price - i.discount_amount AS net_sales_amount FROM sales.order_items i JOIN sales.orders o ON i.order_id = o.order_id WHERE o.status = 'completed'"
+    }
+  },
+  "readback": {
+    "id": "c51ce1cb-a8d2-40c0-b457-e37a81211f04",
+    "name": "Net Sales Amount",
+    "description": "净销售额，单位 CNY：quantity * unit_price - discount_amount；整行折扣只扣一次。Net sales revenue per order item, completed orders only. Grain: item_id; sum over items for product, region or total revenue. Filter periods by orders.order_date. Cancelled and refunded orders are excluded. Source columns are NOT NULL. Empty populations have no amount unless the caller specifies zero.",
+    "description_suggestion": null,
+    "expression": "SELECT i.quantity * i.unit_price - i.discount_amount AS net_sales_amount FROM sales.order_items i JOIN sales.orders o ON i.order_id = o.order_id WHERE o.status = 'completed'",
+    "source": "manual",
+    "sql": "SELECT i.quantity * i.unit_price - i.discount_amount AS net_sales_amount FROM sales.order_items i JOIN sales.orders o ON i.order_id = o.order_id WHERE o.status = 'completed'",
+    "sql_id": null,
+    "certified": false,
+    "term_id": "cabf3b7a-84bc-4d54-855d-cb127f740768",
+    "term_name": "Order Item",
+    "database_name": null,
+    "owner_id": null,
+    "zones": [],
+    "tags": [],
+    "created": "2026-12-04T05:21:41.990591Z",
+    "modified": null,
+    "created_by": "0de9374f-0e0c-44c8-a1b8-8dbeaf81f6cd",
+    "modified_by": null,
+    "created_by_user": {
+      "id": "0de9374f-0e0c-44c8-a1b8-8dbeaf81f6cd",
+      "name": "ontology-admin@example.local",
+      "email": "ontology-admin@example.local"
+    },
+    "modified_by_user": null
+  },
+  "exported_definition": {
+    "id": "c51ce1cb-a8d2-40c0-b457-e37a81211f04",
+    "name": "Net Sales Amount",
+    "description": "净销售额，单位 CNY：quantity * unit_price - discount_amount；整行折扣只扣一次。Net sales revenue per order item, completed orders only. Grain: item_id; sum over items for product, region or total revenue. Filter periods by orders.order_date. Cancelled and refunded orders are excluded. Source columns are NOT NULL. Empty populations have no amount unless the caller specifies zero.",
+    "sql": "SELECT i.quantity * i.unit_price - i.discount_amount AS net_sales_amount FROM sales.order_items i JOIN sales.orders o ON i.order_id = o.order_id WHERE o.status = 'completed'",
+    "sql_column_is": [
+      "b73809bc-d506-4234-b2cc-14c419eefcdd",
+      "1ea8cf35-0309-415b-a813-65f9ca0dd444",
+      "aaf1e31f-91be-44cc-8f41-ee028c8aa36d",
+      "3e435f98-5779-4a88-a130-b08c002f5bcb",
+      "482130c6-779b-4155-8a4c-692d5079e830",
+      "bc73fe0d-ae1e-4510-aa4e-b359833dc75d"
+    ],
+    "term_id": "cabf3b7a-84bc-4d54-855d-cb127f740768"
+  },
+  "unrelated_export_content_unchanged": true,
+  "before_sha256": "a0c6f7fcfcd819c84ec0830cdb81b18ab2f6d1552a07117b2c10bcef33c1576c",
+  "original_backup_sha256": "92011f55e9a28444793906a7575108683d0efef5fd6e5cae8a63929c29c9408c",
+  "after_sha256": "a0c6f7fcfcd819c84ec0830cdb81b18ab2f6d1552a07117b2c10bcef33c1576c",
+  "certification": "No certification flags were set by this script",
+  "rollback": "Restore saved column and attribute descriptions through PATCH; delete the created SQL attribute only after checking its id. No reset or replace import was used."
+}

@@ -1,0 +1,122 @@
+{
+  "checked_at": "2026-12-04T07:56:23.155768+00:00",
+  "containers": [
+    {
+      "name": "/ontology-demo-api",
+      "image_id": "sha256:8683f85d80271e7011d2da51a77a693f8bea36ffa41a7f8bb3b0871ff253b1ce",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-04T07:44:46.631132814Z"
+    },
+    {
+      "name": "/ontology-demo-web",
+      "image_id": "sha256:b1228a6afb1bf6cf9432e455ad720d9acbf57a0267a5e2edadfe09170567ccb3",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-04T07:31:49.659754167Z"
+    },
+    {
+      "name": "/ontology-demo-ingestion",
+      "image_id": "sha256:dac4e4540315bda542a66b890a7e5e440f842a0c084a1121f42bcbdd77917171",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-04T06:03:44.489966608Z"
+    },
+    {
+      "name": "/ontology-demo-postgres",
+      "image_id": "sha256:e8d5705906235eb37953eaba46b51a273440dc3552fe1c8b5f2d743cfcb31350",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-04T03:51:15.521100269Z"
+    }
+  ],
+  "source_files": [
+    {
+      "file": "auto_ontology/server/sql_attributes/service.py",
+      "server_sha256": "56fea19fad344145e301f54de34329cbb9b01ebdd77a69cd242f6f2ec559c0b9",
+      "local_sha256": "56fea19fad344145e301f54de34329cbb9b01ebdd77a69cd242f6f2ec559c0b9",
+      "matched": true
+    },
+    {
+      "file": "auto_ontology/server/tests/test_sql_attribute_database_scope.py",
+      "server_sha256": "a056b3e90493dd0e858e2a9747552687cf8622d8d5c157da20dd6eaafab2c628",
+      "local_sha256": "a056b3e90493dd0e858e2a9747552687cf8622d8d5c157da20dd6eaafab2c628",
+      "matched": true
+    },
+    {
+      "file": "auto_ontology/retrieval/text_to_sql/connector_routing.py",
+      "server_sha256": "bae600e928dbf204b1706f9caafdfb98e70766f6d2f2dd3f919b8333fc639cfa",
+      "local_sha256": "bae600e928dbf204b1706f9caafdfb98e70766f6d2f2dd3f919b8333fc639cfa",
+      "matched": true
+    },
+    {
+      "file": "auto_ontology/retrieval/text_to_sql/tests/test_connector_routing.py",
+      "server_sha256": "be9ba5bd8ab1c7af6d097205b88e4f9fae9b90e054224fbc518f39a9b85a0643",
+      "local_sha256": "be9ba5bd8ab1c7af6d097205b88e4f9fae9b90e054224fbc518f39a9b85a0643",
+      "matched": true
+    },
+    {
+      "file": "frontend/components/chatPage/ChatView.tsx",
+      "server_sha256": "16de87dad919808cfc13031cef8815d605eb03bff1c65d4a53cd89208745915c",
+      "local_sha256": "16de87dad919808cfc13031cef8815d605eb03bff1c65d4a53cd89208745915c",
+      "matched": true
+    },
+    {
+      "file": "frontend/lib/useChat.ts",
+      "server_sha256": "6526bb21fe05a0ee9720304ade5ef8e1cc40e229d41ab44f1320b6c63a07da1f",
+      "local_sha256": "6526bb21fe05a0ee9720304ade5ef8e1cc40e229d41ab44f1320b6c63a07da1f",
+      "matched": true
+    },
+    {
+      "file": "frontend/lib/i18n/zh-CN.json",
+      "server_sha256": "2ea0bab6571d0369ca7a1b4716b335cd7c91fe2b70e3253966e6a807769a24a8",
+      "local_sha256": "2ea0bab6571d0369ca7a1b4716b335cd7c91fe2b70e3253966e6a807769a24a8",
+      "matched": true
+    },
+    {
+      "file": "dev_tools/sales_demo/compose.override.yml",
+      "server_sha256": "4bed6e2bfba4b1b2304c6f797de5c7b717ae6693a89b426eb0aed9d7d8d9afe9",
+      "local_sha256": "4bed6e2bfba4b1b2304c6f797de5c7b717ae6693a89b426eb0aed9d7d8d9afe9",
+      "matched": true
+    },
+    {
+      "file": "auto_ontology/retrieval/text_to_sql/react/output_contract.py",
+      "server_sha256": "f19a92cb85ed29ebafc45bea61328afb0e384dcb7fad05e252ab2444d596a71e",
+      "local_sha256": "f19a92cb85ed29ebafc45bea61328afb0e384dcb7fad05e252ab2444d596a71e",
+      "matched": true
+    },
+    {
+      "file": "auto_ontology/retrieval/text_to_sql/react/loop.py",
+      "server_sha256": "7be38921b133820e1e7e501fbe015bc1839a70c1b34936c18df53b9f878cd6ad",
+      "local_sha256": "7be38921b133820e1e7e501fbe015bc1839a70c1b34936c18df53b9f878cd6ad",
+      "matched": true
+    },
+    {
+      "file": "auto_ontology/retrieval/text_to_sql/tests/test_output_contract.py",
+      "server_sha256": "9dc26d44bb2eaa1a3c52cd6e85f73ebb7da2dbc6d4391a194a742c72c794cace",
+      "local_sha256": "9dc26d44bb2eaa1a3c52cd6e85f73ebb7da2dbc6d4391a194a742c72c794cace",
+      "matched": true
+    },
+    {
+      "file": "auto_ontology/retrieval/text_to_sql/tests/test_answer_contract_integration.py",
+      "server_sha256": "5217fcf1f08eebb8815c9ee0aa58d896b769b537fa13e803b0564b720fe3efb0",
+      "local_sha256": "5217fcf1f08eebb8815c9ee0aa58d896b769b537fa13e803b0564b720fe3efb0",
+      "matched": true
+    }
+  ],
+  "post_acceptance_readonly_baseline": [
+    "sales_ui_repro_20261204",
+    "customers|4",
+    "products|3",
+    "orders|8",
+    "order_items|11",
+    "20400.00|4",
+    "East|11500.00",
+    "North|6500.00",
+    "South|2400.00",
+    "Laptop|14500.00",
+    "Desk|4700.00",
+    "Mouse|1200.00"
+  ],
+  "baseline_unchanged": true
+}

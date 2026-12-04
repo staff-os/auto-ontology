@@ -1,0 +1,20 @@
+{
+  "scope": "修复前在已部署容器内调用真实模型得到的独立诊断，不冒充公共 API 验收。",
+  "old_end_reason": "no_submission",
+  "old_final_answer": "I couldn't write a query that answers this question from the data I could find. Try rephrasing it, or name the table or measure you mean.",
+  "information_lookup_observed": true,
+  "text_submit_messages": [
+    {
+      "role": "ai",
+      "content": "{\"name\": \"submit\", \"arguments\": {\"sql\": \"\", \"response\": \"The catalog contains no data about advertising spend. None of the tables, columns, or definitions include metrics related to marketing expenses, budgets, or advertising costs. This information cannot be computed from the available sales order, product, or customer data.\", \"assumptions\": \"The question assumes advertising spend data exists in the catalog, but retrieves show it is not present.\"}}",
+      "tool_calls": []
+    },
+    {
+      "role": "ai",
+      "content": "{\"name\": \"submit\", \"arguments\": {\"sql\": \"\", \"response\": \"The catalog contains no data about advertising spend. None of the tables, columns, or definitions include metrics related to marketing expenses, budgets, or advertising costs. This information cannot be computed from the available sales order, product, or customer data.\", \"assumptions\": \"The question assumes advertising spend data exists in the catalog, but retrieves show it is not present.\"}}",
+      "tool_calls": []
+    }
+  ],
+  "finding": "模型已经写出明确的缺失数据说明，但 submit 被放在 content 的 JSON 中，tool_calls 为空；循环两次提示后仍无原生工具调用，最终丢弃说明。",
+  "fix": "只恢复完整、参数类型合法且当前可用的 submit JSON，并复用原有工具调度与全部提交校验。"
+}

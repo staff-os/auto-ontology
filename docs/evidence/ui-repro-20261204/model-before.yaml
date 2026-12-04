@@ -1,0 +1,326 @@
+data_layer:
+  databases:
+  - id: 9e17910e-d93d-4510-a508-f81d4f29de61
+    dialect: postgres
+    schemas:
+    - id: d7c9511c-0530-48af-8fed-8e8c030fa29c
+      name: sales
+      database_name: sales_ui_repro_20261204
+      tables:
+      - id: d786d559-a774-4318-aa22-61ebf934e16a
+        name: customers
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: 1c82a3bb-956f-4d4b-9f5d-5a48ea31e8b0
+          name: customer_id
+          description: ''
+          type: integer
+          sample_values:
+          - 1
+          - 2
+          - 3
+          - 4
+          is_nullable: false
+          is_unique: true
+        - id: 70c7167c-2bca-4eb0-800b-baaf36f76457
+          name: customer_name
+          description: ''
+          type: text
+          sample_values:
+          - Harbor Retail
+          - Pine Retail
+          - Lake Retail
+          - Hill Retail
+          is_nullable: false
+          is_unique: true
+        - id: 559cdadc-2869-4620-a22f-96255e889399
+          name: region
+          description: ''
+          type: text
+          sample_values:
+          - East
+          - North
+          - South
+          is_nullable: false
+          is_unique: false
+      - id: b03b8e7a-183d-4ef7-8f44-9f409671e8c0
+        name: order_items
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: 213f18bc-f8a5-476d-8869-8f32a78931e3
+          name: item_id
+          description: Unique identifier for an item in a transaction, with integer
+            values ranging from 1 to 5.
+          type: integer
+          sample_values:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          is_nullable: false
+          is_unique: true
+        - id: 06b5b30a-e103-4374-8e4b-81afd4fd6210
+          name: order_id
+          description: ''
+          type: integer
+          sample_values:
+          - 1001
+          - 1002
+          - 1003
+          - 1004
+          - 1005
+          is_nullable: false
+          is_unique: false
+        - id: 69e9ed8f-91e9-4775-8fcd-e519b400ea02
+          name: product_id
+          description: ''
+          type: integer
+          sample_values:
+          - 101
+          - 102
+          - 103
+          is_nullable: false
+          is_unique: false
+        - id: aab549f1-5bba-4d93-a750-7115447d2ebb
+          name: quantity
+          description: Number of units sold, represented as integer values such as
+            1, 2, 3, and 10.
+          type: integer
+          sample_values:
+          - 1
+          - 2
+          - 3
+          - 10
+          is_nullable: false
+          is_unique: false
+        - id: a836e241-4ce6-473f-8e03-c0780f84ba14
+          name: unit_price
+          description: Price per single unit of the item, with numeric values including
+            5000, 100, and 800.
+          type: numeric
+          sample_values:
+          - 5000
+          - 100
+          - 800
+          is_nullable: false
+          is_unique: false
+        - id: 6035dc84-51f3-45cc-bfa9-1975a88d2c62
+          name: discount_amount
+          description: Total discount applied to the item, represented as numeric
+            values like 0, 100, and 500.
+          type: numeric
+          sample_values:
+          - 0
+          - 100
+          - 500
+          is_nullable: false
+          is_unique: false
+      - id: d85a1d56-b45e-4da4-9ba9-a3ebef19b23b
+        name: orders
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: 5d2aea56-cc0a-4b0b-bcc3-c39a1e061343
+          name: order_id
+          description: Unique identifier for an order, represented as an integer with
+            sample values 1001, 1002, 1003, 1004, 1005.
+          type: integer
+          sample_values:
+          - 1001
+          - 1002
+          - 1003
+          - 1004
+          - 1005
+          is_nullable: false
+          is_unique: true
+        - id: c1a5a86d-5822-4bc0-b7b5-bf10a8811af1
+          name: customer_id
+          description: ''
+          type: integer
+          sample_values:
+          - 1
+          - 3
+          - 2
+          - 4
+          is_nullable: false
+          is_unique: false
+        - id: 40f0ad55-013a-4779-9839-602ae6bc3422
+          name: order_date
+          description: Date when the order was placed, stored in date format.
+          type: date
+          sample_values: []
+          is_nullable: false
+          is_unique: true
+        - id: 6edd68be-68b6-4a54-a035-b5536c0c6045
+          name: status
+          description: Current state of the order, with possible values indicating
+            completion, cancellation, or refund as text.
+          type: text
+          sample_values:
+          - completed
+          - cancelled
+          - refunded
+          is_nullable: false
+          is_unique: false
+      - id: bcc24634-6633-47f6-bc20-9376737ee64a
+        name: products
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: c94bf6eb-e316-417f-934d-d0345fb5d3a1
+          name: product_id
+          description: Unique integer identifier for a product, with sample values
+            101, 102, and 103.
+          type: integer
+          sample_values:
+          - 101
+          - 102
+          - 103
+          is_nullable: false
+          is_unique: true
+        - id: 2ef76e81-ce6e-4288-8b35-7f69fa5fd129
+          name: product_name
+          description: Text representation of the product's name, with examples including
+            Laptop, Mouse, and Desk.
+          type: text
+          sample_values:
+          - Laptop
+          - Mouse
+          - Desk
+          is_nullable: false
+          is_unique: true
+        - id: 14e3d490-86c1-4186-81d4-866751575739
+          name: category
+          description: Text classification of the product's type, with examples such
+            as Electronics and Furniture.
+          type: text
+          sample_values:
+          - Electronics
+          - Furniture
+          is_nullable: false
+          is_unique: false
+  foreign_keys:
+  - source_column_id: 69e9ed8f-91e9-4775-8fcd-e519b400ea02
+    target_column_id: c94bf6eb-e316-417f-934d-d0345fb5d3a1
+  - source_column_id: c1a5a86d-5822-4bc0-b7b5-bf10a8811af1
+    target_column_id: 1c82a3bb-956f-4d4b-9f5d-5a48ea31e8b0
+  - source_column_id: 06b5b30a-e103-4374-8e4b-81afd4fd6210
+    target_column_id: 5d2aea56-cc0a-4b0b-bcc3-c39a1e061343
+  joins: []
+semantic_layer:
+  terms:
+  - id: 90781936-56f6-41db-bf67-c9387fe5ece7
+    name: Customer (sales_ui_repro_20261204.sales.customers)
+    description: ''
+    generation_status: generated
+    generation_note: null
+    represents:
+    - d786d559-a774-4318-aa22-61ebf934e16a
+    columns_attributes:
+    - id: 0e785fac-4627-4f95-ade0-cb3b5c7ee56d
+      name: Customer ID
+      description: Unique identifier for a customer, used to reference the customer
+        in orders.
+      column_id: 1c82a3bb-956f-4d4b-9f5d-5a48ea31e8b0
+    - id: 4f1b9da2-0c9d-4648-9cc5-0ebb342ba953
+      name: Region
+      description: Geographical region where the customer is located, such as East,
+        North, or South.
+      column_id: 559cdadc-2869-4620-a22f-96255e889399
+    - id: fe566cb1-e15b-4156-aefe-a7d329ef51bb
+      name: Customer Name
+      description: Name of the customer business entity.
+      column_id: 70c7167c-2bca-4eb0-800b-baaf36f76457
+  - id: 717e0d9a-e5b2-464f-a01c-bd4cdd7fb561
+    name: Order Item (sales_ui_repro_20261204.sales.order_items)
+    description: Details of individual items within a transaction
+    generation_status: generated
+    generation_note: null
+    represents:
+    - b03b8e7a-183d-4ef7-8f44-9f409671e8c0
+    columns_attributes:
+    - id: 1c9c936b-cfc1-4f95-a527-f09ed889c287
+      name: Item ID
+      description: Identifies each item in a transaction with a unique integer value
+        between 1 and 5.
+      column_id: 213f18bc-f8a5-476d-8869-8f32a78931e3
+    - id: 4ab9fd7f-1385-4293-82de-ebdfa4e590a1
+      name: Discount Amount
+      description: Shows the total discount applied to the item, with numeric values
+        including 0, 100, or 500.
+      column_id: 6035dc84-51f3-45cc-bfa9-1975a88d2c62
+    - id: 7b3e5a04-b4a8-4f05-9dc0-4a796b100867
+      name: Quantity
+      description: Indicates the number of units sold for the item, with values like
+        1, 2, 3, or 10.
+      column_id: aab549f1-5bba-4d93-a750-7115447d2ebb
+    - id: f3c938eb-6139-4334-ba89-dbb51dca87bb
+      name: Unit Price
+      description: Represents the price per unit of the item, with numeric values
+        such as 5000, 100, or 800.
+      column_id: a836e241-4ce6-473f-8e03-c0780f84ba14
+  - id: 46018deb-aaf4-4acd-a547-4fb7cc82e9b1
+    name: Order (sales_ui_repro_20261204.sales.orders)
+    description: ''
+    generation_status: generated
+    generation_note: null
+    represents:
+    - d85a1d56-b45e-4da4-9ba9-a3ebef19b23b
+    columns_attributes:
+    - id: 9a307415-1b44-43a7-8de5-3882a509be9c
+      name: Order ID
+      description: Unique identifier for an order, represented as a numeric code.
+      column_id: 5d2aea56-cc0a-4b0b-bcc3-c39a1e061343
+    - id: c7dd36a9-b115-422a-a8d0-b98114ce32eb
+      name: Order Date
+      description: Date when the order was placed, formatted as YYYY-MM-DD.
+      column_id: 40f0ad55-013a-4779-9839-602ae6bc3422
+    - id: dbbf2aaf-3baf-45cd-9de5-a8b905a10799
+      name: Order Status
+      description: Current status of the order, such as completed, cancelled, or refunded.
+      column_id: 6edd68be-68b6-4a54-a035-b5536c0c6045
+  - id: 1e1c13c3-5036-4f1b-a15d-8c43d92405e3
+    name: Product (sales_ui_repro_20261204.sales.products)
+    description: ''
+    generation_status: generated
+    generation_note: null
+    represents:
+    - bcc24634-6633-47f6-bc20-9376737ee64a
+    columns_attributes:
+    - id: 60db25ce-a3e5-4a96-b5a1-14bb681dd5a4
+      name: Product Name
+      description: Text representation of the product's name, such as Laptop or Mouse.
+      column_id: 2ef76e81-ce6e-4288-8b35-7f69fa5fd129
+    - id: ae5379ca-5a10-483e-b2da-3977623424e6
+      name: Category
+      description: Classification of the product's type, such as Electronics or Furniture.
+      column_id: 14e3d490-86c1-4186-81d4-866751575739
+    - id: b60e3879-2c20-41c4-af1d-85527f6801a3
+      name: Product ID
+      description: Unique integer identifier for a product, used to link orders to
+        specific products.
+      column_id: c94bf6eb-e316-417f-934d-d0345fb5d3a1
+  semantic_fks:
+  - column_attribute_id: 0e785fac-4627-4f95-ade0-cb3b5c7ee56d
+    column_id: c1a5a86d-5822-4bc0-b7b5-bf10a8811af1
+    use_in_join_paths: true
+  - column_attribute_id: b60e3879-2c20-41c4-af1d-85527f6801a3
+    column_id: 69e9ed8f-91e9-4775-8fcd-e519b400ea02
+    use_in_join_paths: true
+  - column_attribute_id: 9a307415-1b44-43a7-8de5-3882a509be9c
+    column_id: 06b5b30a-e103-4374-8e4b-81afd4fd6210
+    use_in_join_paths: true
+  sql_attributes:
+    manual: []
+    table: []
+    sql: []
+    bridge_table: []
+  custom_analyses: []
+zones: []

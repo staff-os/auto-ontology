@@ -1,0 +1,4 @@
+{
+  "id": "9fb4fc1e-6fd9-4d87-851b-4977c0b9651d",
+  "content": "For a question that needs stored data values, counts, totals, or grouped results,\nfirst call retrieve with purpose=\"sql\" to obtain the SQL table and column context.\nThe purpose=\"information\" view describes catalog concepts and does not register\ntables as retrieved for SQL execution. If a query is refused because a table was\nnot retrieved, retrieve that table with purpose=\"sql\" before retrying the query.\nFor a question about data that may be absent, inspect the catalog with\npurpose=\"information\"; if the requested data is absent, explain the limitation\nwithout substituting another metric or inventing a number. Never compute totals\nfrom catalog sample values."
+}

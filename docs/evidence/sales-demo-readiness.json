@@ -1,0 +1,131 @@
+{
+  "status": {
+    "calculated": true,
+    "running": false,
+    "last_success_at": "2026-12-04T05:02:14.529620+00:00",
+    "last_failure_at": null
+  },
+  "catalog": {
+    "data": [
+      {
+        "id": "00336670-989e-4819-8922-97651ac868ea",
+        "name": "sales_demo",
+        "description": null,
+        "num_of_schemas": 1,
+        "owner_id": null,
+        "dialect": null,
+        "created": "2026-12-04T04:47:08.492488Z",
+        "pulled": "2026-12-04T04:56:12Z",
+        "schemas": []
+      }
+    ],
+    "count": 1
+  },
+  "terms": {
+    "terms": [
+      {
+        "id": "23bd7394-ed45-41a8-bdda-fa700809cbb5",
+        "name": "Customer",
+        "description": "",
+        "synonyms": [],
+        "name_certified": false,
+        "description_certified": false,
+        "certification": "pending",
+        "owner_id": null,
+        "zones": [],
+        "schema_names": [
+          "sales"
+        ],
+        "tags": []
+      },
+      {
+        "id": "d6e5edb1-db5f-4e77-a83a-448a23c5fc7d",
+        "name": "Order",
+        "description": "Represents a customer order with core attributes",
+        "synonyms": [],
+        "name_certified": false,
+        "description_certified": false,
+        "certification": "pending",
+        "owner_id": null,
+        "zones": [],
+        "schema_names": [
+          "sales"
+        ],
+        "tags": []
+      },
+      {
+        "id": "cabf3b7a-84bc-4d54-855d-cb127f740768",
+        "name": "Order Item",
+        "description": "Represents individual items within a transaction, including pricing and quantity details.",
+        "synonyms": [],
+        "name_certified": false,
+        "description_certified": false,
+        "certification": "pending",
+        "owner_id": null,
+        "zones": [],
+        "schema_names": [
+          "sales"
+        ],
+        "tags": []
+      },
+      {
+        "id": "8a31c870-a79c-4aa1-bbe2-e4fa14997a67",
+        "name": "Product",
+        "description": "",
+        "synonyms": [],
+        "name_certified": false,
+        "description_certified": false,
+        "certification": "pending",
+        "owner_id": null,
+        "zones": [],
+        "schema_names": [
+          "sales"
+        ],
+        "tags": []
+      }
+    ],
+    "total": 4,
+    "column_attribute_counts": [
+      {
+        "term_id": "23bd7394-ed45-41a8-bdda-fa700809cbb5",
+        "count": 3
+      },
+      {
+        "term_id": "8a31c870-a79c-4aa1-bbe2-e4fa14997a67",
+        "count": 3
+      },
+      {
+        "term_id": "cabf3b7a-84bc-4d54-855d-cb127f740768",
+        "count": 4
+      },
+      {
+        "term_id": "d6e5edb1-db5f-4e77-a83a-448a23c5fc7d",
+        "count": 3
+      }
+    ],
+    "sql_attribute_counts": [
+      {
+        "term_id": "cabf3b7a-84bc-4d54-855d-cb127f740768",
+        "count": 1
+      }
+    ],
+    "related_counts": [
+      {
+        "term_id": "23bd7394-ed45-41a8-bdda-fa700809cbb5",
+        "count": 1
+      },
+      {
+        "term_id": "d6e5edb1-db5f-4e77-a83a-448a23c5fc7d",
+        "count": 3
+      },
+      {
+        "term_id": "cabf3b7a-84bc-4d54-855d-cb127f740768",
+        "count": 2
+      },
+      {
+        "term_id": "8a31c870-a79c-4aa1-bbe2-e4fa14997a67",
+        "count": 2
+      }
+    ]
+  }
+}

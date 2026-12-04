@@ -17,6 +17,7 @@ import {
 	type ConversationDetail,
 } from '@/api/conversations';
 import { semanticCompilationApi } from '@/api/settings';
+import { connectionsApi } from '@/api/connections';
 import { ChatSidebar } from './ChatSidebar';
 import { MessageList } from './MessageList';
 import { ChatInput } from './ChatInput';
@@ -36,6 +37,31 @@ export const ChatView = () => {
 	const [conversations, setConversations] = useState<Conversation[]>([]);
 	const [sidebarLoading, setSidebarLoading] = useState(true);
 	const [messageListLoading, setMessageListLoading] = useState<boolean>(focusId != null);
+	const [databases, setDatabases] = useState<string[]>([]);
+	const [targetDatabase, setTargetDatabase] = useState('');
+	const [databaseLoadFailed, setDatabaseLoadFailed] = useState(false);
+
+	useEffect(() => {
+		let active = true;
+		void connectionsApi
+			.getAll()
+			.then((result) => {
+				if (!active) return;
+				if (result.error) {
+					setDatabaseLoadFailed(true);
+					return;
+				}
+				setDatabases(
+					[...new Set(result.data.map((connection) => connection.database_name))].sort(),
+				);
+			})
+			.catch(() => {
+				if (active) setDatabaseLoadFailed(true);
+			});
+		return () => {
+			active = false;
+		};
+	}, []);
 	// null = still checking; false = semantic layer missing (block the chat area).
 	const [semanticReady, setSemanticReady] = useState<boolean | null>(null);
 	const loadedFocusRef = useRef<string | null>(null);
@@ -229,9 +255,9 @@ export const ChatView = () => {
 					return false;
 				}
 			}
-			return sendMessage(text, convId);
+			return sendMessage(text, convId, targetDatabase || undefined);
 		},
-		[activeConvId, sendMessage, refreshConversations, updateFocusInUrl],
+		[activeConvId, sendMessage, refreshConversations, updateFocusInUrl, targetDatabase],
 	);
 
 	return (
@@ -265,6 +291,35 @@ export const ChatView = () => {
 							messageListLoading={messageListLoading}
 						/>
 
+						{databases.length > 0 && (
+							<div className="border-t border-zinc-200 px-4 pt-3">
+								<label className="mx-auto flex max-w-3xl items-center gap-3 text-sm text-secondary">
+									{translateUI('Query database')}
+									<select
+										value={targetDatabase}
+										onChange={(event) => setTargetDatabase(event.target.value)}
+										disabled={isLoading}
+										className="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-surface-default px-3 py-2 text-heading"
+									>
+										<option value="">
+											{translateUI('All connected databases')}
+										</option>
+										{databases.map((database) => (
+											<option key={database} value={database}>
+												{database}
+											</option>
+										))}
+									</select>
+								</label>
+							</div>
+						)}
+						{databaseLoadFailed && (
+							<p role="status" className="px-4 text-sm text-secondary">
+								{translateUI(
+									'Could not load query databases. Refresh to try again.',
+								)}
+							</p>
+						)}
 						<ChatInput
 							onSend={handleSend}
 							onStop={stopGeneration}
