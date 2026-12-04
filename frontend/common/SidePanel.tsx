@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -150,7 +152,9 @@ const PanelBlock = ({
 		return (
 			<section className="min-w-0 overflow-hidden rounded-lg border border-[#e9eaea] bg-surface-default dark:border-[#2e2e33] dark:bg-[#18181b]">
 				<div className="flex h-9 items-center justify-between gap-2 border-b border-[#e9eaea] px-3 py-0.5 dark:border-[#2e2e33]">
-					<h2 className="text-sm font-semibold text-body">{title}</h2>
+					<h2 className="text-sm font-semibold text-body">
+						<LocalizedText message={title} />
+					</h2>
 					{action}
 				</div>
 				<div className={`min-w-0 ${bodyClassName}`}>{children}</div>
@@ -159,7 +163,9 @@ const PanelBlock = ({
 	}
 	return (
 		<section className="min-w-0">
-			<h2 className="mb-2 text-sm font-semibold text-heading">{title}</h2>
+			<h2 className="mb-2 text-sm font-semibold text-heading">
+				<LocalizedText message={title} />
+			</h2>
 			<div
 				className={`min-w-0 rounded-lg border bg-surface-default p-3.5 dark:bg-zinc-950 ${
 					editing
@@ -274,6 +280,8 @@ const TagEditor = ({
 	section: ComposerEntityTagsSection;
 	onChange: (id: string, value: string[]) => void;
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const [tags, setTags] = useState<ComposerTagChip[]>(() => [...section.tags].sort(byName));
 	const assigned = new Set(tags.map((tag) => tag.id));
 	const unassigned = section.options.filter((tag) => !assigned.has(tag.id));
@@ -298,8 +306,8 @@ const TagEditor = ({
 						unassigned.length === 0 ? (
 							<p className="px-3 py-1.5 text-xs text-secondary">
 								{section.options.length === 0
-									? 'No tags exist yet'
-									: 'Every tag is already applied'}
+									? translateUI('No tags exist yet')
+									: translateUI('Every tag is already applied')}
 							</p>
 						) : undefined
 					}
@@ -312,13 +320,15 @@ const TagEditor = ({
 							iconPosition="left"
 						>
 							<Icon name={IconName.Plus} className="h-3.5 w-3.5" />
-							Add Tag
+							<LocalizedText message={'Add Tag'} />
 						</Button>
 					)}
 				/>
 			</div>
 			{tags.length === 0 ? (
-				<p className="text-sm text-secondary">No Tags Added</p>
+				<p className="text-sm text-secondary">
+					<LocalizedText message={'No Tags Added'} />
+				</p>
 			) : (
 				<ul className="flex w-full min-w-0 flex-wrap gap-1.5">
 					{tags.map((tag) => (
@@ -338,7 +348,11 @@ const TagEditor = ({
 const TagList = ({ tags }: { tags: ComposerTagChip[] }) => {
 	const catalog = useContext(CatalogPanelContext);
 	if (tags.length === 0) {
-		return <p className="text-sm text-secondary">No Tags Added</p>;
+		return (
+			<p className="text-sm text-secondary">
+				<LocalizedText message={'No Tags Added'} />
+			</p>
+		);
 	}
 	return (
 		<ul className={`flex w-full min-w-0 flex-wrap ${catalog ? 'gap-2' : 'gap-1.5'}`}>
@@ -370,6 +384,8 @@ const CatalogTagsEditor = ({
 	section: ComposerEntityTagsSection;
 	onChange: (id: string, value: string[]) => void;
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const queryClient = useQueryClient();
 	const { track: trackCreation, session, saving } = useContext(CatalogTagCreationContext);
 	// The field opens the picker too, by pressing the plus button the picker hangs from.
@@ -454,7 +470,7 @@ const CatalogTagsEditor = ({
 				ref={fieldRef}
 				role="button"
 				tabIndex={0}
-				aria-label="Add tags"
+				aria-label={translateUI('Add tags')}
 				aria-disabled={saving || undefined}
 				onClick={() => {
 					if (!saving) plusRef.current?.click();
@@ -468,7 +484,9 @@ const CatalogTagsEditor = ({
 				className="cursor-pointer rounded-b-[7px] border border-dashed border-[var(--color-text-edit)] bg-[var(--color-surface-text-edit)] p-5"
 			>
 				{tags.length === 0 ? (
-					<p className="text-sm text-[#5a5e64] dark:text-[#b8b8c1]">Add Tags</p>
+					<p className="text-sm text-[#5a5e64] dark:text-[#b8b8c1]">
+						<LocalizedText message={'Add Tags'} />
+					</p>
 				) : (
 					<ul className="flex w-full min-w-0 flex-wrap gap-2">
 						{tags.map((tag) => (

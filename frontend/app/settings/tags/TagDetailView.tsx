@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -92,7 +94,7 @@ const TaggedByCell = ({ item }: { item: TagItem }) => {
 const COLUMNS: TableColumn<TagItem>[] = [
 	{
 		key: 'name',
-		header: 'Name',
+		header: <LocalizedText message={'Name'} />,
 		truncate: true,
 		title: (item) => item.name,
 		cell: (item) => (
@@ -104,7 +106,7 @@ const COLUMNS: TableColumn<TagItem>[] = [
 	},
 	{
 		key: 'type',
-		header: 'Type',
+		header: <LocalizedText message={'Type'} />,
 		width: 'w-44',
 		nowrap: true,
 		className: 'text-body dark:text-secondary',
@@ -112,7 +114,7 @@ const COLUMNS: TableColumn<TagItem>[] = [
 	},
 	{
 		key: 'path',
-		header: 'Location',
+		header: <LocalizedText message={'Location'} />,
 		truncate: true,
 		title: (item) => item.path ?? '',
 		className: 'text-body dark:text-secondary',
@@ -121,14 +123,14 @@ const COLUMNS: TableColumn<TagItem>[] = [
 	},
 	{
 		key: 'tagged_by',
-		header: 'Tagged By',
+		header: <LocalizedText message={'Tagged By'} />,
 		width: 'w-48',
 		nowrap: true,
 		cell: (item) => <TaggedByCell item={item} />,
 	},
 	{
 		key: 'tagged',
-		header: 'Tagged',
+		header: <LocalizedText message={'Tagged'} />,
 		width: 'w-32',
 		nowrap: true,
 		className: 'text-secondary',
@@ -156,6 +158,8 @@ type TagDetailViewProps = {
  * this page is titled with — is one small read that does not wait for them.
  */
 export const TagDetailView = ({ tagId }: TagDetailViewProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const router = useRouter();
 	// No loading flag beside these: the two reads render independently, and a
 	// tag that has not arrived is `tag == null`, which is what the title
@@ -226,9 +230,12 @@ export const TagDetailView = ({ tagId }: TagDetailViewProps) => {
 			<div className={`w-full space-y-5 ${TAGS_PANEL_PADDING}`}>
 				<EmptyState
 					icon={IconName.Tag}
-					title="This tag could not be opened"
+					title={translateUI('This tag could not be opened')}
 					description={error}
-					action={{ label: 'Back to Tags', onClick: () => router.push(TAGS_PATH) }}
+					action={{
+						label: translateUI('Back to Tags'),
+						onClick: () => router.push(TAGS_PATH),
+					}}
 				/>
 			</div>
 		);
@@ -261,8 +268,10 @@ export const TagDetailView = ({ tagId }: TagDetailViewProps) => {
 							    failed to load has no count rather than a count of
 							    none. */}
 							<span className="ml-auto shrink-0 text-xs text-secondary">
-								{itemsLoading || itemsError != null ? null : `${total} tagged · `}
-								Created {formatDate(tag.created)}
+								{itemsLoading || itemsError != null
+									? null
+									: translateUI('{value0} tagged · ', { value0: total })}
+								<LocalizedText message={'Created'} /> {formatDate(tag.created)}
 							</span>
 						</>
 					)}
@@ -275,7 +284,7 @@ export const TagDetailView = ({ tagId }: TagDetailViewProps) => {
 				) : null}
 
 				{itemsLoading ? (
-					<div role="status" aria-label="Loading tagged items">
+					<div role="status" aria-label={translateUI('Loading tagged items')}>
 						<SkeletonTable columns={5} rows={4} />
 					</div>
 				) : null}
@@ -294,8 +303,10 @@ export const TagDetailView = ({ tagId }: TagDetailViewProps) => {
 					<EmptyState
 						variant={EmptyStateVariant.Inline}
 						icon={IconName.Tag}
-						title="Nothing is tagged with this tag"
-						description="Terms, tables, columns, column attributes and SQL attributes carrying this tag will be listed here."
+						title={translateUI('Nothing is tagged with this tag')}
+						description={translateUI(
+							'Terms, tables, columns, column attributes and SQL attributes carrying this tag will be listed here.',
+						)}
 						className="rounded-lg border border-dashed border-zinc-200 bg-surface-default/70 dark:border-zinc-700 dark:bg-zinc-900/30"
 					/>
 				) : null}

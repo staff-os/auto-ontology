@@ -4,6 +4,7 @@
 
 'use client';
 
+import { useTranslation } from '@/contexts/LocaleContext';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon, IconName } from '@/common/icons';
@@ -162,6 +163,7 @@ export const NavRail = ({
 	showAnalysis?: boolean;
 }) => {
 	const pathname = usePathname();
+	const { t: translateUI } = useTranslation();
 	const visibleItems = navItems.filter(
 		(item) => (!item.adminOnly || isAdmin) && (showAnalysis || item.href !== '/analysis'),
 	);
@@ -202,7 +204,7 @@ export const NavRail = ({
 				>
 					<span aria-hidden className={`${NOTCH} ${NOTCH_TOP}`} />
 					<span aria-hidden className={`${NOTCH} ${NOTCH_BOTTOM}`} />
-					<span className="truncate">{item.label}</span>
+					<span className="truncate">{translateUI(item.label)}</span>
 				</span>
 			</Link>
 		);

@@ -4,6 +4,7 @@
 
 'use client';
 
+import { useTranslation } from '@/contexts/LocaleContext';
 import {
 	forwardRef,
 	useCallback,
@@ -81,6 +82,8 @@ export const TagInput = forwardRef<TagInputHandle, TagInputProps>(function TagIn
 	},
 	ref,
 ) {
+	const { t: translateUI } = useTranslation();
+
 	const inputRef = useRef<HTMLInputElement>(null);
 	const [draft, setDraft] = useState('');
 
@@ -198,7 +201,7 @@ export const TagInput = forwardRef<TagInputHandle, TagInputProps>(function TagIn
 						<button
 							type="button"
 							disabled={disabled}
-							aria-label={`Remove ${tag}`}
+							aria-label={translateUI('Remove {value0}', { value0: tag })}
 							onClick={(ev) => {
 								ev.stopPropagation();
 								removeAt(idx);
@@ -223,7 +226,7 @@ export const TagInput = forwardRef<TagInputHandle, TagInputProps>(function TagIn
 									ev.stopPropagation();
 									removeAt(idx);
 								}}
-								aria-label={`Remove ${tag}`}
+								aria-label={translateUI('Remove {value0}', { value0: tag })}
 								className="-mr-1 flex h-4 w-4 cursor-pointer items-center justify-center rounded-full text-[#3f6b00] transition-colors hover:bg-[#76b900]/25 hover:text-[#2c4d00] dark:text-[#cdeb86] dark:hover:bg-[#76b900]/30"
 							>
 								<svg
@@ -256,8 +259,8 @@ export const TagInput = forwardRef<TagInputHandle, TagInputProps>(function TagIn
 				onKeyDown={handleKeyDown}
 				onPaste={handlePaste}
 				onBlur={handleBlur}
-				placeholder={value.length === 0 ? placeholder : ''}
-				aria-label={ariaLabel ?? 'Add tag'}
+				placeholder={value.length === 0 ? translateUI(placeholder) : ''}
+				aria-label={ariaLabel ?? translateUI('Add tag')}
 				className="min-w-[6rem] flex-1 border-0 bg-transparent px-1 py-0.5 text-sm text-heading outline-none placeholder:text-secondary disabled:cursor-not-allowed"
 			/>
 		</div>

@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -106,6 +108,8 @@ const focusedTagType = (focusId: string | null): TagItemType | null => {
 };
 
 export function DataWorkspaceView() {
+	const { t: translateUI } = useTranslation();
+
 	// Where the tag picker's options are read from — shared with every other
 	// page that offers them, so walking the tree doesn't re-read the
 	// vocabulary at each table and column.
@@ -318,7 +322,7 @@ export function DataWorkspaceView() {
 	const handleSave = useCallback(
 		async (edits: Record<string, ComposerEditValue>) => {
 			if (focusedEntityId == null) {
-				return { error: true, message: 'No catalog node is selected' };
+				return { error: true, message: translateUI('No catalog node is selected') };
 			}
 			const { [TAGS_SECTION_ID]: tagEdit, ...nodeEdits } = edits;
 
@@ -327,7 +331,10 @@ export function DataWorkspaceView() {
 				if (nodePatch.owner_id === '') nodePatch.owner_id = null;
 				const res = await datasources.updateNode(focusedEntityId, nodePatch);
 				if (res.error) {
-					return { error: true, message: res.message ?? 'Failed to save changes' };
+					return {
+						error: true,
+						message: res.message ?? translateUI('Failed to save changes'),
+					};
 				}
 				applyNodePatch(focusedEntityId, nodePatch as CatalogNodePatch);
 			}
@@ -358,7 +365,7 @@ export function DataWorkspaceView() {
 
 			return { error: false };
 		},
-		[applyNodePatch, focusedEntityId, treeFocusId],
+		[translateUI, applyNodePatch, focusedEntityId, treeFocusId],
 	);
 
 	// Saves one schema from the database page's edit mode, then patches the tree
@@ -368,12 +375,15 @@ export function DataWorkspaceView() {
 			const nodePatch = { ...patch } as NodePatch;
 			const res = await datasources.updateNode(schemaId, nodePatch);
 			if (res.error) {
-				return { error: true, message: res.message ?? 'Failed to save changes' };
+				return {
+					error: true,
+					message: res.message ?? translateUI('Failed to save changes'),
+				};
 			}
 			applyNodePatch(schemaId, nodePatch as CatalogNodePatch);
 			return { error: false };
 		},
-		[applyNodePatch],
+		[translateUI, applyNodePatch],
 	);
 
 	// Saves one table from the schema page's edit mode (owner, description), then patches
@@ -385,7 +395,10 @@ export function DataWorkspaceView() {
 			if (Object.keys(patch).length > 0) {
 				const res = await datasources.updateNode(table.id, patch);
 				if (res.error) {
-					return { error: true, message: res.message ?? 'Failed to save changes' };
+					return {
+						error: true,
+						message: res.message ?? translateUI('Failed to save changes'),
+					};
 				}
 				applyNodePatch(table.id, patch as CatalogNodePatch);
 			}
@@ -405,7 +418,7 @@ export function DataWorkspaceView() {
 			}
 			return { error: false };
 		},
-		[applyNodePatch],
+		[translateUI, applyNodePatch],
 	);
 
 	// Certification saves immediately, independent of the description Save
@@ -499,7 +512,7 @@ export function DataWorkspaceView() {
 						⚠
 					</div>
 					<h2 className="text-xl font-semibold text-error-text">
-						Couldn&apos;t load databases
+						<LocalizedText message={"Couldn't load databases"} />
 					</h2>
 					<pre className="mt-4 max-w-full overflow-x-auto rounded-lg border border-error-bg bg-error-bg p-3 text-left text-xs text-error-text dark:border-error-bg dark:bg-error-bg">
 						{loadError}
@@ -511,7 +524,11 @@ export function DataWorkspaceView() {
 
 	if (loading && databases.length === 0) {
 		return (
-			<div className="flex h-full flex-1" role="status" aria-label="Loading databases">
+			<div
+				className="flex h-full flex-1"
+				role="status"
+				aria-label={translateUI('Loading databases')}
+			>
 				<aside className="w-[248px] shrink-0 border-r border-[#e9eaea] bg-white px-5 pt-12 dark:border-[#3a3a43] dark:bg-[#202026]">
 					<SkeletonBlock className="mb-5 h-6 w-24" />
 					<SkeletonRows rows={8} />
@@ -529,7 +546,7 @@ export function DataWorkspaceView() {
 			<EmptyState
 				variant={EmptyStateVariant.Borderless}
 				icon={IconName.Database}
-				title="No Databases Found"
+				title={translateUI('No Databases Found')}
 			/>
 		);
 	}

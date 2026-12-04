@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "pages": [
+    {
+      "path": "/settings/connections",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/settings/users",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/settings/zones",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/settings/rules",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/settings/semantic-input",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/settings/tags",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/settings/import-export",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/settings/management",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/settings/sso",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/exploration",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/discovery",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/analysis",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/analytics",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    },
+    {
+      "path": "/data",
+      "status": 200,
+      "htmlLang": "zh-CN"
+    }
+  ],
+  "dialogChineseAndEnglish": true,
+  "pageErrors": [],
+  "serverErrors": []
+}

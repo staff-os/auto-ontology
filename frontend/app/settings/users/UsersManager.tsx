@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSession } from '@/auth/auth-client';
@@ -48,6 +50,8 @@ const actionErrorMessage = (error: unknown, fallback: string): string => {
 };
 
 export const UsersManager = () => {
+	const { t: translateUI } = useTranslation();
+
 	const queryClient = useQueryClient();
 	const { data: session } = useSession();
 	const [users, setUsers] = useState<User[]>([]);
@@ -191,7 +195,7 @@ export const UsersManager = () => {
 	const columns: TableColumn<User>[] = [
 		{
 			key: 'user',
-			header: 'User',
+			header: <LocalizedText message={'User'} />,
 			cell: (user) => (
 				<div>
 					<div className="font-semibold">{user.name || '—'}</div>
@@ -201,14 +205,15 @@ export const UsersManager = () => {
 		},
 		{
 			key: 'role',
-			header: 'Role',
+			header: <LocalizedText message={'Role'} />,
 			width: 'w-32',
 			nowrap: true,
-			cell: (user) => (user.role === Role.Admin ? 'Admin' : 'Viewer'),
+			cell: (user) =>
+				user.role === Role.Admin ? translateUI('Admin') : translateUI('Viewer'),
 		},
 		{
 			key: 'actions',
-			header: 'Actions',
+			header: <LocalizedText message={'Actions'} />,
 			width: 'w-16',
 			nowrap: true,
 			headerClassName: 'text-right',
@@ -223,7 +228,7 @@ export const UsersManager = () => {
 						<PopoverMenu
 							items={[
 								{
-									label: 'Edit',
+									label: translateUI('Edit'),
 									icon: <Icon name={IconName.Pencil} className="h-3.5 w-3.5" />,
 									onClick: () => {
 										setEditError(null);
@@ -231,13 +236,13 @@ export const UsersManager = () => {
 									},
 								},
 								{
-									label: 'Reset Password',
+									label: translateUI('Reset Password'),
 									icon: <Icon name={IconName.Key} className="h-3.5 w-3.5" />,
 									onClick: () => resetPassword(user),
 									disabled: isSelf,
 								},
 								{
-									label: 'Delete',
+									label: translateUI('Delete'),
 									icon: <Icon name={IconName.Trash} className="h-3.5 w-3.5" />,
 									onClick: () => void deleteUser(user),
 									disabled: isLastAdmin,
@@ -252,7 +257,9 @@ export const UsersManager = () => {
 									type="button"
 									disabled={busy}
 									onClick={toggle}
-									aria-label={`Actions for ${user.name || user.email}`}
+									aria-label={translateUI('Actions for {value0}', {
+										value0: user.name || user.email,
+									})}
 								>
 									<Icon name={IconName.DotsVertical} className="h-4 w-4" />
 								</Button>
@@ -267,40 +274,41 @@ export const UsersManager = () => {
 	const invitationColumns: TableColumn<Invitation>[] = [
 		{
 			key: 'email',
-			header: 'Email',
+			header: <LocalizedText message={'Email'} />,
 			cell: (invitation) => invitation.email,
 		},
 		{
 			key: 'kind',
-			header: 'Type',
+			header: <LocalizedText message={'Type'} />,
 			width: 'w-36',
 			nowrap: true,
 			cell: (invitation) => invitationKindLabel[invitation.kind],
 		},
 		{
 			key: 'role',
-			header: 'Role',
+			header: <LocalizedText message={'Role'} />,
 			width: 'w-28',
 			nowrap: true,
-			cell: (invitation) => (invitation.role === Role.Admin ? 'Admin' : 'Viewer'),
+			cell: (invitation) =>
+				invitation.role === Role.Admin ? translateUI('Admin') : translateUI('Viewer'),
 		},
 		{
 			key: 'status',
-			header: 'Status',
+			header: <LocalizedText message={'Status'} />,
 			width: 'w-28',
 			nowrap: true,
 			cell: (invitation) => invitationStatusLabel[invitation.status],
 		},
 		{
 			key: 'expires',
-			header: 'Expires',
+			header: <LocalizedText message={'Expires'} />,
 			width: 'w-40',
 			nowrap: true,
 			cell: (invitation) => formatDate(invitation.expires_at, 'MMM DD YYYY HH:mm'),
 		},
 		{
 			key: 'link',
-			header: 'Link',
+			header: <LocalizedText message={'Link'} />,
 			truncate: true,
 			maxWidthClass: 'max-w-md',
 			title: (invitation) => invitation.url ?? '',
@@ -321,7 +329,7 @@ export const UsersManager = () => {
 		},
 		{
 			key: 'actions',
-			header: 'Actions',
+			header: <LocalizedText message={'Actions'} />,
 			width: 'w-28',
 			nowrap: true,
 			headerClassName: 'text-right',
@@ -334,7 +342,7 @@ export const UsersManager = () => {
 						disabled={busyId === invitation.id}
 						onClick={() => deleteInvitation(invitation)}
 					>
-						Delete
+						<LocalizedText message={'Delete'} />
 					</Button>
 				</div>
 			),
@@ -345,14 +353,20 @@ export const UsersManager = () => {
 		<div className="h-full overflow-auto p-6">
 			<div className="mx-auto max-w-6xl">
 				<div className="mb-4">
-					<h1 className="mb-1 text-xl font-semibold text-heading">Users</h1>
+					<h1 className="mb-1 text-xl font-semibold text-heading">
+						<LocalizedText message={'Users'} />
+					</h1>
 					<p className="text-xs text-secondary">
-						Admins manage users; viewers can read the other pages and use chat.
+						<LocalizedText
+							message={
+								'Admins manage users; viewers can read the other pages and use chat.'
+							}
+						/>
 					</p>
 				</div>
 
 				{loading ? (
-					<div role="status" aria-label="Loading users">
+					<div role="status" aria-label={translateUI('Loading users')}>
 						<SkeletonTable columns={3} rows={8} />
 					</div>
 				) : (
@@ -361,7 +375,7 @@ export const UsersManager = () => {
 						rows={users}
 						rowKey={(user) => user.id}
 						layout="auto"
-						emptyMessage="No Users Found"
+						emptyMessage={translateUI('No Users Found')}
 					/>
 				)}
 
@@ -370,11 +384,15 @@ export const UsersManager = () => {
 				<div className="mt-8">
 					<div className="mb-3 flex items-start justify-between gap-4">
 						<div className="min-w-0">
-							<h2 className="mb-1 text-sm font-semibold text-heading">Invitations</h2>
+							<h2 className="mb-1 text-sm font-semibold text-heading">
+								<LocalizedText message={'Invitations'} />
+							</h2>
 							<p className="text-xs text-secondary">
-								Invite by email. Copy the link and send it yourself — they set a
-								password on it. A join invite creates the account; a reset invite
-								only changes the password.
+								<LocalizedText
+									message={
+										'Invite by email. Copy the link and send it yourself — they set a password on it. A join invite creates the account; a reset invite only changes the password.'
+									}
+								/>
 							</p>
 						</div>
 						<Button
@@ -387,11 +405,11 @@ export const UsersManager = () => {
 							}}
 						>
 							<Icon name={IconName.Plus} className="mr-1.5 h-4 w-4" />
-							Invite
+							<LocalizedText message={'Invite'} />
 						</Button>
 					</div>
 					{loading ? (
-						<div role="status" aria-label="Loading invitations">
+						<div role="status" aria-label={translateUI('Loading invitations')}>
 							<SkeletonTable columns={5} rows={4} />
 						</div>
 					) : (
@@ -400,7 +418,7 @@ export const UsersManager = () => {
 							rows={invitations}
 							rowKey={(invitation) => invitation.id}
 							layout="auto"
-							emptyMessage="No Invitations"
+							emptyMessage={translateUI('No Invitations')}
 						/>
 					)}
 				</div>
@@ -434,13 +452,16 @@ export const UsersManager = () => {
 
 			<ConfirmModal
 				open={pendingDeleteUser !== null}
-				title="Delete User"
+				title={translateUI('Delete User')}
 				message={
 					pendingDeleteUser == null
 						? ''
-						: `Delete user "${pendingDeleteUser.name || pendingDeleteUser.email}"? This permanently removes the account and its data.`
+						: translateUI(
+								'Delete user "{value0}"? This permanently removes the account and its data.',
+								{ value0: pendingDeleteUser.name || pendingDeleteUser.email },
+							)
 				}
-				confirmLabel="Delete"
+				confirmLabel={translateUI('Delete')}
 				onConfirm={confirmDeleteUser}
 				onCancel={() => {
 					if (pendingDeleteUser == null || busyId !== pendingDeleteUser.id) {

@@ -58,7 +58,9 @@ const sectionForPath = (path: string): BreadcrumbItem | null => {
 		(prefix) => path === prefix || path.startsWith(`${prefix}/`),
 	);
 	const label = href == null ? undefined : SECTION_LABELS[href];
-	return href != null && label != null ? { label, href, icon: SECTION_ICONS[href] } : null;
+	return href != null && label != null
+		? { label, href, icon: SECTION_ICONS[href], translateLabel: true }
+		: null;
 };
 
 const crumbsForPath = (path: string): BreadcrumbItem[] => {
@@ -68,7 +70,9 @@ const crumbsForPath = (path: string): BreadcrumbItem[] => {
 
 	const slug = path.split('/')[2];
 	const label = slug == null ? undefined : SETTINGS_SECTION_LABELS[slug];
-	return label == null ? [section] : [section, { label, href: `/settings/${slug}` }];
+	return label == null
+		? [section]
+		: [section, { label, href: `/settings/${slug}`, translateLabel: true }];
 };
 
 const trailKey = (items: BreadcrumbItem[]): string =>

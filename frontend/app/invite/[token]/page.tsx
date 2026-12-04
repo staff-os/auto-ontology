@@ -2,6 +2,7 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
+import { LocalizedText } from '@/common/LocalizedText';
 import { Icon, IconName } from '@/common/icons';
 import { getOpenInvitation } from '@/lib/invitations';
 import { InviteSetPassword } from './InviteSetPassword';
@@ -13,7 +14,9 @@ const InviteInvalid = () => (
 				<Icon name={IconName.NvidiaLogo} className="h-6 w-6" />
 				<span className="text-xl font-semibold text-heading">Auto Ontology</span>
 			</div>
-			<p className="text-sm text-body">This invitation is invalid or has expired.</p>
+			<p className="text-sm text-body">
+				<LocalizedText message={'This invitation is invalid or has expired.'} />
+			</p>
 		</div>
 	</div>
 );

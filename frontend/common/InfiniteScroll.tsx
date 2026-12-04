@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { Spinner } from '@/common/Spinner';
@@ -59,6 +61,8 @@ export const InfiniteScroll = ({
 	className,
 	children,
 }: InfiniteScrollProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const rootRef = useRef<HTMLDivElement>(null);
 	const sentinelRef = useRef<HTMLDivElement>(null);
 	// Held in a ref so a caller passing an inline callback doesn't tear down and
@@ -96,7 +100,7 @@ export const InfiniteScroll = ({
 			{hasMore && error == null && <div ref={sentinelRef} aria-hidden className="h-px" />}
 			{isLoading && (
 				<div className="flex justify-center py-4">
-					<Spinner aria-label="Loading more" className="h-6 w-6" />
+					<Spinner aria-label={translateUI('Loading more')} className="h-6 w-6" />
 				</div>
 			)}
 			{error != null && (
@@ -108,7 +112,7 @@ export const InfiniteScroll = ({
 						type="button"
 						onClick={onLoadMore}
 					>
-						Retry
+						<LocalizedText message={'Retry'} />
 					</Button>
 				</div>
 			)}

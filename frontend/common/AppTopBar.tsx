@@ -7,6 +7,7 @@
 import { Breadcrumbs } from '@/common/Breadcrumbs';
 import { GlobalSearch } from '@/common/GlobalSearch';
 import { UserMenu } from '@/common/UserMenu';
+import { LanguageSwitcher } from '@/common/LanguageSwitcher';
 import { useBreadcrumbs } from '@/contexts/BreadcrumbContext';
 
 export const AppTopBar = ({ version }: { version?: string }) => {
@@ -25,6 +26,7 @@ export const AppTopBar = ({ version }: { version?: string }) => {
 			<div className="flex shrink-0 items-center gap-3">
 				{rightSlot ? <div className="flex items-center gap-2">{rightSlot}</div> : null}
 				<GlobalSearch />
+				<LanguageSwitcher />
 				<UserMenu version={version} />
 			</div>
 		</header>

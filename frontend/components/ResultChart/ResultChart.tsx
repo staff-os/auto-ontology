@@ -11,6 +11,8 @@
 
 'use client';
 
+import { useTranslation } from '@/contexts/LocaleContext';
+import { LocalizedText } from '@/common/LocalizedText';
 import { type FC, type MouseEvent, type ReactNode, useId, useMemo, useRef, useState } from 'react';
 import { CHART_WIDTH, chartHeight, plotBox } from './geometry';
 import { seriesColor } from './palette';
@@ -45,6 +47,8 @@ export const ResultChart: FC<{ spec: ChartSpec; truncation?: Truncation | null }
 	spec,
 	truncation = null,
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const layout = useMemo(() => {
 		const fmt = spec.y?.format ?? 'number';
 		const colors = spec.series.map((s, i) => seriesColor(s.color, i));
@@ -88,7 +92,10 @@ export const ResultChart: FC<{ spec: ChartSpec; truncation?: Truncation | null }
 		<figure
 			ref={wrapRef}
 			className="result-chart"
-			aria-label={`${spec.type} chart: ${spec.title}`}
+			aria-label={translateUI('{value0} chart: {value1}', {
+				value0: spec.type,
+				value1: spec.title,
+			})}
 		>
 			<ChartToolbar
 				spec={spec}
@@ -115,7 +122,10 @@ export const ResultChart: FC<{ spec: ChartSpec; truncation?: Truncation | null }
 				viewBox={`0 0 ${CHART_WIDTH} ${layout.height}`}
 				preserveAspectRatio="xMidYMid meet"
 				role="img"
-				aria-label={`${spec.type} chart: ${spec.title}`}
+				aria-label={translateUI('{value0} chart: {value1}', {
+					value0: spec.type,
+					value1: spec.title,
+				})}
 				className="result-chart-svg"
 			>
 				<defs>
@@ -139,7 +149,8 @@ export const ResultChart: FC<{ spec: ChartSpec; truncation?: Truncation | null }
 			</svg>
 			{truncation && (
 				<p className="result-chart-note">
-					Showing top {truncation.shown} of {truncation.total}
+					<LocalizedText message={'Showing top'} /> {truncation.shown}{' '}
+					<LocalizedText message={'of'} /> {truncation.total}
 				</p>
 			)}
 			{dataOpen && <ChartDataTable spec={spec} id={dataId} />}

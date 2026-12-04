@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useCallback } from 'react';
 
 import { termsApi } from '@/api/terms';
@@ -37,7 +39,11 @@ const TruncatedDescription = ({ text }: { text: string | null }) => {
 	const value = text?.trim() ?? '';
 
 	if (value === '') {
-		return <span className="italic text-secondary">No Description</span>;
+		return (
+			<span className="italic text-secondary">
+				<LocalizedText message={'No Description'} />
+			</span>
+		);
 	}
 
 	return <Text text={value} />;
@@ -45,6 +51,8 @@ const TruncatedDescription = ({ text }: { text: string | null }) => {
 
 /** Generic modal listing a Term's SQL Attributes. Reusable from any page that has a term id. */
 export const SqlAttributesModal = ({ term, onClose }: SqlAttributesModalProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const termId = term?.id ?? null;
 
 	const fetchPage = useCallback(
@@ -78,7 +86,8 @@ export const SqlAttributesModal = ({ term, onClose }: SqlAttributesModalProps) =
 				<div className="flex min-w-0 items-center gap-2">
 					<Icon name={IconName.Link} className="h-5 w-5 shrink-0 text-body" />
 					<Text as="h2" variant={TextVariant.Heading}>
-						{term?.name} — SQL Attributes ({total})
+						{term?.name} <LocalizedText message={'— SQL Attributes ('} />
+						{total})
 					</Text>
 				</div>
 				<Button
@@ -87,7 +96,7 @@ export const SqlAttributesModal = ({ term, onClose }: SqlAttributesModalProps) =
 					iconOnly
 					type="button"
 					onClick={onClose}
-					aria-label="Close SQL attributes"
+					aria-label={translateUI('Close SQL attributes')}
 				>
 					<Icon name={IconName.Close} className="h-4 w-4" />
 				</Button>
@@ -103,13 +112,16 @@ export const SqlAttributesModal = ({ term, onClose }: SqlAttributesModalProps) =
 				error={attributes.length > 0 ? error : null}
 			>
 				{loading ? (
-					<div role="status" aria-label="Loading SQL attributes">
+					<div role="status" aria-label={translateUI('Loading SQL attributes')}>
 						<SkeletonSqlBlocks withHeading />
 					</div>
 				) : error != null && attributes.length === 0 ? (
 					<p className="text-sm text-error-text">{error}</p>
 				) : attributes.length === 0 ? (
-					<EmptyState variant={EmptyStateVariant.Inline} title="No SQL Attributes" />
+					<EmptyState
+						variant={EmptyStateVariant.Inline}
+						title={translateUI('No SQL Attributes')}
+					/>
 				) : (
 					<ul className="space-y-4">
 						{attributes.map((attr) => (

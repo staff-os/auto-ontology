@@ -4,6 +4,7 @@
 
 'use client';
 
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
 	SinglePageComposer,
@@ -63,6 +64,8 @@ export const SinglePageView = ({
 	headerActions,
 	catalogStyle,
 }: SinglePageViewProps): React.JSX.Element | null => {
+	const { t: translateUI } = useTranslation();
+
 	const [loading, setLoading] = useState(true);
 	const [props, setProps] = useState<SinglePageFormat | null>(null);
 	const prevCoreRef = useRef<{
@@ -103,7 +106,7 @@ export const SinglePageView = ({
 
 	if (loading) {
 		return (
-			<div className="flex flex-1" role="status" aria-label="Loading details">
+			<div className="flex flex-1" role="status" aria-label={translateUI('Loading details')}>
 				<SkeletonDetail />
 			</div>
 		);

@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { invitationsApi } from '@/api/invitations';
@@ -26,6 +28,8 @@ type InviteSetPasswordProps = {
 };
 
 export const InviteSetPassword = ({ token, email, kind }: InviteSetPasswordProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const router = useRouter();
 	const [password, setPassword] = useState('');
 	const [confirm, setConfirm] = useState('');
@@ -79,8 +83,8 @@ export const InviteSetPassword = ({ token, email, kind }: InviteSetPasswordProps
 					<div className="flex w-full flex-col gap-4">
 						<p className="text-sm text-body">
 							{kind === InvitationKind.Reset
-								? 'Password updated. Sign in to continue.'
-								: 'Account created. Sign in to continue.'}
+								? translateUI('Password updated. Sign in to continue.')
+								: translateUI('Account created. Sign in to continue.')}
 						</p>
 						<Button
 							theme={ButtonTheme.Primary}
@@ -88,7 +92,7 @@ export const InviteSetPassword = ({ token, email, kind }: InviteSetPasswordProps
 							type="button"
 							onClick={() => router.push('/login')}
 						>
-							Sign in
+							<LocalizedText message={'Sign in'} />
 						</Button>
 					</div>
 				) : (
@@ -98,17 +102,19 @@ export const InviteSetPassword = ({ token, email, kind }: InviteSetPasswordProps
 					>
 						<p className="text-xs text-secondary">
 							{kind === InvitationKind.Reset
-								? 'Set a new password for '
-								: 'Set a password for '}
+								? translateUI('Set a new password for')
+								: translateUI('Set a password for')}
 							<span className="font-semibold text-body">{email}</span>
-							{kind === InvitationKind.Reset ? '.' : ' to finish joining.'}
+							{kind === InvitationKind.Reset
+								? '.'
+								: translateUI('to finish joining.')}
 						</p>
 						<div className="flex flex-col gap-1.5">
 							<label
 								htmlFor="invite-email"
 								className="text-xs font-semibold text-body dark:text-secondary"
 							>
-								Email
+								<LocalizedText message={'Email'} />
 							</label>
 							<input
 								id="invite-email"
@@ -123,7 +129,7 @@ export const InviteSetPassword = ({ token, email, kind }: InviteSetPasswordProps
 								htmlFor="invite-password"
 								className="text-xs font-semibold text-body dark:text-secondary"
 							>
-								Password
+								<LocalizedText message={'Password'} />
 							</label>
 							<input
 								id="invite-password"
@@ -142,7 +148,7 @@ export const InviteSetPassword = ({ token, email, kind }: InviteSetPasswordProps
 								htmlFor="invite-password-confirm"
 								className="text-xs font-semibold text-body dark:text-secondary"
 							>
-								Confirm password
+								<LocalizedText message={'Confirm password'} />
 							</label>
 							<input
 								id="invite-password-confirm"
@@ -164,10 +170,10 @@ export const InviteSetPassword = ({ token, email, kind }: InviteSetPasswordProps
 							disabled={submitting}
 						>
 							{submitting
-								? 'Saving…'
+								? translateUI('Saving…')
 								: kind === InvitationKind.Reset
-									? 'Save password'
-									: 'Create password'}
+									? translateUI('Save password')
+									: translateUI('Create password')}
 						</Button>
 					</form>
 				)}

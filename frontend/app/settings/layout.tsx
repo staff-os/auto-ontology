@@ -2,14 +2,12 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import type { Metadata } from 'next';
+import { localizedMetadata } from '@/lib/i18n/server';
 import { SettingsPanelLayout } from '@/components/settings/SettingsPanelLayout';
 import { requireAdmin } from '@/auth/auth-guards';
 import { readConnectionsEnvSource } from '@/lib/server/connections';
 
-export const metadata: Metadata = {
-	title: 'Settings',
-};
+export const generateMetadata = () => localizedMetadata('Settings');
 
 // The entire Settings section (Connections, Zones, Users, SSO) is admin-only.
 // This is the real gate; the nav rail also hides Settings from non-admins.

@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useCallback, useEffect, useState } from 'react';
 import { apiTokensApi, type ApiToken } from '@/api/apiTokens';
 import type { ResponseWithError } from '@/api/types';
@@ -39,6 +41,8 @@ const isExpired = (token: ApiToken): boolean =>
  * refetched — the list can only ever show the leading characters.
  */
 export const ApiTokensView = () => {
+	const { t: translateUI } = useTranslation();
+
 	const [tokens, setTokens] = useState<ApiToken[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState<string | null>(null);
@@ -125,15 +129,17 @@ export const ApiTokensView = () => {
 	const columns: TableColumn<ApiToken>[] = [
 		{
 			key: 'name',
-			header: 'Name',
+			header: <LocalizedText message={'Name'} />,
 			truncate: true,
 			cell: (token) => (
-				<span className="font-semibold text-heading">{token.name ?? 'Unnamed'}</span>
+				<span className="font-semibold text-heading">
+					{token.name ?? translateUI('Unnamed')}
+				</span>
 			),
 		},
 		{
 			key: 'start',
-			header: 'Token',
+			header: <LocalizedText message={'Token'} />,
 			width: 'w-44',
 			nowrap: true,
 			cell: (token) => (
@@ -144,21 +150,21 @@ export const ApiTokensView = () => {
 		},
 		{
 			key: 'created_at',
-			header: 'Created',
+			header: <LocalizedText message={'Created'} />,
 			width: 'w-32',
 			nowrap: true,
 			cell: (token) => formatDate(token.created_at),
 		},
 		{
 			key: 'last_request',
-			header: 'Last Used',
+			header: <LocalizedText message={'Last Used'} />,
 			width: 'w-32',
 			nowrap: true,
 			cell: (token) => (token.last_request ? formatDate(token.last_request) : 'Never'),
 		},
 		{
 			key: 'expires_at',
-			header: 'Expires',
+			header: <LocalizedText message={'Expires'} />,
 			width: 'w-32',
 			nowrap: true,
 			cell: (token) => {
@@ -172,7 +178,11 @@ export const ApiTokensView = () => {
 		},
 		{
 			key: 'actions',
-			header: <span className="sr-only">Actions</span>,
+			header: (
+				<span className="sr-only">
+					<LocalizedText message={'Actions'} />
+				</span>
+			),
 			width: 'w-16',
 			nowrap: true,
 			cell: (token) => (
@@ -180,7 +190,7 @@ export const ApiTokensView = () => {
 					theme={ButtonTheme.IconDanger}
 					size={Size.SMALL}
 					iconOnly
-					aria-label={`Revoke ${token.name ?? 'token'}`}
+					aria-label={translateUI('Revoke {value0}', { value0: token.name ?? 'token' })}
 					onClick={() => {
 						setRevokeError(null);
 						setRevoking(token);
@@ -197,15 +207,20 @@ export const ApiTokensView = () => {
 			<div className="w-full max-w-4xl space-y-5">
 				<div className="flex items-start justify-between gap-4">
 					<div className="min-w-0">
-						<h1 className="text-base font-semibold text-heading">API Tokens</h1>
+						<h1 className="text-base font-semibold text-heading">
+							<LocalizedText message={'API Tokens'} />
+						</h1>
 						<p className="mt-1 text-xs text-secondary">
-							Call the Auto Ontology API from scripts without signing in. A token acts
-							as you — it can do exactly what your account can, and nothing more.
+							<LocalizedText
+								message={
+									'Call the Auto Ontology API from scripts without signing in. A token acts as you — it can do exactly what your account can, and nothing more.'
+								}
+							/>
 						</p>
 					</div>
 					<Button theme={ButtonTheme.Primary} size={Size.SMALL} onClick={openCreate}>
 						<Icon name={IconName.Plus} className="mr-1.5 h-4 w-4" />
-						New Token
+						<LocalizedText message={'New Token'} />
 					</Button>
 				</div>
 
@@ -214,12 +229,15 @@ export const ApiTokensView = () => {
 						<div className="flex items-start justify-between gap-3">
 							<div className="min-w-0">
 								<h2 className="text-sm font-semibold text-heading">
-									Copy your token now
+									<LocalizedText message={'Copy your token now'} />
 								</h2>
 								<p className="mt-1 text-xs text-body dark:text-secondary">
-									Auto Ontology stores only a hash of it, so this is the one and
-									only time it can be shown. Send it as the <code>x-api-key</code>{' '}
-									header.
+									<LocalizedText
+										message={
+											'Auto Ontology stores only a hash of it, so this is the one and only time it can be shown. Send it as the'
+										}
+									/>{' '}
+									<code>x-api-key</code> <LocalizedText message={'header.'} />
 								</p>
 							</div>
 							<Button
@@ -227,7 +245,7 @@ export const ApiTokensView = () => {
 								size={Size.SMALL}
 								onClick={() => setFreshToken(null)}
 							>
-								Done
+								<LocalizedText message={'Done'} />
 							</Button>
 						</div>
 						<div className="group mt-3 flex items-center gap-2 rounded-md bg-zinc-900 px-3 py-2 dark:bg-zinc-950">
@@ -239,13 +257,19 @@ export const ApiTokensView = () => {
 					</div>
 				) : null}
 
-				{loading ? <p className="text-sm text-secondary">Loading…</p> : null}
+				{loading ? (
+					<p className="text-sm text-secondary">
+						<LocalizedText message={'Loading…'} />
+					</p>
+				) : null}
 
 				{!loading && tokens.length === 0 ? (
 					<EmptyState
 						icon={IconName.Key}
-						title="No API Tokens Yet"
-						description="Create one to authenticate scripts and scheduled jobs against the Auto Ontology API."
+						title={translateUI('No API Tokens Yet')}
+						description={translateUI(
+							'Create one to authenticate scripts and scheduled jobs against the Auto Ontology API.',
+						)}
 						variant={EmptyStateVariant.Dashed}
 					/>
 				) : null}
@@ -261,21 +285,27 @@ export const ApiTokensView = () => {
 				className="w-full max-w-md"
 			>
 				<div className="space-y-4 p-5">
-					<h2 className="text-sm font-semibold text-heading">New API token</h2>
+					<h2 className="text-sm font-semibold text-heading">
+						<LocalizedText message={'New API token'} />
+					</h2>
 
 					<label className="block space-y-1.5">
-						<span className="text-xs font-semibold text-body">Name</span>
+						<span className="text-xs font-semibold text-body">
+							<LocalizedText message={'Name'} />
+						</span>
 						<input
 							className={inputClassName}
 							value={name}
 							maxLength={64}
-							placeholder="nightly-report script"
+							placeholder={translateUI('nightly-report script')}
 							onChange={(event) => setName(event.target.value)}
 						/>
 					</label>
 
 					<label className="block space-y-1.5">
-						<span className="text-xs font-semibold text-body">Expires</span>
+						<span className="text-xs font-semibold text-body">
+							<LocalizedText message={'Expires'} />
+						</span>
 						<select
 							className={inputClassName}
 							value={expiryIndex}
@@ -283,7 +313,7 @@ export const ApiTokensView = () => {
 						>
 							{EXPIRY_OPTIONS.map((option, index) => (
 								<option key={option.label} value={index}>
-									{option.label}
+									{translateUI(option.label)}
 								</option>
 							))}
 						</select>
@@ -297,7 +327,7 @@ export const ApiTokensView = () => {
 							size={Size.SMALL}
 							onClick={() => setCreateOpen(false)}
 						>
-							Cancel
+							<LocalizedText message={'Cancel'} />
 						</Button>
 						<Button
 							theme={ButtonTheme.Primary}
@@ -307,7 +337,7 @@ export const ApiTokensView = () => {
 								void handleCreate();
 							}}
 						>
-							{creating ? 'Creating…' : 'Create token'}
+							{creating ? translateUI('Creating…') : translateUI('Create token')}
 						</Button>
 					</div>
 				</div>
@@ -315,14 +345,17 @@ export const ApiTokensView = () => {
 
 			<ConfirmModal
 				open={revoking !== null}
-				title="Revoke Token"
+				title={translateUI('Revoke Token')}
 				message={
 					<>
-						Any script using <strong>{revoking?.name ?? 'this token'}</strong> will stop
-						working immediately. This cannot be undone.
+						<LocalizedText message={'Any script using'} />{' '}
+						<strong>{revoking?.name ?? translateUI('this token')}</strong>{' '}
+						<LocalizedText
+							message={'will stop working immediately. This cannot be undone.'}
+						/>
 					</>
 				}
-				confirmLabel="Revoke"
+				confirmLabel={translateUI('Revoke')}
 				confirming={revokeBusy}
 				error={revokeError}
 				onConfirm={handleRevoke}

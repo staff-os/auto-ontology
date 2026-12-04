@@ -4,6 +4,7 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
 import Link from 'next/link';
 
 import { CertificationBadge } from '@/common/CertificationBadge';
@@ -42,13 +43,27 @@ export const TermsTable = ({ terms, owners, counts, edit }: TermsTableProps) => 
 		<table className="w-full border-collapse text-sm">
 			<thead>
 				<tr>
-					<th className={TABLE_HEADER_CELL}>Term Name</th>
-					<th className={`${TABLE_HEADER_CELL} w-px`}>Owner</th>
-					<th className={`${TABLE_HEADER_CELL} w-px text-center`}>Certification</th>
-					<th className={`${TABLE_HEADER_CELL} w-px text-center`}>Column Attributes</th>
-					<th className={`${TABLE_HEADER_CELL} w-px text-center`}>SQL Attributes</th>
-					<th className={`${TABLE_HEADER_CELL} w-px text-center`}>Related Terms</th>
-					<th className={`${TABLE_HEADER_CELL} w-80`}>Tags</th>
+					<th className={TABLE_HEADER_CELL}>
+						<LocalizedText message={'Term Name'} />
+					</th>
+					<th className={`${TABLE_HEADER_CELL} w-px`}>
+						<LocalizedText message={'Owner'} />
+					</th>
+					<th className={`${TABLE_HEADER_CELL} w-px text-center`}>
+						<LocalizedText message={'Certification'} />
+					</th>
+					<th className={`${TABLE_HEADER_CELL} w-px text-center`}>
+						<LocalizedText message={'Column Attributes'} />
+					</th>
+					<th className={`${TABLE_HEADER_CELL} w-px text-center`}>
+						<LocalizedText message={'SQL Attributes'} />
+					</th>
+					<th className={`${TABLE_HEADER_CELL} w-px text-center`}>
+						<LocalizedText message={'Related Terms'} />
+					</th>
+					<th className={`${TABLE_HEADER_CELL} w-80`}>
+						<LocalizedText message={'Tags'} />
+					</th>
 				</tr>
 			</thead>
 			<tbody>

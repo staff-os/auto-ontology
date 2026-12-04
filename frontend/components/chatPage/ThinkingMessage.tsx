@@ -4,6 +4,7 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
 import type { GraphStep } from '@/types/chat';
 import { Icon, IconName } from '@/common/icons';
 import { SqlBlock } from '@/common/SqlBlock';
@@ -46,7 +47,9 @@ export const ThinkingMessage = ({ steps, liveSql }: ThinkingMessageProps) => {
 					<div className="flex h-6 w-6 items-center justify-center rounded-md bg-action-light-hover">
 						<Icon name={IconName.NvidiaLogo} className="h-4 w-4 text-action" />
 					</div>
-					<span className="text-xs font-semibold text-body">Auto Ontology Agent</span>
+					<span className="text-xs font-semibold text-body">
+						<LocalizedText message={'Auto Ontology Agent'} />
+					</span>
 				</div>
 
 				{completedSteps.length > 0 && (

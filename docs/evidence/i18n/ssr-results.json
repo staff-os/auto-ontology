@@ -1,0 +1,20 @@
+[
+  {
+    "case": "first-visit",
+    "http_status": 200,
+    "html_lang": "zh-CN",
+    "passed": true
+  },
+  {
+    "case": "english",
+    "http_status": 200,
+    "html_lang": "en",
+    "passed": true
+  },
+  {
+    "case": "invalid",
+    "http_status": 200,
+    "html_lang": "zh-CN",
+    "passed": true
+  }
+]

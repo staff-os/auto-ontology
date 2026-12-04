@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useEffect, useState } from 'react';
 
 import { Button } from '@/common/Button';
@@ -26,7 +28,7 @@ const escapeCsv = (value: string) => `"${value.replace(/"/g, '""')}"`;
 const COLUMNS: TableColumn<ConversationAnalytics>[] = [
 	{
 		key: 'question_timestamp',
-		header: 'Timestamp',
+		header: <LocalizedText message={'Timestamp'} />,
 		width: 'w-44',
 		nowrap: true,
 		className: 'text-body',
@@ -34,7 +36,7 @@ const COLUMNS: TableColumn<ConversationAnalytics>[] = [
 	},
 	{
 		key: 'user',
-		header: 'User',
+		header: <LocalizedText message={'User'} />,
 		width: 'w-40',
 		nowrap: true,
 		truncate: true,
@@ -44,7 +46,7 @@ const COLUMNS: TableColumn<ConversationAnalytics>[] = [
 	},
 	{
 		key: 'source',
-		header: 'Source',
+		header: <LocalizedText message={'Source'} />,
 		width: 'w-24',
 		nowrap: true,
 		className: 'text-body uppercase',
@@ -53,7 +55,7 @@ const COLUMNS: TableColumn<ConversationAnalytics>[] = [
 	},
 	{
 		key: 'question',
-		header: 'Question',
+		header: <LocalizedText message={'Question'} />,
 		truncate: true,
 		className: 'text-body',
 		cell: (row) => row.question,
@@ -61,7 +63,7 @@ const COLUMNS: TableColumn<ConversationAnalytics>[] = [
 	},
 	{
 		key: 'response',
-		header: 'Reasoning',
+		header: <LocalizedText message={'Reasoning'} />,
 		truncate: true,
 		className: 'text-body',
 		cell: (row) => row.response,
@@ -77,6 +79,8 @@ const COLUMNS: TableColumn<ConversationAnalytics>[] = [
 ];
 
 export const AnalyticsView = () => {
+	const { t: translateUI } = useTranslation();
+
 	const [rows, setRows] = useState<ConversationAnalytics[]>([]);
 	const [total, setTotal] = useState(0);
 	const [loading, setLoading] = useState(true);
@@ -158,7 +162,9 @@ export const AnalyticsView = () => {
 		<div className="flex h-full w-full flex-col bg-surface-default dark:bg-[#0b0b0d]">
 			<header className="flex items-center gap-3 border-b border-zinc-200 px-6 py-4 dark:border-zinc-800">
 				<Icon name={IconName.ChartLine} className="h-5 w-5 text-body" />
-				<h1 className="text-xl font-semibold text-heading">Analytics</h1>
+				<h1 className="text-xl font-semibold text-heading">
+					<LocalizedText message={'Analytics'} />
+				</h1>
 				<div className="ml-auto">
 					<Button
 						theme={ButtonTheme.Primary}
@@ -168,14 +174,14 @@ export const AnalyticsView = () => {
 						disabled={total === 0 || downloading}
 						shadow
 					>
-						{downloading ? 'Preparing download…' : 'Download'}
+						{downloading ? translateUI('Preparing download…') : translateUI('Download')}
 					</Button>
 				</div>
 			</header>
 
 			<div className="flex-1 overflow-y-auto px-6 py-6">
 				{loading && (
-					<div role="status" aria-label="Loading analytics">
+					<div role="status" aria-label={translateUI('Loading analytics')}>
 						<SkeletonTable columns={6} rows={10} />
 					</div>
 				)}
@@ -183,8 +189,10 @@ export const AnalyticsView = () => {
 				{!loading && error == null && total === 0 && (
 					<EmptyState
 						icon={IconName.ChartLine}
-						title="No Analytics Recorded Yet"
-						description="Analytics are captured automatically when you send messages in a conversation."
+						title={translateUI('No Analytics Recorded Yet')}
+						description={translateUI(
+							'Analytics are captured automatically when you send messages in a conversation.',
+						)}
 					/>
 				)}
 
@@ -201,7 +209,7 @@ export const AnalyticsView = () => {
 			<Toast
 				open={error !== null}
 				message={error ?? ''}
-				title="Couldn't load analytics"
+				title={translateUI("Couldn't load analytics")}
 				variant={ToastVariant.Error}
 				onClose={() => setError(null)}
 			/>
@@ -209,7 +217,7 @@ export const AnalyticsView = () => {
 			<Toast
 				open={downloadError !== null}
 				message={downloadError ?? ''}
-				title="Couldn't download analytics"
+				title={translateUI("Couldn't download analytics")}
 				variant={ToastVariant.Error}
 				onClose={() => setDownloadError(null)}
 			/>

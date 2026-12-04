@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import type { ChangeEvent } from 'react';
 import { ProductSpinner } from '@/common/Spinner';
 import { Button } from '@/common/Button';
@@ -45,10 +47,12 @@ export const ConnectionConnectStep = ({
 	testDisabled = false,
 	testingConnection = false,
 }: ConnectionConnectStepProps) => {
+	const { t: translateUI } = useTranslation();
+
 	if (loading) {
 		return (
 			<div className="flex flex-1 items-center justify-center">
-				<ProductSpinner aria-label="Loading connection" />
+				<ProductSpinner aria-label={translateUI('Loading connection')} />
 			</div>
 		);
 	}
@@ -61,7 +65,7 @@ export const ConnectionConnectStep = ({
 	return (
 		<div className="flex flex-1 flex-col gap-4 p-2">
 			<p className="text-sm text-body dark:text-secondary">
-				Connect to {connectionDisplayName[connectionType]}
+				<LocalizedText message={'Connect to'} /> {connectionDisplayName[connectionType]}
 			</p>
 			<div className="flex w-full flex-col gap-3">
 				{fields.map((field) => {
@@ -76,7 +80,7 @@ export const ConnectionConnectStep = ({
 						return (
 							<label key={field.key} className="flex flex-col gap-1.5">
 								<span className="text-sm font-medium text-heading dark:text-zinc-200">
-									{field.label}
+									{translateUI(field.label)}
 								</span>
 								<select
 									value={values[field.key] ?? field.defaultValue ?? ''}
@@ -88,12 +92,14 @@ export const ConnectionConnectStep = ({
 								>
 									{field.options.map((option) => (
 										<option key={option.value} value={option.value}>
-											{option.label}
+											{translateUI(option.label)}
 										</option>
 									))}
 								</select>
 								{field.hint != null && (
-									<span className="text-xs text-secondary">{field.hint}</span>
+									<span className="text-xs text-secondary">
+										{translateUI(field.hint)}
+									</span>
 								)}
 							</label>
 						);
@@ -114,10 +120,12 @@ export const ConnectionConnectStep = ({
 										data-testid={`connection-field-${field.key}`}
 										className="h-4 w-4 rounded border-zinc-200 accent-action dark:border-zinc-700"
 									/>
-									{field.label}
+									{translateUI(field.label)}
 								</span>
 								{field.hint != null && (
-									<span className="text-xs text-secondary">{field.hint}</span>
+									<span className="text-xs text-secondary">
+										{translateUI(field.hint)}
+									</span>
 								)}
 							</label>
 						);
@@ -144,7 +152,7 @@ export const ConnectionConnectStep = ({
 						return (
 							<label key={field.key} className="flex flex-col gap-1.5">
 								<span className="text-sm font-semibold text-heading">
-									{field.label}
+									{translateUI(field.label)}
 									{field.optional ? null : (
 										<span className="ml-0.5 text-error-text">*</span>
 									)}
@@ -158,11 +166,15 @@ export const ConnectionConnectStep = ({
 								/>
 								{encoded !== '' && (
 									<span className="text-xs text-secondary">
-										{`Loaded ${Math.round((encoded.length * 3) / 4 / 1024)} KB`}
+										{translateUI('Loaded {value0} KB', {
+											value0: Math.round((encoded.length * 3) / 4 / 1024),
+										})}
 									</span>
 								)}
 								{field.hint != null && (
-									<span className="text-xs text-secondary">{field.hint}</span>
+									<span className="text-xs text-secondary">
+										{translateUI(field.hint)}
+									</span>
 								)}
 							</label>
 						);
@@ -177,7 +189,7 @@ export const ConnectionConnectStep = ({
 					return (
 						<label key={field.key} className="flex flex-col gap-1.5">
 							<span className="text-sm font-semibold text-heading">
-								{field.label}
+								{translateUI(field.label)}
 								{field.optional || keepsCurrent ? null : (
 									<span className="ml-0.5 text-error-text">*</span>
 								)}
@@ -188,7 +200,7 @@ export const ConnectionConnectStep = ({
 								<textarea
 									value={values[field.key] ?? ''}
 									onChange={onChange}
-									placeholder={field.placeholder}
+									placeholder={translateUI(field.placeholder ?? '')}
 									rows={5}
 									spellCheck={false}
 									readOnly={readOnly}
@@ -200,7 +212,7 @@ export const ConnectionConnectStep = ({
 									type={field.secret ? 'password' : 'text'}
 									value={values[field.key] ?? ''}
 									onChange={onChange}
-									placeholder={field.placeholder}
+									placeholder={translateUI(field.placeholder ?? '')}
 									autoComplete={field.secret ? 'new-password' : 'off'}
 									readOnly={readOnly}
 									data-testid={`connection-field-${field.key}`}
@@ -209,11 +221,15 @@ export const ConnectionConnectStep = ({
 							)}
 							{keepsCurrent && (
 								<span className="text-xs text-secondary">
-									Leave empty to keep the stored value.
+									<LocalizedText
+										message={'Leave empty to keep the stored value.'}
+									/>
 								</span>
 							)}
 							{field.hint != null && (
-								<span className="text-xs text-secondary">{field.hint}</span>
+								<span className="text-xs text-secondary">
+									{translateUI(field.hint)}
+								</span>
 							)}
 						</label>
 					);
@@ -228,7 +244,9 @@ export const ConnectionConnectStep = ({
 						onClick={onTestConnection}
 						disabled={testButtonDisabled}
 					>
-						{testingConnection ? 'Test Connection…' : 'Test Connection'}
+						{testingConnection
+							? translateUI('Test Connection…')
+							: translateUI('Test Connection')}
 					</Button>
 				)}
 				{testSuccessMessage != null && (

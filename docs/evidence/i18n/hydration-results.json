@@ -1,0 +1,30 @@
+{
+  "repeatReloads": [
+    {
+      "locale": "zh-CN",
+      "htmlLang": "zh-CN",
+      "pageErrors": 0
+    },
+    {
+      "locale": "en",
+      "htmlLang": "en",
+      "pageErrors": 0
+    },
+    {
+      "locale": "zh-CN",
+      "htmlLang": "zh-CN",
+      "pageErrors": 0
+    },
+    {
+      "locale": "en",
+      "htmlLang": "en",
+      "pageErrors": 0
+    },
+    {
+      "locale": "zh-CN",
+      "htmlLang": "zh-CN",
+      "pageErrors": 0
+    }
+  ],
+  "passed": true
+}

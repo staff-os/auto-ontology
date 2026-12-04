@@ -4,6 +4,7 @@
 
 'use client';
 
+import { useTranslation } from '@/contexts/LocaleContext';
 import {
 	PaginationArrowButton,
 	PaginationItemRangeText,
@@ -55,16 +56,6 @@ const bodyCellClasses = <T,>(column: TableColumn<T>, cellClassName: string): str
 		column.className,
 	);
 
-const defaultRangeText = ({
-	firstItemIndex,
-	lastItemIndex,
-	totalItems,
-}: {
-	firstItemIndex: number;
-	lastItemIndex: number;
-	totalItems: number;
-}) => `${firstItemIndex}-${lastItemIndex} out of ${totalItems}`;
-
 export const Table = <T,>({
 	columns,
 	rows,
@@ -85,6 +76,7 @@ export const Table = <T,>({
 	rowClickIsPointerShortcut = false,
 	emptyMessage,
 }: TableProps<T>) => {
+	const { t: translateUI } = useTranslation();
 	const baseRowClassName = rowClassName ?? DEFAULT_ROW;
 	const interactiveRowClassName = onRowClick
 		? cx(baseRowClassName, 'cursor-pointer')
@@ -192,12 +184,26 @@ export const Table = <T,>({
 					className="border-t border-zinc-200 px-4 py-3 dark:border-zinc-800"
 				>
 					<PaginationNavigationGroup withTabs>
-						<PaginationArrowButton direction="previous" />
+						<PaginationArrowButton
+							direction="previous"
+							aria-label={translateUI('Previous page')}
+						/>
 						<PaginationPageList />
-						<PaginationArrowButton direction="next" />
+						<PaginationArrowButton
+							direction="next"
+							aria-label={translateUI('Next page')}
+						/>
 					</PaginationNavigationGroup>
 					<PaginationItemRangeText
-						rangeTextFormatFn={pagination.rangeTextFormatFn ?? defaultRangeText}
+						rangeTextFormatFn={
+							pagination.rangeTextFormatFn ??
+							((range) =>
+								translateUI('{first}-{last} out of {total}', {
+									first: range.firstItemIndex,
+									last: range.lastItemIndex,
+									total: range.totalItems,
+								}))
+						}
 					/>
 				</PaginationRoot>
 			)}

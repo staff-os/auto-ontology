@@ -2,6 +2,7 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
+import { LocalizedText } from '@/common/LocalizedText';
 import Image from 'next/image';
 
 type NoResultsProps = {
@@ -38,6 +39,8 @@ export const NoResults = ({
 			unoptimized
 			className="hidden dark:block"
 		/>
-		<p className="text-sm text-[#2b3036] dark:text-[#f0f0f3]">{message}</p>
+		<p className="text-sm text-[#2b3036] dark:text-[#f0f0f3]">
+			<LocalizedText message={message} />
+		</p>
 	</div>
 );

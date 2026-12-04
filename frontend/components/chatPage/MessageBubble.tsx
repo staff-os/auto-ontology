@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useMemo } from 'react';
 import type { ChatMessage } from '@/types/chat';
 import { Button, CopyButton } from '@/common/Button';
@@ -40,45 +42,52 @@ const QueryResultsSection = ({
 	singleCell,
 	timestamp,
 	className,
-}: QueryResultsSectionProps) => (
-	<div className={className}>
-		<div className="mb-1 flex items-center justify-between">
-			<span className="text-xs font-semibold text-secondary">Query results</span>
-			{parsedTable && (
-				<Button
-					theme={ButtonTheme.Secondary}
-					size={Size.SMALL}
-					iconPosition="left"
-					title="Download the Query Results as CSV"
-					onClick={() => exportTable(parsedTable, timestamp)}
-				>
-					<Download className="h-3.5 w-3.5" />
-					CSV
-				</Button>
+}: QueryResultsSectionProps) => {
+	const { t: translateUI } = useTranslation();
+	return (
+		<div className={className}>
+			<div className="mb-1 flex items-center justify-between">
+				<span className="text-xs font-semibold text-secondary">
+					<LocalizedText message={'Query results'} />
+				</span>
+				{parsedTable && (
+					<Button
+						theme={ButtonTheme.Secondary}
+						size={Size.SMALL}
+						iconPosition="left"
+						title={translateUI('Download the Query Results as CSV')}
+						onClick={() => exportTable(parsedTable, timestamp)}
+					>
+						<Download className="h-3.5 w-3.5" />
+						CSV
+					</Button>
+				)}
+			</div>
+			{!sqlResponse && <p className="text-xs italic text-secondary">null</p>}
+			{sqlResponse && singleCell && (
+				<div className="rounded-lg border border-zinc-200 bg-surface-default px-3 py-2 dark:border-zinc-700 dark:bg-zinc-900">
+					<span className="text-xs text-secondary">{singleCell.column}: </span>
+					<span className="text-sm font-semibold text-heading">{singleCell.value}</span>
+				</div>
+			)}
+			{sqlResponse && parsedTable && !singleCell && <DynamicTable table={parsedTable} />}
+			{sqlResponse && !parsedTable && (
+				<div className="group relative overflow-hidden rounded-lg bg-zinc-900 dark:bg-zinc-950">
+					<div className="flex items-center justify-between border-b border-zinc-700 px-3 py-1.5">
+						{/* Dark in both themes, so the light-theme text tokens do not apply here. */}
+						<span className="text-xs font-semibold text-disabled">
+							<LocalizedText message={'Raw'} />
+						</span>
+						<CopyButton text={sqlResponse} />
+					</div>
+					<pre className="overflow-x-auto p-3 text-xs text-light">
+						<code>{sqlResponse}</code>
+					</pre>
+				</div>
 			)}
 		</div>
-		{!sqlResponse && <p className="text-xs italic text-secondary">null</p>}
-		{sqlResponse && singleCell && (
-			<div className="rounded-lg border border-zinc-200 bg-surface-default px-3 py-2 dark:border-zinc-700 dark:bg-zinc-900">
-				<span className="text-xs text-secondary">{singleCell.column}: </span>
-				<span className="text-sm font-semibold text-heading">{singleCell.value}</span>
-			</div>
-		)}
-		{sqlResponse && parsedTable && !singleCell && <DynamicTable table={parsedTable} />}
-		{sqlResponse && !parsedTable && (
-			<div className="group relative overflow-hidden rounded-lg bg-zinc-900 dark:bg-zinc-950">
-				<div className="flex items-center justify-between border-b border-zinc-700 px-3 py-1.5">
-					{/* Dark in both themes, so the light-theme text tokens do not apply here. */}
-					<span className="text-xs font-semibold text-disabled">Raw</span>
-					<CopyButton text={sqlResponse} />
-				</div>
-				<pre className="overflow-x-auto p-3 text-xs text-light">
-					<code>{sqlResponse}</code>
-				</pre>
-			</div>
-		)}
-	</div>
-);
+	);
+};
 
 type MessageBubbleProps = {
 	message: ChatMessage;

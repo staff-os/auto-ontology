@@ -4,6 +4,7 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
 import { CertificationBadge } from '@/common/CertificationBadge';
 import { CARD_SURFACE, TagsRow } from '@/components/dataPage/CatalogListParts';
 import { Icon, IconName } from '@/common/icons';
@@ -58,7 +59,7 @@ export const TermCard = ({ term, owners, stats, onClick }: TermCardProps) => {
 					<Text as="p" text={term.description} lines={3} variant={TextVariant.Body} />
 				) : (
 					<p className="text-sm italic text-[#5a5e64] dark:text-zinc-500">
-						No Description Available
+						<LocalizedText message={'No Description Available'} />
 					</p>
 				)}
 			</div>

@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
+import { cookies, headers } from 'next/headers';
+import { LocaleProvider } from '@/contexts/LocaleContext';
+import { LOCALE_COOKIE, resolveLocale } from '@/lib/i18n';
 import { Geist_Mono } from 'next/font/google';
 import { TooltipProvider } from '@nvidia/foundations-react-core';
 import {
 	HydrationBoundary,
 	QueryClient,
-	defaultShouldDehydrateQuery,
 	dehydrate,
 	type DehydratedState,
 } from '@tanstack/react-query';
@@ -52,36 +53,18 @@ export const metadata: Metadata = {
 };
 
 /**
- * The reads the whole app shares, started here so they arrive with the page
- * rather than after it: this layout survives every client navigation, so one
- * pass covers the session, not each route inside it.
- *
- * The zone list is asked for on the user's behalf, which is why the id goes
- * in: `zones` answers with what that account may see, and the cache keys it
- * the same way. Connections carry no such scope — the list route strips
- * credentials and answers every role alike — so one entry serves the session.
- *
- * All three are read here rather than in the section that happens to show
- * them: they describe the deployment rather than a page, and a picker that
- * has to wait for its own read is the thing this exists to remove. The cost
- * is three internal reads per *full* page load — client navigations reuse
- * them — and none of the three is awaited.
- *
- * That is also why the dehydrated state has to carry the pending queries
- * themselves, dehydrated alongside what `defaultShouldDehydrateQuery` already
- * keeps: the markup is not held back for lists the first screen may not even
- * show, and the browser subscribes to reads already in flight instead of
- * starting its own.
+ * 并行取得共享列表，再将同一份已完成的数据交给服务端和浏览器。
+ * 若传递 pending 查询，浏览器可能先收到结果，导致首屏骨架与实际列表不一致。
+ * 每个请求使用独立缓存，分区查询仍按当前用户限制可见范围。
  */
-const prefetchSharedData = (userId: string): DehydratedState => {
+const prefetchSharedData = async (userId: string): Promise<DehydratedState> => {
 	const queryClient = new QueryClient();
-	void queryClient.prefetchQuery(tagQueries.vocabulary());
-	void queryClient.prefetchQuery(zoneQueries.list(userId));
-	void queryClient.prefetchQuery(connectionQueries.list());
-	return dehydrate(queryClient, {
-		shouldDehydrateQuery: (query) =>
-			defaultShouldDehydrateQuery(query) || query.state.status === 'pending',
-	});
+	await Promise.all([
+		queryClient.prefetchQuery(tagQueries.vocabulary()),
+		queryClient.prefetchQuery(zoneQueries.list(userId)),
+		queryClient.prefetchQuery(connectionQueries.list()),
+	]);
+	return dehydrate(queryClient);
 };
 
 export default async function RootLayout({
@@ -90,6 +73,7 @@ export default async function RootLayout({
 	children: React.ReactNode;
 }>) {
 	const session = await getCurrentSession();
+	const locale = resolveLocale((await cookies()).get(LOCALE_COOKIE)?.value);
 	const isAdmin = session?.user.role === Role.Admin;
 	// Injected at runtime by the Helm chart from the chart version (.Chart.Version).
 	// Falls back to the package version where the chart does not set it (local dev).
@@ -106,7 +90,7 @@ export default async function RootLayout({
 
 	return (
 		<html
-			lang="en"
+			lang={locale}
 			className={`${geistMono.variable} h-full font-sans antialiased`}
 			suppressHydrationWarning
 		>
@@ -114,26 +98,31 @@ export default async function RootLayout({
 				<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
 			</head>
 			<body className="flex h-full flex-col bg-surface-default text-heading dark:bg-zinc-950">
-				<QueryProvider>
-					<TooltipProvider openDelayDuration={400} skipDelayDuration={0}>
-						{showAppChrome ? (
-							// Only the signed-in app reads the shared lists; the login
-							// and consent screens have no picker to fill and no session
-							// to read them with.
-							<HydrationBoundary state={prefetchSharedData(userId)}>
-								<BreadcrumbProvider>
-									<AppTopBar version={appVersion} />
-									<div className="flex min-h-0 flex-1">
-										<NavRail isAdmin={isAdmin} showAnalysis={showAnalysis} />
-										<div className="min-w-0 flex-1">{children}</div>
-									</div>
-								</BreadcrumbProvider>
-							</HydrationBoundary>
-						) : (
-							children
-						)}
-					</TooltipProvider>
-				</QueryProvider>
+				<LocaleProvider initialLocale={locale}>
+					<QueryProvider>
+						<TooltipProvider openDelayDuration={400} skipDelayDuration={0}>
+							{showAppChrome ? (
+								// Only the signed-in app reads the shared lists; the login
+								// and consent screens have no picker to fill and no session
+								// to read them with.
+								<HydrationBoundary state={await prefetchSharedData(userId)}>
+									<BreadcrumbProvider>
+										<AppTopBar version={appVersion} />
+										<div className="flex min-h-0 flex-1">
+											<NavRail
+												isAdmin={isAdmin}
+												showAnalysis={showAnalysis}
+											/>
+											<div className="min-w-0 flex-1">{children}</div>
+										</div>
+									</BreadcrumbProvider>
+								</HydrationBoundary>
+							) : (
+								children
+							)}
+						</TooltipProvider>
+					</QueryProvider>
+				</LocaleProvider>
 			</body>
 		</html>
 	);

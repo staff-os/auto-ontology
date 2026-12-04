@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useState } from 'react';
 import { Button } from '@/common/Button';
 import { Modal } from '@/common/modal';
@@ -31,6 +33,8 @@ export const EditUserModal = ({
 	onClose,
 	onEdit,
 }: EditUserModalProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const [name, setName] = useState(user.name);
 	const [role, setRole] = useState<Role>(user.role);
 
@@ -43,11 +47,15 @@ export const EditUserModal = ({
 					onEdit({ name: name.trim(), role });
 				}}
 			>
-				<h2 className="text-sm font-semibold text-heading">Edit user</h2>
+				<h2 className="text-sm font-semibold text-heading">
+					<LocalizedText message={'Edit user'} />
+				</h2>
 				<p className="text-xs text-secondary">{user.email}</p>
 
 				<label className="block space-y-1.5" htmlFor="edit-user-name">
-					<span className="text-xs font-semibold text-body">Name</span>
+					<span className="text-xs font-semibold text-body">
+						<LocalizedText message={'Name'} />
+					</span>
 					<input
 						id="edit-user-name"
 						className={inputClass}
@@ -60,7 +68,9 @@ export const EditUserModal = ({
 				</label>
 
 				<label className="block space-y-1.5" htmlFor="edit-user-role">
-					<span className="text-xs font-semibold text-body">Role</span>
+					<span className="text-xs font-semibold text-body">
+						<LocalizedText message={'Role'} />
+					</span>
 					<select
 						id="edit-user-role"
 						className={inputClass}
@@ -70,8 +80,12 @@ export const EditUserModal = ({
 							setRole(event.target.value === Role.Admin ? Role.Admin : Role.Viewer)
 						}
 					>
-						<option value={Role.Viewer}>Viewer</option>
-						<option value={Role.Admin}>Admin</option>
+						<option value={Role.Viewer}>
+							<LocalizedText message={'Viewer'} />
+						</option>
+						<option value={Role.Admin}>
+							<LocalizedText message={'Admin'} />
+						</option>
 					</select>
 				</label>
 
@@ -88,7 +102,7 @@ export const EditUserModal = ({
 						disabled={submitting}
 						onClick={onClose}
 					>
-						Cancel
+						<LocalizedText message={'Cancel'} />
 					</Button>
 					<Button
 						theme={ButtonTheme.Primary}
@@ -96,7 +110,7 @@ export const EditUserModal = ({
 						type="submit"
 						disabled={submitting || !name.trim()}
 					>
-						{submitting ? 'Saving…' : 'Save'}
+						{submitting ? translateUI('Saving…') : translateUI('Save')}
 					</Button>
 				</div>
 			</form>

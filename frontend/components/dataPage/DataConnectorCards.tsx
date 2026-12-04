@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { NoResults } from '@/common/EmptyState';
 import {
 	CatalogToolbar,
@@ -57,6 +59,8 @@ const connectorTypeLabel = (database: Database): string =>
 
 /** One connector: its icon and name, then owner, created and last-pulled. */
 const ConnectorCard = ({ database, owners }: ConnectorCardProps) => {
+	const { t: translateUI } = useTranslation();
+
 	return (
 		<Link
 			href={catalogPathFromFocusId(database.id)}
@@ -75,11 +79,11 @@ const ConnectorCard = ({ database, owners }: ConnectorCardProps) => {
 				</div>
 			</div>
 			<div className="flex flex-col px-5 pb-5">
-				<CardRow label="Owner">
+				<CardRow label={translateUI('Owner')}>
 					<OwnerLabel owner={findOwner(owners, database.owner_id)} inheritColor />
 				</CardRow>
-				<CardRow label="Created">{dateOrDash(database.created)}</CardRow>
-				<CardRow label="Last Pulled">{dateOrDash(database.pulled)}</CardRow>
+				<CardRow label={translateUI('Created')}>{dateOrDash(database.created)}</CardRow>
+				<CardRow label={translateUI('Last Pulled')}>{dateOrDash(database.pulled)}</CardRow>
 			</div>
 		</Link>
 	);
@@ -92,11 +96,21 @@ const ConnectorList = ({ databases, owners }: ConnectorListProps) => {
 			<table className="w-full border-collapse text-sm">
 				<thead>
 					<tr>
-						<th className={`${TABLE_HEADER_CELL} w-px text-center`}>Type</th>
-						<th className={TABLE_HEADER_CELL}>Name</th>
-						<th className={`${TABLE_HEADER_CELL} w-px`}>Owner</th>
-						<th className={`${TABLE_HEADER_CELL} w-px`}>Created At</th>
-						<th className={`${TABLE_HEADER_CELL} w-px`}>Last Pulled</th>
+						<th className={`${TABLE_HEADER_CELL} w-px text-center`}>
+							<LocalizedText message={'Type'} />
+						</th>
+						<th className={TABLE_HEADER_CELL}>
+							<LocalizedText message={'Name'} />
+						</th>
+						<th className={`${TABLE_HEADER_CELL} w-px`}>
+							<LocalizedText message={'Owner'} />
+						</th>
+						<th className={`${TABLE_HEADER_CELL} w-px`}>
+							<LocalizedText message={'Created At'} />
+						</th>
+						<th className={`${TABLE_HEADER_CELL} w-px`}>
+							<LocalizedText message={'Last Pulled'} />
+						</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -140,6 +154,8 @@ const ConnectorList = ({ databases, owners }: ConnectorListProps) => {
 
 /** The "All Data" landing page: connectors as cards or a list, with a toolbar. */
 export const DataConnectorCards = ({ databases, owners }: DataConnectorCardsProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const [query, setQuery] = useState('');
 	const [view, setView] = useCatalogView();
 
@@ -157,7 +173,7 @@ export const DataConnectorCards = ({ databases, owners }: DataConnectorCardsProp
 			<CatalogToolbar
 				query={query}
 				onQueryChange={setQuery}
-				searchLabel="Search data connectors"
+				searchLabel={translateUI('Search data connectors')}
 				view={view}
 				onViewChange={setView}
 				onDownload={handleDownload}

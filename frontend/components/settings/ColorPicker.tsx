@@ -4,6 +4,7 @@
 
 'use client';
 
+import { useTranslation } from '@/contexts/LocaleContext';
 import { Popover } from '@/common/Popover';
 import { ColorSwatch } from '@/components/settings/ColorSwatch';
 import { Size } from '@/enums/button';
@@ -27,6 +28,8 @@ export const ColorPicker = ({
 	onChange,
 	fallbackColorClass = 'bg-disabled',
 }: ColorPickerProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const selectedColorClass =
 		colors.find((color) => color.value === value)?.colorClass ?? fallbackColorClass;
 
@@ -39,8 +42,8 @@ export const ColorPicker = ({
 					colorClass={selectedColorClass}
 					size={Size.LARGE}
 					onClick={toggle}
-					aria-label="Pick Color"
-					title="Pick Color"
+					aria-label={translateUI('Pick Color')}
+					title={translateUI('Pick Color')}
 				/>
 			)}
 		>
@@ -55,8 +58,8 @@ export const ColorPicker = ({
 								onChange(color.value);
 								close();
 							}}
-							title={color.label}
-							aria-label={`Color ${color.label}`}
+							title={translateUI(color.label)}
+							aria-label={translateUI(color.label)}
 						/>
 					))}
 				</div>

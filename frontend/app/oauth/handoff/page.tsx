@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { Suspense, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Icon, IconName } from '@/common/icons';
@@ -24,6 +26,8 @@ const callbackError = (target: string | null): string | null => {
 };
 
 const HandoffStatus = () => {
+	const { t: translateUI } = useTranslation();
+
 	const params = useSearchParams();
 	const target = params.get('url');
 	const error = callbackError(target);
@@ -39,8 +43,8 @@ const HandoffStatus = () => {
 	}
 
 	return (
-		<OauthStatus title="Thank You">
-			Authentication successful. You can close this page.
+		<OauthStatus title={translateUI('Thank You')}>
+			<LocalizedText message={'Authentication successful. You can close this page.'} />
 		</OauthStatus>
 	);
 };
