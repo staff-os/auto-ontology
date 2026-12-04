@@ -4,6 +4,7 @@
 
 'use client';
 
+import { useTranslation } from '@/contexts/LocaleContext';
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { HeaderIcon } from '@/common/HeaderIcon';
@@ -26,6 +27,8 @@ export type CrumbIconName =
 
 export type BreadcrumbItem = {
 	label: string;
+	/** 仅路由内置文案翻译，用户命名的节点保持原文。 */
+	translateLabel?: boolean;
 	href?: string;
 	/** Icon shown ahead of the label. */
 	icon?: CrumbIconName;
@@ -80,11 +83,18 @@ const CRUMB_HOVER =
 	'hover:rounded-lg hover:bg-action-light-hover hover:text-action dark:hover:bg-action-light-hover';
 
 export const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
+	const { t: translateUI } = useTranslation();
+
 	return (
-		<nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-0.5 pl-1 pr-5">
+		<nav
+			aria-label={translateUI('Breadcrumb')}
+			className="flex min-w-0 items-center gap-0.5 pl-1 pr-5"
+		>
 			{items.map((item, i) => {
 				const isLast = i === items.length - 1;
-				const label = <Text text={item.label} />;
+				const label = (
+					<Text text={item.translateLabel ? translateUI(item.label) : item.label} />
+				);
 
 				return (
 					<Fragment key={i}>

@@ -4,7 +4,9 @@
 
 'use client';
 
-import { useState } from 'react';
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
+import { useState, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
 import { signOut, useSession } from '@/auth/auth-client';
 import { userCan } from '@/auth/permissions';
@@ -45,13 +47,21 @@ const isInModeList = (target: Node): boolean =>
 const itemClasses =
 	'flex w-full items-center gap-1 py-1 pl-3 text-left text-sm leading-5 text-body transition-colors hover:bg-action-light-hover hover:text-action active:bg-action-selected active:text-action disabled:cursor-not-allowed disabled:text-disabled disabled:hover:bg-transparent';
 
+// 登录缓存可能早于流式页面就绪；首屏保持与服务端一致，挂载后再显示用户菜单。
+const subscribeHydration = () => () => {};
+const clientHydrated = () => true;
+const serverHydrated = () => false;
+
 export const UserMenu = ({ version }: { version?: string }) => {
+	const { t: translateUI } = useTranslation();
+
 	const { data } = useSession();
 	const router = useRouter();
 	const [signingOut, setSigningOut] = useState(false);
 	const [mode, setMode] = useThemeMode();
 
-	if (!data) return null;
+	const hydrated = useSyncExternalStore(subscribeHydration, clientHydrated, serverHydrated);
+	if (!hydrated || !data) return null;
 
 	const { user } = data;
 	const initial = (user.name || user.email || '?').charAt(0).toUpperCase();
@@ -61,7 +71,8 @@ export const UserMenu = ({ version }: { version?: string }) => {
 		? user.role.charAt(0).toUpperCase() + user.role.slice(1).toLowerCase()
 		: null;
 	// The second line is the email, unless the name already is the email.
-	const secondaryLine = user.name && user.name !== user.email ? user.email : roleLabel;
+	const secondaryLine =
+		user.name && user.name !== user.email ? user.email : translateUI(roleLabel ?? '');
 
 	const canManageTokens = userCan(
 		{ id: user.id, role: user.role ?? null },
@@ -91,7 +102,7 @@ export const UserMenu = ({ version }: { version?: string }) => {
 					onClick={toggle}
 					aria-haspopup="menu"
 					aria-expanded={open}
-					aria-label="User menu"
+					aria-label={translateUI('User menu')}
 				>
 					{initial}
 				</SelectButton>
@@ -125,13 +136,13 @@ export const UserMenu = ({ version }: { version?: string }) => {
 								}}
 							>
 								<MenuIcon name="api-tokens" />
-								API Tokens
+								<LocalizedText message={'API Tokens'} />
 							</button>
 						) : null}
 						<div className="flex items-center justify-between py-1 pr-3 pl-3 text-sm leading-5 text-body">
 							<span className="flex items-center gap-1">
 								<MenuIcon name="theme" />
-								Mode
+								<LocalizedText message={'Mode'} />
 							</span>
 							<Popover
 								// `menu` gives the list arrow-key navigation, focus on the checked
@@ -145,16 +156,23 @@ export const UserMenu = ({ version }: { version?: string }) => {
 										onClick={toggle}
 										aria-haspopup="menu"
 										aria-expanded={open}
-										aria-label="Mode"
+										aria-label={translateUI('Mode')}
 										className={`flex items-center rounded-lg border border-action py-px pr-1 pl-2 text-xs leading-[18px] text-action transition-colors hover:bg-action-fill-hover hover:text-on-action ${open ? 'bg-action-fill-hover text-on-action' : ''}`}
 									>
-										{MODE_OPTIONS.find((o) => o.value === mode)?.label}
+										{translateUI(
+											MODE_OPTIONS.find((o) => o.value === mode)?.label ??
+												'Default',
+										)}
 										<MenuIcon name="chevron" />
 									</button>
 								)}
 							>
 								{({ close: closeModes }) => (
-									<div data-mode-menu role="menu" aria-label="Mode">
+									<div
+										data-mode-menu
+										role="menu"
+										aria-label={translateUI('Mode')}
+									>
 										{MODE_OPTIONS.map((option) => (
 											<button
 												key={option.value}
@@ -171,7 +189,7 @@ export const UserMenu = ({ version }: { version?: string }) => {
 														: 'text-body'
 												}`}
 											>
-												{option.label}
+												{translateUI(option.label)}
 											</button>
 										))}
 									</div>
@@ -187,7 +205,7 @@ export const UserMenu = ({ version }: { version?: string }) => {
 							}}
 						>
 							<MenuIcon name="sign-out" />
-							{signingOut ? 'Signing out…' : 'Sign out'}
+							{signingOut ? translateUI('Signing out…') : translateUI('Sign out')}
 						</button>
 						{version ? (
 							<>
@@ -195,7 +213,7 @@ export const UserMenu = ({ version }: { version?: string }) => {
 									<div className="h-px bg-[var(--color-menu-divider)]" />
 								</div>
 								<p className="py-1.5 pl-3 text-left text-xs leading-[18px] text-disabled">
-									Version {version}
+									<LocalizedText message={'Version'} /> {version}
 								</p>
 							</>
 						) : null}

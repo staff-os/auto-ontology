@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { Button } from '@/common/Button';
 import { Size, ButtonTheme } from '@/enums/button';
 import { Icon, IconName } from '@/common/icons';
@@ -58,75 +60,84 @@ export const ActiveTermCard = ({
 	onShowRelationships,
 	onShowColumnAttributes,
 	onShowSqlAttributes,
-}: ActiveTermCardProps) => (
-	<section className="absolute right-4 top-20 bottom-28 z-20 flex w-[380px] flex-col overflow-hidden rounded-lg border border-zinc-200 bg-surface-default shadow-xl dark:border-zinc-700 dark:bg-zinc-900">
-		<header className="flex shrink-0 items-center justify-between border-b border-zinc-200 px-4 py-2.5 dark:border-zinc-700">
-			<p className="text-xs font-semibold text-body">Showing info on this Semantic Object</p>
-			<Button
-				theme={ButtonTheme.IconNeutral}
-				size={Size.SMALL}
-				iconOnly
-				type="button"
-				onClick={onClose}
-				aria-label="Close term details"
-			>
-				<Icon name={IconName.Close} className="h-4 w-4" />
-			</Button>
-		</header>
-		<div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
-			<div className="flex items-start gap-2">
-				<Icon name={IconName.Terms} className="mt-0.5 h-5 w-5 shrink-0 text-body" />
-				<div className="min-w-0 flex-1 space-y-1">
-					<Text as="h2" text={node.name} variant={TextVariant.Heading} />
-					{node.synonyms.length > 0 && (
-						<Text as="p" variant={TextVariant.Caption}>
-							Synonyms: {node.synonyms.join(', ')}
-						</Text>
-					)}
-				</div>
-			</div>
-			<div className="self-start">
+}: ActiveTermCardProps) => {
+	const { t: translateUI } = useTranslation();
+	return (
+		<section className="absolute right-4 top-20 bottom-28 z-20 flex w-[380px] flex-col overflow-hidden rounded-lg border border-zinc-200 bg-surface-default shadow-xl dark:border-zinc-700 dark:bg-zinc-900">
+			<header className="flex shrink-0 items-center justify-between border-b border-zinc-200 px-4 py-2.5 dark:border-zinc-700">
+				<p className="text-xs font-semibold text-body">
+					<LocalizedText message={'Showing info on this Semantic Object'} />
+				</p>
 				<Button
-					theme={ButtonTheme.Primary}
+					theme={ButtonTheme.IconNeutral}
 					size={Size.SMALL}
+					iconOnly
 					type="button"
-					onClick={onView}
+					onClick={onClose}
+					aria-label={translateUI('Close term details')}
 				>
-					View Term
+					<Icon name={IconName.Close} className="h-4 w-4" />
 				</Button>
-			</div>
-			<div className="flex flex-col gap-2">
-				<PropertyRow label="Name" value={node.name} />
-				<PropertyRow label="Description" value={node.description ?? ''} />
-				<PropertyRow label="ID" value={node.id} monospace />
-			</div>
-			<div className="grid grid-cols-2 gap-2">
-				<span className="flex items-center justify-between gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs text-body dark:border-zinc-700">
-					Related Terms: {node.relationshipCount}
-					<DetailLinkButton
-						count={node.relationshipCount}
-						onClick={onShowRelationships}
-						label="View related Terms"
+			</header>
+			<div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
+				<div className="flex items-start gap-2">
+					<Icon name={IconName.Terms} className="mt-0.5 h-5 w-5 shrink-0 text-body" />
+					<div className="min-w-0 flex-1 space-y-1">
+						<Text as="h2" text={node.name} variant={TextVariant.Heading} />
+						{node.synonyms.length > 0 && (
+							<Text as="p" variant={TextVariant.Caption}>
+								<LocalizedText message={'Synonyms:'} /> {node.synonyms.join(', ')}
+							</Text>
+						)}
+					</div>
+				</div>
+				<div className="self-start">
+					<Button
+						theme={ButtonTheme.Primary}
+						size={Size.SMALL}
+						type="button"
+						onClick={onView}
+					>
+						<LocalizedText message={'View Term'} />
+					</Button>
+				</div>
+				<div className="flex flex-col gap-2">
+					<PropertyRow label={translateUI('Name')} value={node.name} />
+					<PropertyRow
+						label={translateUI('Description')}
+						value={node.description ?? ''}
 					/>
-				</span>
-				<span className="flex items-center justify-between gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs text-body dark:border-zinc-700">
-					Attribute Columns: {node.columnAttributesCount}
-					<DetailLinkButton
-						count={node.columnAttributesCount}
-						onClick={onShowColumnAttributes}
-						label="View Attribute Columns"
-					/>
-				</span>
-				<span className="flex items-center justify-between gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs text-body dark:border-zinc-700">
-					SQL Attributes: {node.sqlAttributesCount}
-					<DetailLinkButton
-						count={node.sqlAttributesCount}
-						onClick={onShowSqlAttributes}
-						label="View SQL attributes"
-					/>
-				</span>
+					<PropertyRow label="ID" value={node.id} monospace />
+				</div>
+				<div className="grid grid-cols-2 gap-2">
+					<span className="flex items-center justify-between gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs text-body dark:border-zinc-700">
+						<LocalizedText message={'Related Terms:'} /> {node.relationshipCount}
+						<DetailLinkButton
+							count={node.relationshipCount}
+							onClick={onShowRelationships}
+							label={translateUI('View related Terms')}
+						/>
+					</span>
+					<span className="flex items-center justify-between gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs text-body dark:border-zinc-700">
+						<LocalizedText message={'Attribute Columns:'} />{' '}
+						{node.columnAttributesCount}
+						<DetailLinkButton
+							count={node.columnAttributesCount}
+							onClick={onShowColumnAttributes}
+							label={translateUI('View Attribute Columns')}
+						/>
+					</span>
+					<span className="flex items-center justify-between gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs text-body dark:border-zinc-700">
+						<LocalizedText message={'SQL Attributes:'} /> {node.sqlAttributesCount}
+						<DetailLinkButton
+							count={node.sqlAttributesCount}
+							onClick={onShowSqlAttributes}
+							label={translateUI('View SQL attributes')}
+						/>
+					</span>
+				</div>
+				<ZonesRow zones={node.zones} />
 			</div>
-			<ZonesRow zones={node.zones} />
-		</div>
-	</section>
-);
+		</section>
+	);
+};

@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { Icon, IconName } from '@/common/icons';
 import { catalogNodeInfo } from '@/components/dataPage/catalog-node-utils';
 import { ExplorationLayer } from '@/enums/exploration';
@@ -18,6 +20,8 @@ type HoverNodeCardProps = {
 
 /** Read-only preview card that follows the cursor while hovering a graph node. */
 export const HoverNodeCard = ({ node, x, y }: HoverNodeCardProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const isSemantic = node.layer === ExplorationLayer.Semantic;
 
 	return (
@@ -44,7 +48,7 @@ export const HoverNodeCard = ({ node, x, y }: HoverNodeCardProps) => {
 						<h2 className="truncate text-sm font-semibold text-heading">{node.name}</h2>
 						<span className="shrink-0 text-xs capitalize text-secondary">
 							{node.layer === ExplorationLayer.Semantic
-								? 'Term'
+								? translateUI('Term')
 								: catalogNodeInfo[node.nodeType].title}
 						</span>
 					</div>
@@ -55,11 +59,11 @@ export const HoverNodeCard = ({ node, x, y }: HoverNodeCardProps) => {
 					)}
 					{node.layer === ExplorationLayer.Semantic && node.synonyms.length > 0 && (
 						<p className="mt-0.5 truncate text-xs text-secondary">
-							Synonyms: {node.synonyms.join(', ')}
+							<LocalizedText message={'Synonyms:'} /> {node.synonyms.join(', ')}
 						</p>
 					)}
 					<p className="mt-1 line-clamp-2 text-xs text-secondary">
-						{node.description || 'No Description'}
+						{node.description || translateUI('No Description')}
 					</p>
 				</div>
 			</div>
@@ -67,10 +71,10 @@ export const HoverNodeCard = ({ node, x, y }: HoverNodeCardProps) => {
 			{node.layer === ExplorationLayer.Data ? (
 				<dl className="mt-3 grid grid-cols-2 overflow-hidden rounded-md border border-zinc-200 text-xs dark:border-zinc-700">
 					{[
-						{ label: 'Columns', value: node.columnsCount },
-						{ label: 'SQL Queries', value: node.sqlCount },
-						{ label: 'Terms', value: node.termsCount },
-						{ label: 'Related Tables', value: node.relationshipCount },
+						{ label: translateUI('Columns'), value: node.columnsCount },
+						{ label: translateUI('SQL Queries'), value: node.sqlCount },
+						{ label: translateUI('Terms'), value: node.termsCount },
+						{ label: translateUI('Related Tables'), value: node.relationshipCount },
 					].map((item, index) => (
 						<div
 							key={item.label}
@@ -88,9 +92,12 @@ export const HoverNodeCard = ({ node, x, y }: HoverNodeCardProps) => {
 			) : (
 				<dl className="mt-3 grid grid-cols-3 overflow-hidden rounded-md border border-zinc-200 text-xs dark:border-zinc-700">
 					{[
-						{ label: 'Related Terms', value: node.relationshipCount },
-						{ label: 'Attribute Columns', value: node.columnAttributesCount },
-						{ label: 'SQL Attributes', value: node.sqlAttributesCount },
+						{ label: translateUI('Related Terms'), value: node.relationshipCount },
+						{
+							label: translateUI('Attribute Columns'),
+							value: node.columnAttributesCount,
+						},
+						{ label: translateUI('SQL Attributes'), value: node.sqlAttributesCount },
 					].map((item, index) => (
 						<div
 							key={item.label}

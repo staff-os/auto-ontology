@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/common/Button';
@@ -18,6 +20,8 @@ import { OauthStatus } from '@/app/oauth/OauthStatus';
 import { ButtonTheme, Size } from '@/enums/button';
 
 const ConsentForm = () => {
+	const { t: translateUI } = useTranslation();
+
 	const params = useSearchParams();
 	const [submitting, setSubmitting] = useState(false);
 	const [error, setError] = useState<string | null>(null);
@@ -54,16 +58,20 @@ const ConsentForm = () => {
 
 	if (outcome === 'granted') {
 		return (
-			<OauthStatus title="Thank You">
-				Authentication successful. You can close this page.
+			<OauthStatus title={translateUI('Thank You')}>
+				<LocalizedText message={'Authentication successful. You can close this page.'} />
 			</OauthStatus>
 		);
 	}
 
 	if (outcome === 'denied') {
 		return (
-			<OauthStatus title="Authorization Cancelled">
-				You can close this page and return to the application that started sign-in.
+			<OauthStatus title={translateUI('Authorization Cancelled')}>
+				<LocalizedText
+					message={
+						'You can close this page and return to the application that started sign-in.'
+					}
+				/>
 			</OauthStatus>
 		);
 	}
@@ -71,16 +79,21 @@ const ConsentForm = () => {
 	return (
 		<div className="flex w-full max-w-md flex-col gap-5">
 			<div className="space-y-2 text-center">
-				<h1 className="text-xl font-semibold text-heading">Authorize MCP access</h1>
+				<h1 className="text-xl font-semibold text-heading">
+					<LocalizedText message={'Authorize MCP access'} />
+				</h1>
 				<p className="text-sm text-body dark:text-secondary">
-					{clientId} is requesting access to Auto Ontology as your account.
+					{clientId}{' '}
+					<LocalizedText
+						message={'is requesting access to Auto Ontology as your account.'}
+					/>
 				</p>
 			</div>
 
 			{scopes.length ? (
 				<div className="rounded-md border border-zinc-200 p-4 dark:border-zinc-700">
 					<p className="mb-2 text-xs font-semibold text-body dark:text-secondary">
-						Requested access
+						<LocalizedText message={'Requested access'} />
 					</p>
 					<ul className="space-y-1 text-sm text-heading">
 						{scopes.map((scope) => (
@@ -100,7 +113,7 @@ const ConsentForm = () => {
 					disabled={submitting}
 					onClick={() => submit(false)}
 				>
-					Cancel
+					<LocalizedText message={'Cancel'} />
 				</Button>
 				<Button
 					theme={ButtonTheme.Primary}
@@ -109,7 +122,7 @@ const ConsentForm = () => {
 					disabled={submitting}
 					onClick={() => submit(true)}
 				>
-					{submitting ? 'Authorizing…' : 'Authorize'}
+					{submitting ? translateUI('Authorizing…') : translateUI('Authorize')}
 				</Button>
 			</div>
 		</div>

@@ -1,0 +1,8 @@
+{
+  "source_files": 658,
+  "mismatches": [],
+  "container": "/ontology-demo-web",
+  "image": "auto-ontology-frontend:a397a691-i18n-20261204",
+  "image_id": "sha256:6cb13da774bd550db21bd12b15b8aa41fb535f16b6c9880e7e1ee9297e64646d",
+  "health": "healthy"
+}

@@ -4,6 +4,7 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { CertificationBadge } from '@/common/CertificationBadge';
@@ -246,12 +247,14 @@ export const GlobalSearchResults = ({
 								<CertificationBadge status={status} iconOnly focusable={false} />
 							)}
 							<span className="ml-auto shrink-0 rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-semibold text-body dark:bg-zinc-800">
-								{typeLabel}
+								<LocalizedText message={typeLabel} />
 							</span>
 						</div>
 						{item.synonyms && item.synonyms.length > 0 ? (
 							<p className="min-w-0 truncate pl-6 text-xs text-secondary">
-								<span className="text-secondary">Synonyms: </span>
+								<span className="text-secondary">
+									<LocalizedText message={'Synonyms:'} />{' '}
+								</span>
 								{item.synonyms.map((synonym, index) => (
 									<span key={`${item.id}-${synonym}`}>
 										{index > 0 ? ', ' : null}
@@ -286,7 +289,9 @@ export const GlobalSearchResults = ({
 									name={SEARCH_TYPE_ICON[SearchObjectType.Term]}
 									className="h-3.5 w-3.5 shrink-0 text-secondary"
 								/>
-								<span className="shrink-0 text-secondary">Term: </span>
+								<span className="shrink-0 text-secondary">
+									<LocalizedText message={'Term:'} />{' '}
+								</span>
 								<span className="min-w-0 truncate">{termName}</span>
 							</p>
 						) : null}

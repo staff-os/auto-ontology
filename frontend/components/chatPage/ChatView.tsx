@@ -4,6 +4,7 @@
 
 'use client';
 
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ProductSpinner } from '@/common/Spinner';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -22,6 +23,8 @@ import { ChatInput } from './ChatInput';
 import { SemanticNotReady } from './SemanticNotReady';
 
 export const ChatView = () => {
+	const { t: translateUI } = useTranslation();
+
 	const router = useRouter();
 	const pathname = usePathname();
 	const searchParams = useSearchParams();
@@ -69,7 +72,7 @@ export const ChatView = () => {
 			setConversations(
 				summaries.map((s: ConversationSummary) => ({
 					id: s.id,
-					title: s.title || 'New conversation',
+					title: s.title || translateUI('New conversation'),
 					messages: [],
 					createdAt: new Date(s.created_at).getTime(),
 				})),
@@ -77,7 +80,7 @@ export const ChatView = () => {
 		} catch {
 			// ignore fetch errors
 		}
-	}, []);
+	}, [translateUI]);
 
 	// First load. `sidebarLoading` already starts true, so nothing is set up front.
 	useEffect(() => {
@@ -248,7 +251,7 @@ export const ChatView = () => {
 			<main className="flex min-w-0 flex-1 flex-col">
 				{semanticReady == null ? (
 					<div className="flex flex-1 items-center justify-center">
-						<ProductSpinner aria-label="Checking semantic layer" />
+						<ProductSpinner aria-label={translateUI('Checking semantic layer')} />
 					</div>
 				) : !semanticReady ? (
 					<SemanticNotReady />

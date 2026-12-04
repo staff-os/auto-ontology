@@ -2,6 +2,7 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
+import { LocalizedText } from '@/common/LocalizedText';
 import { Icon, IconName } from '@/common/icons';
 import { groupColorClass } from '@/lib/owners';
 import type { Owner } from '@/types/owners';
@@ -62,7 +63,9 @@ export const OwnerLabel = ({
 				}`}
 			>
 				<UnassignedIcon />
-				<span className="truncate">Unassigned</span>
+				<span className="truncate">
+					<LocalizedText message={'Unassigned'} />
+				</span>
 			</span>
 		);
 	}

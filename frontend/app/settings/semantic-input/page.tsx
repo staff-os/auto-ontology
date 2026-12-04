@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Icon, IconName } from '@/common/icons';
 import { SkeletonBlock, SkeletonTable } from '@/common/Skeleton';
@@ -36,6 +38,8 @@ const PromptEditor = ({
 	onSave: (content: string) => void;
 	onCancel: () => void;
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const [value, setValue] = useState(initialValue);
 	const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -47,7 +51,7 @@ const PromptEditor = ({
 		<div className="space-y-3 p-4">
 			<div className="rounded-lg border border-zinc-200/90 bg-surface-default p-4 dark:border-zinc-700/90 dark:bg-zinc-900/60">
 				<span className="mb-2 block text-xs font-semibold uppercase text-secondary">
-					Prompt
+					<LocalizedText message={'Prompt'} />
 				</span>
 				<div className="space-y-2">
 					<textarea
@@ -55,7 +59,7 @@ const PromptEditor = ({
 						value={value}
 						onChange={(e) => setValue(e.target.value)}
 						rows={3}
-						placeholder="Enter Your Custom Prompt Prefix…"
+						placeholder={translateUI('Enter Your Custom Prompt Prefix…')}
 						className="w-full resize-y rounded-md border border-zinc-200 bg-surface-default px-3 py-2 text-sm text-body outline-none transition-colors placeholder:text-secondary focus:border-action focus:ring-2 focus:ring-action/30 dark:border-zinc-700 dark:bg-zinc-900 dark:placeholder:text-disabled"
 					/>
 					<div className="flex justify-end gap-2">
@@ -65,7 +69,7 @@ const PromptEditor = ({
 							type="button"
 							onClick={onCancel}
 						>
-							Cancel
+							<LocalizedText message={'Cancel'} />
 						</Button>
 						<Button
 							theme={ButtonTheme.Primary}
@@ -73,7 +77,7 @@ const PromptEditor = ({
 							type="button"
 							onClick={() => onSave(value)}
 						>
-							Save
+							<LocalizedText message={'Save'} />
 						</Button>
 					</div>
 				</div>
@@ -90,42 +94,47 @@ const AcronymRow = ({
 	acronym: Acronym;
 	onEdit: (a: Acronym) => void;
 	onDelete: (a: Acronym) => void;
-}) => (
-	<tr className="border-b border-zinc-100 transition-colors last:border-b-0 hover:bg-zinc-50/80 dark:border-zinc-800 dark:hover:bg-zinc-900/50">
-		<td className="px-3 py-2 font-semibold text-heading">{acronym.name}</td>
-		<td className="px-3 py-2 wrap-anywhere text-heading">{acronym.description}</td>
-		<td className="relative px-2 py-2 text-right">
-			<PopoverMenu
-				items={[
-					{
-						label: 'Edit',
-						icon: <Icon name={IconName.Pencil} className="h-3.5 w-3.5" />,
-						onClick: () => onEdit(acronym),
-					},
-					{
-						label: 'Delete',
-						icon: <Icon name={IconName.Trash} className="h-3.5 w-3.5" />,
-						onClick: () => onDelete(acronym),
-						danger: true,
-					},
-				]}
-				trigger={({ toggle }) => (
-					<Button
-						theme={ButtonTheme.IconNeutral}
-						size={Size.SMALL}
-						iconOnly
-						type="button"
-						onClick={toggle}
-					>
-						<Icon name={IconName.DotsVertical} className="h-4 w-4" />
-					</Button>
-				)}
-			/>
-		</td>
-	</tr>
-);
+}) => {
+	const { t: translateUI } = useTranslation();
+	return (
+		<tr className="border-b border-zinc-100 transition-colors last:border-b-0 hover:bg-zinc-50/80 dark:border-zinc-800 dark:hover:bg-zinc-900/50">
+			<td className="px-3 py-2 font-semibold text-heading">{acronym.name}</td>
+			<td className="px-3 py-2 wrap-anywhere text-heading">{acronym.description}</td>
+			<td className="relative px-2 py-2 text-right">
+				<PopoverMenu
+					items={[
+						{
+							label: translateUI('Edit'),
+							icon: <Icon name={IconName.Pencil} className="h-3.5 w-3.5" />,
+							onClick: () => onEdit(acronym),
+						},
+						{
+							label: translateUI('Delete'),
+							icon: <Icon name={IconName.Trash} className="h-3.5 w-3.5" />,
+							onClick: () => onDelete(acronym),
+							danger: true,
+						},
+					]}
+					trigger={({ toggle }) => (
+						<Button
+							theme={ButtonTheme.IconNeutral}
+							size={Size.SMALL}
+							iconOnly
+							type="button"
+							onClick={toggle}
+						>
+							<Icon name={IconName.DotsVertical} className="h-4 w-4" />
+						</Button>
+					)}
+				/>
+			</td>
+		</tr>
+	);
+};
 
 const AcronymsSection = () => {
+	const { t: translateUI } = useTranslation();
+
 	const [acronyms, setAcronyms] = useState<Acronym[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -246,9 +255,15 @@ const AcronymsSection = () => {
 		<div className="rounded-lg border border-zinc-200/90 bg-surface-default/90 p-5 shadow-sm ring-1 ring-zinc-950/[0.04] dark:border-zinc-700/90 dark:bg-zinc-950/50 dark:ring-surface-default/[0.06]">
 			<div className="flex items-center justify-between">
 				<div className="flex items-center gap-2">
-					<h2 className="text-sm font-semibold text-heading">Glossary</h2>
+					<h2 className="text-sm font-semibold text-heading">
+						<LocalizedText message={'Glossary'} />
+					</h2>
 					<span className="text-sm text-secondary">
-						Define definitions for your account, department, or database context
+						<LocalizedText
+							message={
+								'Define definitions for your account, department, or database context'
+							}
+						/>
 					</span>
 				</div>
 				{hasAcronyms && (
@@ -260,13 +275,17 @@ const AcronymsSection = () => {
 						iconPosition="left"
 					>
 						<Icon name={IconName.ChatBubble} className="h-3.5 w-3.5" />
-						Add
+						<LocalizedText message={'Add'} />
 					</Button>
 				)}
 			</div>
 
 			{loading ? (
-				<div className="mt-4" role="status" aria-label="Loading glossary definitions">
+				<div
+					className="mt-4"
+					role="status"
+					aria-label={translateUI('Loading glossary definitions')}
+				>
 					<SkeletonTable columns={3} rows={5} />
 				</div>
 			) : hasAcronyms ? (
@@ -274,8 +293,12 @@ const AcronymsSection = () => {
 					<table className="w-full min-w-[28rem] text-left text-sm">
 						<thead>
 							<tr className={TABLE_THEAD_CLASSNAME}>
-								<th className="px-3 py-2">Name</th>
-								<th className="px-3 py-2">Description</th>
+								<th className="px-3 py-2">
+									<LocalizedText message={'Name'} />
+								</th>
+								<th className="px-3 py-2">
+									<LocalizedText message={'Description'} />
+								</th>
 								<th className="w-10" />
 							</tr>
 						</thead>
@@ -294,9 +317,9 @@ const AcronymsSection = () => {
 			) : (
 				<EmptyState
 					variant={EmptyStateVariant.Inline}
-					title="No Glossary Definitions Created Yet"
+					title={translateUI('No Glossary Definitions Created Yet')}
 					action={{
-						label: 'Add Definition',
+						label: translateUI('Add Definition'),
 						icon: IconName.ChatBubble,
 						onClick: openAddModal,
 					}}
@@ -307,37 +330,45 @@ const AcronymsSection = () => {
 			<ModalCreateNewItem
 				open={modalOpen}
 				onClose={handleClose}
-				title={isEditing ? 'Edit Glossary Definition' : 'Add Glossary Definition'}
+				title={
+					isEditing
+						? translateUI('Edit Glossary Definition')
+						: translateUI('Add Glossary Definition')
+				}
 				submitLabel="Save"
 				onSubmit={handleSubmit}
 				canSubmit={Boolean(canSubmit)}
 			>
 				<div>
-					<label className="mb-1.5 block text-sm font-semibold text-heading">Name</label>
+					<label className="mb-1.5 block text-sm font-semibold text-heading">
+						<LocalizedText message={'Name'} />
+					</label>
 					<input
 						type="text"
 						value={name}
 						onChange={(e) => setName(e.target.value)}
-						placeholder="Name"
+						placeholder={translateUI('Name')}
 						className={`w-full rounded-lg border bg-surface-default px-3 py-2 text-sm text-body outline-none transition-colors placeholder:text-secondary dark:bg-zinc-900 ${nameExists ? 'border-error focus:border-error focus:ring-2 focus:ring-error/30 dark:border-error dark:focus:border-error dark:focus:ring-error/30' : 'border-zinc-200 focus:border-action focus:ring-2 focus:ring-action/30 dark:border-zinc-700 dark:focus:border-action dark:focus:ring-action/30'}`}
 					/>
 					{nameExists && (
 						<p className="mt-1 text-xs text-error-text">
-							An acronym with this name already exists
+							<LocalizedText message={'An acronym with this name already exists'} />
 						</p>
 					)}
 					{checkingName && name.trim() && (
-						<p className="mt-1 text-xs text-secondary">Checking name…</p>
+						<p className="mt-1 text-xs text-secondary">
+							<LocalizedText message={'Checking name…'} />
+						</p>
 					)}
 				</div>
 				<div>
 					<label className="mb-1.5 block text-sm font-semibold text-heading">
-						Description
+						<LocalizedText message={'Description'} />
 					</label>
 					<textarea
 						value={description}
 						onChange={(e) => setDescription(e.target.value)}
-						placeholder="Add Short Description"
+						placeholder={translateUI('Add Short Description')}
 						rows={4}
 						className="w-full resize-y rounded-lg border border-zinc-200 bg-surface-default px-3 py-2 text-sm text-body outline-none transition-colors placeholder:text-secondary focus:border-action focus:ring-2 focus:ring-action/30 dark:border-zinc-700 dark:bg-zinc-900 dark:focus:border-action dark:focus:ring-action/30"
 					/>
@@ -346,8 +377,10 @@ const AcronymsSection = () => {
 
 			<ConfirmModal
 				open={confirmDelete !== null}
-				title="Delete Acronym"
-				message="Are you sure you want to delete this acronym? This action cannot be undone."
+				title={translateUI('Delete Acronym')}
+				message={translateUI(
+					'Are you sure you want to delete this acronym? This action cannot be undone.',
+				)}
 				onConfirm={handleDelete}
 				onCancel={() => setConfirmDelete(null)}
 			/>
@@ -364,6 +397,8 @@ const SettingsSection = ({
 	onUpdate,
 	onDelete,
 }: SettingsSectionProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const hasPrompts = prompts.length > 0;
 	const [editing, setEditing] = useState(false);
 
@@ -404,7 +439,7 @@ const SettingsSection = ({
 					iconPosition="left"
 				>
 					<Icon name={IconName.Pencil} className="h-3.5 w-3.5" />
-					{hasPrompts ? 'Edit' : 'Add'}
+					{hasPrompts ? translateUI('Edit') : translateUI('Add')}
 				</Button>
 			</div>
 
@@ -418,7 +453,7 @@ const SettingsSection = ({
 				<div className="space-y-3 p-4">
 					<div className="rounded-lg border border-zinc-200/90 bg-surface-default p-4 dark:border-zinc-700/90 dark:bg-zinc-900/60">
 						<span className="mb-2 block text-xs font-semibold uppercase text-secondary">
-							Prompt
+							<LocalizedText message={'Prompt'} />
 						</span>
 						<p className="whitespace-pre-wrap wrap-anywhere text-sm text-body">
 							{prompts[0].content}
@@ -429,7 +464,7 @@ const SettingsSection = ({
 				<div
 					className="space-y-3 rounded-b-lg bg-zinc-50/80 p-4 dark:bg-zinc-900/30"
 					role="status"
-					aria-label="Loading custom prompts"
+					aria-label={translateUI('Loading custom prompts')}
 				>
 					<SkeletonBlock className="h-3 w-20" />
 					<SkeletonBlock variant={SkeletonVariant.RECTANGLE} className="h-24 w-full" />
@@ -438,7 +473,7 @@ const SettingsSection = ({
 				<EmptyState
 					variant={EmptyStateVariant.Inline}
 					icon={IconName.ChatBubble}
-					title="No Prompt"
+					title={translateUI('No Prompt')}
 					className="rounded-b-lg bg-zinc-50/80 dark:bg-zinc-900/30"
 				/>
 			)}
@@ -447,6 +482,8 @@ const SettingsSection = ({
 };
 
 export default function SemanticInputSettingsPage() {
+	const { t: translateUI } = useTranslation();
+
 	const [prompts, setPrompts] = useState<Prompt[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState<string | null>(null);
@@ -512,8 +549,10 @@ export default function SemanticInputSettingsPage() {
 			<main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-[linear-gradient(180deg,rgba(255,255,255,1)_0%,rgba(250,250,250,0.6)_100%)] px-7 py-6 sm:px-10 sm:py-7 dark:bg-[linear-gradient(180deg,rgba(9,9,11,1)_0%,rgba(24,24,27,0.5)_100%)]">
 				<div className="w-full space-y-5">
 					<SettingsSection
-						title="Custom Prompts"
-						subtitle="Default prompt prefixes automatically applied to all user prompts in this account"
+						title={translateUI('Custom Prompts')}
+						subtitle={translateUI(
+							'Default prompt prefixes automatically applied to all user prompts in this account',
+						)}
 						prompts={prompts}
 						loading={loading}
 						onCreate={handleCreate}

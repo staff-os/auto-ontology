@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { Icon, IconName } from '@/common/icons';
 import { Popover } from '@/common/Popover';
 import type { SortDirection, SortMenuOption } from '@/types/sortMenu';
@@ -48,74 +50,77 @@ export const SortMenu = <K extends string>({
 	direction,
 	onChange,
 	bordered = false,
-}: SortMenuProps<K>) => (
-	<Popover
-		menu
-		// The anchor wraps the button, so it is a flex box too: as a block it would add a line box and push the button to the top of its row.
-		className="flex items-center"
-		trigger={({ open, toggle }) => (
-			<button
-				type="button"
-				onClick={toggle}
-				aria-label="Sort"
-				aria-haspopup="menu"
-				aria-expanded={open}
-				className={`inline-flex items-center justify-center transition-colors ${bordered ? TOOLBAR_BUTTON : TRIGGER_BARE}`}
-			>
-				<Icon
-					name={direction === 'asc' ? IconName.Sort : IconName.SortDescending}
-					className="h-6 w-6"
-				/>
-			</button>
-		)}
-		panelClassName="w-[220px] overflow-hidden !border-0 !shadow-menu py-1.5"
-	>
-		{() => (
-			<div role="menu">
-				<div role="group" aria-labelledby="sort-order-heading">
-					<p id="sort-order-heading" className={HEADING}>
-						Order By
-					</p>
-					{DIRECTIONS.map((item) => (
-						<button
-							key={item.key}
-							type="button"
-							role="menuitemradio"
-							aria-checked={direction === item.key}
-							className={ITEM}
-							onClick={() => onChange(sortBy, item.key)}
-						>
-							{item.label}
-							{direction === item.key ? (
-								<Icon name={IconName.Checked} className="h-6 w-6" />
-							) : null}
-						</button>
-					))}
+}: SortMenuProps<K>) => {
+	const { t: translateUI } = useTranslation();
+	return (
+		<Popover
+			menu
+			// The anchor wraps the button, so it is a flex box too: as a block it would add a line box and push the button to the top of its row.
+			className="flex items-center"
+			trigger={({ open, toggle }) => (
+				<button
+					type="button"
+					onClick={toggle}
+					aria-label={translateUI('Sort')}
+					aria-haspopup="menu"
+					aria-expanded={open}
+					className={`inline-flex items-center justify-center transition-colors ${bordered ? TOOLBAR_BUTTON : TRIGGER_BARE}`}
+				>
+					<Icon
+						name={direction === 'asc' ? IconName.Sort : IconName.SortDescending}
+						className="h-6 w-6"
+					/>
+				</button>
+			)}
+			panelClassName="w-[220px] overflow-hidden !border-0 !shadow-menu py-1.5"
+		>
+			{() => (
+				<div role="menu">
+					<div role="group" aria-labelledby="sort-order-heading">
+						<p id="sort-order-heading" className={HEADING}>
+							<LocalizedText message={'Order By'} />
+						</p>
+						{DIRECTIONS.map((item) => (
+							<button
+								key={item.key}
+								type="button"
+								role="menuitemradio"
+								aria-checked={direction === item.key}
+								className={ITEM}
+								onClick={() => onChange(sortBy, item.key)}
+							>
+								{translateUI(item.label)}
+								{direction === item.key ? (
+									<Icon name={IconName.Checked} className="h-6 w-6" />
+								) : null}
+							</button>
+						))}
+					</div>
+					<div className="py-1.5" role="separator">
+						<div className="h-px bg-[#e9eaea] dark:bg-[#2e2e33]" />
+					</div>
+					<div role="group" aria-labelledby="sort-field-heading">
+						<p id="sort-field-heading" className={HEADING}>
+							<LocalizedText message={'Sort By'} />
+						</p>
+						{options.map((item) => (
+							<button
+								key={item.key}
+								type="button"
+								role="menuitemradio"
+								aria-checked={sortBy === item.key}
+								className={ITEM}
+								onClick={() => onChange(item.key, direction)}
+							>
+								{translateUI(item.label)}
+								{sortBy === item.key ? (
+									<Icon name={IconName.Checked} className="h-6 w-6" />
+								) : null}
+							</button>
+						))}
+					</div>
 				</div>
-				<div className="py-1.5" role="separator">
-					<div className="h-px bg-[#e9eaea] dark:bg-[#2e2e33]" />
-				</div>
-				<div role="group" aria-labelledby="sort-field-heading">
-					<p id="sort-field-heading" className={HEADING}>
-						Sort By
-					</p>
-					{options.map((item) => (
-						<button
-							key={item.key}
-							type="button"
-							role="menuitemradio"
-							aria-checked={sortBy === item.key}
-							className={ITEM}
-							onClick={() => onChange(item.key, direction)}
-						>
-							{item.label}
-							{sortBy === item.key ? (
-								<Icon name={IconName.Checked} className="h-6 w-6" />
-							) : null}
-						</button>
-					))}
-				</div>
-			</div>
-		)}
-	</Popover>
-);
+			)}
+		</Popover>
+	);
+};

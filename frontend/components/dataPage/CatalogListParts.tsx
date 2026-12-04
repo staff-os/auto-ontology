@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import type { MouseEvent, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { Icon, IconName } from '@/common/icons';
@@ -44,7 +46,7 @@ export const TagsRow = ({ tags, editor }: { tags: TagChip[]; editor?: ReactNode 
 			<div className="flex items-center gap-1">
 				<Icon name={IconName.Tag} className="h-6 w-6 text-[#5a5e64] dark:text-[#b8b8c1]" />
 				<span className="text-sm font-semibold text-[#5a5e64] dark:text-[#b8b8c1]">
-					Tags
+					<LocalizedText message={'Tags'} />
 				</span>
 			</div>
 			<div className="flex items-start gap-1">
@@ -89,6 +91,8 @@ export const ToolbarIconButton = ({ icon, label, onClick, disabled }: ToolbarIco
 
 /** "Save" from the design's edit mode; a spinner shows on its left while it saves. */
 const SaveButton = ({ editing }: { editing: NonNullable<CatalogToolbarProps['editing']> }) => {
+	const { t: translateUI } = useTranslation();
+
 	return (
 		<button
 			type="button"
@@ -96,8 +100,10 @@ const SaveButton = ({ editing }: { editing: NonNullable<CatalogToolbarProps['edi
 			disabled={editing.saving || !editing.canSave}
 			className={`inline-flex h-9 items-center gap-1 rounded-lg bg-[#4f8a00] text-sm text-white transition-colors enabled:hover:bg-[var(--color-action-fill-hover)] disabled:bg-[#f4f4f5] disabled:text-[#8d9096] dark:bg-[#8ad21a] dark:text-[#202026] dark:enabled:hover:bg-[var(--color-action-fill-hover)] dark:disabled:bg-[#27272e] dark:disabled:text-[#8a8a94] ${editing.saving ? 'pr-4 pl-2' : 'px-4'}`}
 		>
-			{editing.saving ? <Spinner aria-label="Saving" className="h-6 w-6" /> : null}
-			{editing.saving ? 'Saving…' : 'Save'}
+			{editing.saving ? (
+				<Spinner aria-label={translateUI('Saving')} className="h-6 w-6" />
+			) : null}
+			{editing.saving ? translateUI('Saving…') : translateUI('Save')}
 		</button>
 	);
 };
@@ -117,7 +123,7 @@ export const EditActions = ({
 					disabled={editing.saving}
 					className="inline-flex h-9 items-center rounded-lg border border-[#ea0027] px-4 text-sm text-[#d92b48] transition-colors enabled:hover:bg-[#ea0027] enabled:hover:text-white disabled:border-[#e9eaea] disabled:text-[#8d9096] dark:border-[#f12c2c] dark:text-[#fb6262] dark:enabled:hover:bg-[#f12c2c] dark:enabled:hover:text-[#1b1b1d] dark:disabled:border-[#3a3a43] dark:disabled:text-[#8a8a94]"
 				>
-					Discard
+					<LocalizedText message={'Discard'} />
 				</button>
 				<SaveButton editing={editing} />
 			</>
@@ -128,7 +134,7 @@ export const EditActions = ({
 				className="inline-flex h-9 items-center gap-1 rounded-lg bg-[#4f8a00] pr-4 pl-2 text-sm text-white transition-colors hover:bg-[var(--color-action-fill-hover)] dark:bg-[#8ad21a] dark:text-[#202026] dark:hover:bg-[var(--color-action-fill-hover)]"
 			>
 				<Icon name={IconName.Edit} className="h-6 w-6" />
-				Edit
+				<LocalizedText message={'Edit'} />
 			</button>
 		) : null}
 	</>
@@ -145,47 +151,54 @@ export const CatalogToolbar = ({
 	downloadDisabled,
 	onEdit,
 	editing,
-}: CatalogToolbarProps) => (
-	<div className="flex flex-wrap items-center justify-between gap-3">
-		<InputsSearch
-			value={query}
-			onChange={onQueryChange}
-			aria-label={searchLabel}
-			className="w-[382px] max-w-full"
-		/>
-		<div className="flex items-center gap-2">
-			{/* The button shows the view it switches to, not the one on screen. */}
-			<ToolbarIconButton
-				disabled={editing != null}
-				icon={view === ConnectorView.Card ? IconName.ViewList : IconName.ViewCard}
-				label={view === ConnectorView.Card ? 'Switch to list view' : 'Switch to card view'}
-				onClick={() =>
-					onViewChange(
-						view === ConnectorView.Card ? ConnectorView.List : ConnectorView.Card,
-					)
-				}
+}: CatalogToolbarProps) => {
+	const { t: translateUI } = useTranslation();
+	return (
+		<div className="flex flex-wrap items-center justify-between gap-3">
+			<InputsSearch
+				value={query}
+				onChange={onQueryChange}
+				aria-label={searchLabel}
+				className="w-[382px] max-w-full"
 			/>
-			{onDownload ? (
-				/* "Green Outline" from the design system's Buttons page. */
-				<button
-					type="button"
-					disabled={downloadDisabled}
-					onClick={onDownload}
-					className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#76b900] bg-transparent pr-4 pl-2 text-sm text-[#76b900] transition-colors hover:border-transparent hover:bg-[var(--color-action-fill-hover)] hover:text-white disabled:cursor-default disabled:border-[#e9eaea] disabled:bg-transparent disabled:text-[#8d9096] dark:border-[#8ad21a] dark:text-[#8ad21a] dark:hover:border-transparent dark:hover:bg-[var(--color-action-fill-hover)] dark:hover:text-[#202026] dark:disabled:border-[#2e2e33] dark:disabled:bg-transparent dark:disabled:text-[#8a8a94]"
-				>
-					<Icon name={IconName.Excel} className="h-6 w-6" />
-					Download
-				</button>
-			) : null}
-			<EditActions onEdit={onEdit} editing={editing} />
+			<div className="flex items-center gap-2">
+				{/* The button shows the view it switches to, not the one on screen. */}
+				<ToolbarIconButton
+					disabled={editing != null}
+					icon={view === ConnectorView.Card ? IconName.ViewList : IconName.ViewCard}
+					label={
+						view === ConnectorView.Card
+							? translateUI('Switch to list view')
+							: translateUI('Switch to card view')
+					}
+					onClick={() =>
+						onViewChange(
+							view === ConnectorView.Card ? ConnectorView.List : ConnectorView.Card,
+						)
+					}
+				/>
+				{onDownload ? (
+					/* "Green Outline" from the design system's Buttons page. */
+					<button
+						type="button"
+						disabled={downloadDisabled}
+						onClick={onDownload}
+						className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#76b900] bg-transparent pr-4 pl-2 text-sm text-[#76b900] transition-colors hover:border-transparent hover:bg-[var(--color-action-fill-hover)] hover:text-white disabled:cursor-default disabled:border-[#e9eaea] disabled:bg-transparent disabled:text-[#8d9096] dark:border-[#8ad21a] dark:text-[#8ad21a] dark:hover:border-transparent dark:hover:bg-[var(--color-action-fill-hover)] dark:hover:text-[#202026] dark:disabled:border-[#2e2e33] dark:disabled:bg-transparent dark:disabled:text-[#8a8a94]"
+					>
+						<Icon name={IconName.Excel} className="h-6 w-6" />
+						<LocalizedText message={'Download'} />
+					</button>
+				) : null}
+				<EditActions onEdit={onEdit} editing={editing} />
+			</div>
 		</div>
-	</div>
-);
+	);
+};
 
 /** "AO-IL Pagination": the range text, pinned to the bottom of the page. */
 export const RangeFooter = ({ count }: { count: number }) => (
 	<p className="text-sm text-[#2b3036] dark:text-[#f0f0f3]" data-testid="range-footer">
-		<span className="font-semibold">1-{count}</span> out of{' '}
+		<span className="font-semibold">1-{count}</span> <LocalizedText message={'out of'} />{' '}
 		<span className="font-semibold">{count}</span>
 	</p>
 );

@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import {
 	forwardRef,
 	useEffect,
@@ -85,7 +87,9 @@ export const LabelList = ({ values }: { values: string[] }) => {
 
 export const ZonesRow = ({ zones }: { zones: TermZone[] }) => (
 	<div className="mt-2 flex flex-wrap items-center gap-1.5">
-		<span className="text-xs text-secondary">Zones:</span>
+		<span className="text-xs text-secondary">
+			<LocalizedText message={'Zones:'} />
+		</span>
 		{zones.length > 0 ? (
 			zones.map((zone) => (
 				<Label key={zone.id} label={zone.name} color={zone.color} muted={!zone.enabled} />
@@ -200,37 +204,48 @@ const CatalogCard = ({
 	info?: string;
 	trailing?: ReactNode;
 	children: ReactNode;
-}) => (
-	<section
-		id={id}
-		// No overflow clipping: tooltips inside the card (a certification badge near the edge) must
-		// be able to extend past it.
-		className="rounded-lg border border-[#e9eaea] bg-white dark:border-[#2e2e33] dark:bg-[#18181b]"
-	>
-		<div className="flex h-8 items-center gap-1 border-b border-[#e9eaea] px-2 py-1 dark:border-[#2e2e33]">
-			{icon ? (
-				<Icon name={icon} className="h-6 w-6 shrink-0 text-[#2b3036] dark:text-[#f0f0f3]" />
-			) : null}
-			<h2 className="min-w-0 truncate text-sm font-semibold text-[#2b3036] dark:text-[#f0f0f3]">
-				{title}
-			</h2>
-			{info ? (
-				<Tooltip slotContent={info} side="bottom" align="start" className={TOOLTIP_CLASS}>
-					<button
-						type="button"
-						aria-label={`About ${title}`}
-						className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-[#2b3036] transition-colors hover:bg-[#f1f8e5] hover:text-[#76b900] dark:text-[#f0f0f3] dark:hover:bg-[#8ad21a]/12 dark:hover:text-[#8ad21a]"
+}) => {
+	const { t: translateUI } = useTranslation();
+	return (
+		<section
+			id={id}
+			// No overflow clipping: tooltips inside the card (a certification badge near the edge) must
+			// be able to extend past it.
+			className="rounded-lg border border-[#e9eaea] bg-white dark:border-[#2e2e33] dark:bg-[#18181b]"
+		>
+			<div className="flex h-8 items-center gap-1 border-b border-[#e9eaea] px-2 py-1 dark:border-[#2e2e33]">
+				{icon ? (
+					<Icon
+						name={icon}
+						className="h-6 w-6 shrink-0 text-[#2b3036] dark:text-[#f0f0f3]"
+					/>
+				) : null}
+				<h2 className="min-w-0 truncate text-sm font-semibold text-[#2b3036] dark:text-[#f0f0f3]">
+					<LocalizedText message={title} />
+				</h2>
+				{info ? (
+					<Tooltip
+						slotContent={info}
+						side="bottom"
+						align="start"
+						className={TOOLTIP_CLASS}
 					>
-						<Icon name={IconName.Info} className="h-6 w-6" />
-					</button>
-				</Tooltip>
-			) : null}
-			<span className="flex-1" />
-			{trailing}
-		</div>
-		{children}
-	</section>
-);
+						<button
+							type="button"
+							aria-label={translateUI('About {value0}', { value0: title })}
+							className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-[#2b3036] transition-colors hover:bg-[#f1f8e5] hover:text-[#76b900] dark:text-[#f0f0f3] dark:hover:bg-[#8ad21a]/12 dark:hover:text-[#8ad21a]"
+						>
+							<Icon name={IconName.Info} className="h-6 w-6" />
+						</button>
+					</Tooltip>
+				) : null}
+				<span className="flex-1" />
+				{trailing}
+			</div>
+			{children}
+		</section>
+	);
+};
 
 /**
  * "AO-IL Status Ribbon": the entity's certification beside its title, one
@@ -256,7 +271,7 @@ const StatusRibbon = ({ status }: { status: CertificationStatus }) => (
 		className={`inline-flex h-9 shrink-0 items-center gap-1 rounded-lg pr-2 pl-1 text-sm font-semibold ${RIBBON[status].tone}`}
 	>
 		<CertificationBadge status={status} iconOnly decorative />
-		{RIBBON[status].label}
+		<LocalizedText message={RIBBON[status].label} />
 	</span>
 );
 
@@ -349,6 +364,8 @@ const DescriptionSuggestion = ({
 	/** Draws the design's "AO-IL AI / Description" block: full width, under the field. */
 	catalog?: boolean;
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const [suggestion, setSuggestion] = useState<string | null>(null);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState<string | null>(null);
@@ -402,7 +419,7 @@ const DescriptionSuggestion = ({
 							height={16}
 						/>
 						<h3 className="text-sm font-semibold text-[#2b3036] dark:text-[#f0f0f3]">
-							Description Suggestion
+							<LocalizedText message={'Description Suggestion'} />
 						</h3>
 					</div>
 					<div className="flex items-center gap-1">
@@ -410,7 +427,7 @@ const DescriptionSuggestion = ({
 							<>
 								<button
 									type="button"
-									aria-label="Copy suggestion"
+									aria-label={translateUI('Copy suggestion')}
 									onClick={() => void navigator.clipboard?.writeText(suggestion)}
 									className="inline-flex h-6 w-6 items-center justify-center rounded text-[#2b3036] transition-colors hover:bg-[#f1f8e5] hover:text-[#76b900] dark:text-[#f0f0f3] dark:hover:bg-[#8ad21a]/12 dark:hover:text-[#8ad21a]"
 								>
@@ -421,7 +438,7 @@ const DescriptionSuggestion = ({
 									onClick={() => onApply(suggestion)}
 									className="inline-flex items-center rounded-lg border border-[#76b900] px-2 py-1 text-xs text-[#76b900] transition-colors hover:border-transparent hover:bg-[var(--color-action-fill-hover)] hover:text-white dark:border-[#8ad21a] dark:text-[#8ad21a] dark:hover:bg-[var(--color-action-fill-hover)] dark:hover:text-[#202026]"
 								>
-									Apply as Description
+									<LocalizedText message={'Apply as Description'} />
 								</button>
 							</>
 						) : null}
@@ -430,8 +447,11 @@ const DescriptionSuggestion = ({
 				<div className="px-3 py-2 text-sm text-[#2b3036] dark:text-[#f0f0f3]">
 					{loading ? (
 						<span className="flex items-center gap-2 text-[#5a5e64] dark:text-[#b8b8c1]">
-							<Spinner aria-label="Generating suggestion" className="h-3.5 w-3.5" />
-							Generating suggestion…
+							<Spinner
+								aria-label={translateUI('Generating suggestion')}
+								className="h-3.5 w-3.5"
+							/>
+							<LocalizedText message={'Generating suggestion…'} />
 						</span>
 					) : suggestion != null ? (
 						suggestion
@@ -447,7 +467,7 @@ const DescriptionSuggestion = ({
 		<div className="mt-3 rounded-lg border border-action/40 bg-action/[0.06] p-4 dark:border-action/30 dark:bg-action-light-hover">
 			<div className="flex items-center justify-between gap-3">
 				<h3 className="text-xs font-semibold uppercase text-action-fill dark:text-action">
-					Description Suggestion
+					<LocalizedText message={'Description Suggestion'} />
 				</h3>
 				{suggestion != null && (
 					<Button
@@ -456,15 +476,18 @@ const DescriptionSuggestion = ({
 						type="button"
 						onClick={() => onApply(suggestion)}
 					>
-						Apply as Description
+						<LocalizedText message={'Apply as Description'} />
 					</Button>
 				)}
 			</div>
 			<div className="mt-2 text-sm text-body">
 				{loading ? (
 					<span className="flex items-center gap-2 italic text-action-fill/70 dark:text-action/70">
-						<Spinner aria-label="Generating suggestion" className="h-3.5 w-3.5" />
-						Generating suggestion…
+						<Spinner
+							aria-label={translateUI('Generating suggestion')}
+							className="h-3.5 w-3.5"
+						/>
+						<LocalizedText message={'Generating suggestion…'} />
 					</span>
 				) : suggestion != null ? (
 					suggestion
@@ -495,6 +518,8 @@ const EditableTextCard = ({
 	onSuggest?: () => Promise<string | null>;
 	certificationSlot?: ReactNode;
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const textareaRef = useRef<HTMLTextAreaElement>(null);
 	const [value, setValue] = useState(section.body);
 
@@ -526,7 +551,7 @@ const EditableTextCard = ({
 						value={value}
 						onChange={handleChange}
 						rows={Math.max(3, value.split('\n').length)}
-						placeholder="Enter Description Text"
+						placeholder={translateUI('Enter Description Text')}
 						aria-label={section.title}
 						className="block min-h-[60px] w-full resize-none bg-transparent text-sm text-[#2b3036] outline-none placeholder:text-[#5a5e64] dark:text-[#f0f0f3] dark:placeholder:text-[#b8b8c1]"
 					/>
@@ -545,7 +570,9 @@ const EditableTextCard = ({
 	return (
 		<div className="rounded-lg border border-action/60 bg-surface-default/90 p-5 ring-1 ring-action/10 dark:bg-zinc-950/50">
 			<div className="flex items-start justify-between gap-3">
-				<h2 className="text-sm font-semibold text-heading">{section.title}</h2>
+				<h2 className="text-sm font-semibold text-heading">
+					<LocalizedText message={section.title} />
+				</h2>
 				{certificationSlot}
 			</div>
 			<textarea
@@ -570,11 +597,14 @@ const EditableTextCard = ({
 					>
 						{saving ? (
 							<>
-								<Spinner aria-label="Saving" className="h-3.5 w-3.5" />
-								Saving…
+								<Spinner
+									aria-label={translateUI('Saving')}
+									className="h-3.5 w-3.5"
+								/>
+								<LocalizedText message={'Saving…'} />
 							</>
 						) : (
-							'Save'
+							translateUI('Save')
 						)}
 					</Button>
 				</div>
@@ -594,6 +624,8 @@ const EditableTagListCard = ({
 	onChange: (sectionId: string, value: string[]) => void;
 	autoFocus?: boolean;
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const [tags, setTags] = useState<string[]>(section.values);
 
 	const handleChange = (next: string[]) => {
@@ -614,7 +646,7 @@ const EditableTagListCard = ({
 						value={tags}
 						onChange={handleChange}
 						autoFocus={autoFocus}
-						placeholder="Type a Value And Press Enter"
+						placeholder={translateUI('Type a Value And Press Enter')}
 						ariaLabel={section.title}
 					/>
 				</div>
@@ -624,19 +656,23 @@ const EditableTagListCard = ({
 
 	return (
 		<div className="rounded-lg border border-action/60 bg-surface-default/90 p-5 ring-1 ring-action/10 dark:bg-zinc-950/50">
-			<h2 className="text-sm font-semibold text-heading">{section.title}</h2>
+			<h2 className="text-sm font-semibold text-heading">
+				<LocalizedText message={section.title} />
+			</h2>
 			<div className="mt-3">
 				<TagInput
 					value={tags}
 					onChange={handleChange}
 					autoFocus={autoFocus}
-					placeholder="Type a Value And Press Enter"
+					placeholder={translateUI('Type a Value And Press Enter')}
 					ariaLabel={section.title}
 				/>
 			</div>
 			<p className="mt-2 text-xs text-secondary">
 				{section.hint ??
-					'Press Enter or comma to add. Backspace to remove the last tag. Paste comma-separated values to add many at once.'}
+					translateUI(
+						'Press Enter or comma to add. Backspace to remove the last tag. Paste comma-separated values to add many at once.',
+					)}
 			</p>
 		</div>
 	);
@@ -699,6 +735,8 @@ const EditableEntityTagsCard = ({
 	section: ComposerEntityTagsSection;
 	onChange: (sectionId: string, value: string[]) => void;
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const [tags, setTags] = useState<ComposerTagChip[]>(() => [...section.tags].sort(byName));
 
 	const apply = (next: ComposerTagChip[]) => {
@@ -716,7 +754,7 @@ const EditableEntityTagsCard = ({
 		<div className="rounded-lg border border-action/60 bg-surface-default/90 p-5 ring-1 ring-action/10 dark:bg-zinc-950/50">
 			<div className="flex items-center justify-between gap-3">
 				<h2 className="text-sm font-semibold text-heading">
-					{section.title} ({tags.length})
+					<LocalizedText message={section.title} /> ({tags.length})
 				</h2>
 				<PopoverMenu
 					items={unassigned.map((tag) => ({
@@ -727,8 +765,8 @@ const EditableEntityTagsCard = ({
 						unassigned.length === 0 ? (
 							<p className="px-3 py-1.5 text-xs text-secondary">
 								{section.options.length === 0
-									? 'No tags exist yet'
-									: 'Every tag is already applied'}
+									? translateUI('No tags exist yet')
+									: translateUI('Every tag is already applied')}
 							</p>
 						) : undefined
 					}
@@ -741,7 +779,7 @@ const EditableEntityTagsCard = ({
 							iconPosition="left"
 						>
 							<Icon name={IconName.Plus} className="h-3.5 w-3.5" />
-							Add Tag
+							<LocalizedText message={'Add Tag'} />
 						</Button>
 					)}
 				/>
@@ -789,7 +827,9 @@ const OwnerSection = ({ section }: { section: ComposerOwnerSection }) => {
 	const owner = options.find((option) => option.id === section.ownerId);
 	return (
 		<div className="rounded-lg border border-zinc-200/90 bg-surface-default/90 p-5 dark:border-zinc-700/90 dark:bg-zinc-950/50">
-			<h2 className="text-sm font-semibold text-heading">{section.title}</h2>
+			<h2 className="text-sm font-semibold text-heading">
+				<LocalizedText message={section.title} />
+			</h2>
 			<div className="mt-3">
 				<OwnerLabel owner={owner} />
 			</div>
@@ -808,7 +848,9 @@ const EditableOwnerCard = ({
 	const [ownerId, setOwnerId] = useState(section.ownerId ?? '');
 	return (
 		<div className="rounded-lg border border-action/60 bg-surface-default/90 p-5 ring-1 ring-action/10 dark:bg-zinc-950/50">
-			<h2 className="text-sm font-semibold text-heading">{section.title}</h2>
+			<h2 className="text-sm font-semibold text-heading">
+				<LocalizedText message={section.title} />
+			</h2>
 			<div className="mt-3">
 				<OwnersSelect
 					owners={options}
@@ -826,7 +868,7 @@ const EditableOwnerCard = ({
 const EntityTagsSection = ({ section }: { section: ComposerEntityTagsSection }) => (
 	<div className="rounded-lg border border-zinc-200/90 bg-surface-default/90 p-5 dark:border-zinc-700/90 dark:bg-zinc-950/50">
 		<h2 className="text-sm font-semibold text-heading">
-			{section.title} ({section.tags.length})
+			<LocalizedText message={section.title} /> ({section.tags.length})
 		</h2>
 		{section.tags.length === 0 ? (
 			<p className="mt-3 text-sm italic text-secondary">—</p>
@@ -848,7 +890,7 @@ const ZonesSection = ({ section }: { section: ComposerZonesSection }) => {
 	return (
 		<div className="rounded-lg border border-zinc-200/90 bg-surface-default/90 p-5 dark:border-zinc-700/90 dark:bg-zinc-950/50">
 			<h2 className="text-sm font-semibold text-heading">
-				{section.title} ({displayedZones.length})
+				<LocalizedText message={section.title} /> ({displayedZones.length})
 			</h2>
 			{displayedZones.length === 0 ? (
 				<p className="mt-3 text-sm italic text-secondary">—</p>
@@ -912,7 +954,9 @@ function renderComposerSection(
 										height={32}
 										className="hidden dark:block"
 									/>
-									<p>Enter Description Text</p>
+									<p>
+										<LocalizedText message={'Enter Description Text'} />
+									</p>
 								</div>
 							) : (
 								<p className="p-3 text-sm text-[#2b3036] dark:text-[#f0f0f3]">
@@ -928,7 +972,9 @@ function renderComposerSection(
 											name={section.certification.entity.icon}
 											className="h-6 w-6 shrink-0"
 										/>
-										{section.certification.entity.label}
+										<LocalizedText
+											message={section.certification.entity.label}
+										/>
 									</span>
 									<CertificationBadge
 										status={fieldStatus(section.certification.certified)}
@@ -946,7 +992,9 @@ function renderComposerSection(
 					className="space-y-3 rounded-lg border border-zinc-200/90 bg-surface-default/90 p-5 dark:border-zinc-700/90 dark:bg-zinc-950/50"
 				>
 					<div className="flex items-start justify-between gap-3">
-						<h2 className="text-sm font-semibold text-heading">{section.title}</h2>
+						<h2 className="text-sm font-semibold text-heading">
+							<LocalizedText message={section.title} />
+						</h2>
 						{section.certification ? (
 							<CertificationBadge
 								status={fieldStatus(section.certification.certified)}
@@ -1010,7 +1058,7 @@ function renderComposerSection(
 										{item.icon ? (
 											<Icon name={item.icon} className="h-6 w-6 shrink-0" />
 										) : null}
-										{item.label}
+										<LocalizedText message={item.label} />
 									</dt>
 									<dd className="min-w-0 truncate text-right">{item.value}</dd>
 								</div>
@@ -1021,7 +1069,9 @@ function renderComposerSection(
 			}
 			return (
 				<div className="rounded-lg border border-zinc-200/90 bg-surface-default/90 p-5 dark:border-zinc-700/90 dark:bg-zinc-950/50">
-					<h2 className="text-sm font-semibold text-heading">{section.title}</h2>
+					<h2 className="text-sm font-semibold text-heading">
+						<LocalizedText message={section.title} />
+					</h2>
 					<dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
 						{section.items.map((item) => (
 							<div
@@ -1029,7 +1079,7 @@ function renderComposerSection(
 								className="rounded-lg border border-zinc-100/90 bg-zinc-50/80 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/60"
 							>
 								<dt className="text-xs font-semibold uppercase text-secondary">
-									{item.label}
+									<LocalizedText message={item.label} />
 								</dt>
 								<dd className="mt-1.5 text-sm text-heading">{item.value}</dd>
 							</div>
@@ -1092,7 +1142,7 @@ function renderComposerSection(
 						const hugs = catalog && !takesRest;
 						return {
 							key: col.key,
-							header: col.label,
+							header: <LocalizedText message={col.label} />,
 							// Name takes the width the others leave and is always shown in full.
 							width: hugs ? 'w-px' : catalog && takesRest ? 'w-full' : col.width,
 							nowrap: catalog ? true : undefined,
@@ -1111,7 +1161,7 @@ function renderComposerSection(
 										// The design's disabled text colour: there is nothing to show.
 										return (
 											<span className="text-[#8d9096] dark:text-[#8a8a94]">
-												None
+												<LocalizedText message={'None'} />
 											</span>
 										);
 									}
@@ -1233,7 +1283,9 @@ function renderComposerSection(
 			}
 			return (
 				<div className="rounded-lg border border-zinc-200/90 bg-surface-default/90 p-5 dark:border-zinc-700/90 dark:bg-zinc-950/50">
-					<h2 className="text-sm font-semibold text-heading">{section.title}</h2>
+					<h2 className="text-sm font-semibold text-heading">
+						<LocalizedText message={section.title} />
+					</h2>
 					{buildTable(section.rows)}
 				</div>
 			);
@@ -1258,7 +1310,7 @@ function renderComposerSection(
 			return (
 				<div className="rounded-lg border border-zinc-200/90 bg-surface-default/90 p-5 dark:border-zinc-700/90 dark:bg-zinc-950/50">
 					<h2 className="text-sm font-semibold text-heading">
-						{section.title} ({section.terms.length})
+						<LocalizedText message={section.title} /> ({section.terms.length})
 					</h2>
 					{section.terms.length === 0 ? (
 						<p className="mt-3 text-sm italic text-secondary">—</p>
@@ -1282,7 +1334,7 @@ function renderComposerSection(
 			return (
 				<div className="rounded-lg border border-zinc-200/90 bg-surface-default/90 p-5 dark:border-zinc-700/90 dark:bg-zinc-950/50">
 					<h2 className="text-sm font-semibold text-heading">
-						{section.title} ({section.entities.length})
+						<LocalizedText message={section.title} /> ({section.entities.length})
 					</h2>
 					{section.entities.length === 0 ? (
 						<p className="mt-3 text-sm italic text-secondary">—</p>
@@ -1353,6 +1405,8 @@ function breadcrumbsFromPdf(headerProps: Record<string, unknown> | undefined): B
 
 export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerProps>(
 	function SinglePageComposer(props, ref) {
+		const { t: translateUI } = useTranslation();
+
 		const {
 			sections,
 			header,
@@ -1556,7 +1610,7 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 				>
 					<div className="border-b border-zinc-200 pb-4 dark:border-zinc-700">
 						<p className="text-xs font-semibold uppercase text-secondary">
-							PDF preview
+							<LocalizedText message={'PDF preview'} />
 							{pdfPageName ? (
 								<span className="ml-2 font-normal normal-case text-body dark:text-secondary">
 									{pdfPageName}
@@ -1577,7 +1631,9 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 						{sections.map((s, i) => (
 							<li key={i} className="text-body">
 								<span className="font-semibold">
-									{isComposerSection(s) ? composerSectionHeading(s) : 'Section'}
+									{isComposerSection(s)
+										? composerSectionHeading(s)
+										: translateUI('Section')}
 								</span>
 							</li>
 						))}
@@ -1590,7 +1646,7 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 								type="button"
 								onClick={() => handleIsPDF(false)}
 							>
-								Close PDF Preview
+								<LocalizedText message={'Close PDF Preview'} />
 							</Button>
 						</div>
 					) : null}
@@ -1613,7 +1669,7 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 							className={CATALOG_PRIMARY_BUTTON + ' pr-4 pl-2'}
 						>
 							<Icon name={IconName.Edit} className="h-6 w-6" />
-							Edit
+							<LocalizedText message={'Edit'} />
 						</button>
 					)}
 					{!catalogStyle && hasEditableSections && entityId && !isEditingActive && (
@@ -1629,7 +1685,7 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 							iconPosition="left"
 						>
 							<Icon name={IconName.Pencil} className="h-3.5 w-3.5" />
-							Edit
+							<LocalizedText message={'Edit'} />
 						</Button>
 					)}
 					{catalogStyle && isEditingActive && (
@@ -1646,7 +1702,7 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 								}}
 								className="inline-flex h-9 items-center rounded-lg border border-[#ea0027] px-4 text-sm text-[#d92b48] transition-colors enabled:hover:bg-[#ea0027] enabled:hover:text-white disabled:border-[#e9eaea] disabled:text-[#8d9096] dark:border-[#f12c2c] dark:text-[#fb6262] dark:enabled:hover:bg-[#f12c2c] dark:enabled:hover:text-[#1b1b1d] dark:disabled:border-[#3a3a43] dark:disabled:text-[#8a8a94]"
 							>
-								Discard
+								<LocalizedText message={'Discard'} />
 							</button>
 							{inlineSaveSectionId == null && (
 								<button
@@ -1660,9 +1716,12 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 									}
 								>
 									{saving ? (
-										<Spinner aria-label="Saving" className="h-6 w-6" />
+										<Spinner
+											aria-label={translateUI('Saving')}
+											className="h-6 w-6"
+										/>
 									) : null}
-									{saving ? 'Saving…' : 'Save'}
+									{saving ? translateUI('Saving…') : translateUI('Save')}
 								</button>
 							)}
 						</div>
@@ -1681,7 +1740,7 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 									onCancel?.();
 								}}
 							>
-								Cancel
+								<LocalizedText message={'Cancel'} />
 							</Button>
 							{inlineSaveSectionId == null && (
 								<Button
@@ -1696,11 +1755,14 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 								>
 									{saving ? (
 										<>
-											<Spinner aria-label="Saving" className="h-3.5 w-3.5" />
-											Saving…
+											<Spinner
+												aria-label={translateUI('Saving')}
+												className="h-3.5 w-3.5"
+											/>
+											<LocalizedText message={'Saving…'} />
 										</>
 									) : (
-										'Save'
+										translateUI('Save')
 									)}
 								</Button>
 							)}
@@ -1738,7 +1800,7 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 							pendingEditsRef.current.name = e.target.value;
 						}}
 						className="min-w-0 flex-1 rounded-md border border-zinc-200 bg-surface-default px-3 py-2 text-xl font-semibold text-heading outline-none transition-colors focus:border-action focus:ring-2 focus:ring-action/30 dark:border-zinc-700 dark:bg-zinc-900"
-						aria-label="Name"
+						aria-label={translateUI('Name')}
 					/>
 				) : (
 					<div className="min-w-0">
@@ -1832,8 +1894,10 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 											◇
 										</div>
 									}
-									title="Nothing Selected Yet"
-									description="Pick a database, schema, table, column, or field in the explorer to load metadata, descriptions, and related entities."
+									title={translateUI('Nothing Selected Yet')}
+									description={translateUI(
+										'Pick a database, schema, table, column, or field in the explorer to load metadata, descriptions, and related entities.',
+									)}
 								/>
 							) : (
 								sections.map((section, i) => {
@@ -1850,7 +1914,7 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 													typeof (section as { title: unknown }).title ===
 														'string'
 														? (section as { title: string }).title
-														: 'Section'}
+														: translateUI('Section')}
 												</h2>
 												<pre className="mt-2 max-h-40 overflow-auto rounded bg-zinc-100 p-2 text-xs text-body dark:bg-zinc-900">
 													{JSON.stringify(section, null, 2)}
@@ -1924,7 +1988,7 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 													{catalogStyle &&
 													section.certification?.entity ? (
 														<CatalogCard
-															title="Certification"
+															title={translateUI('Certification')}
 															icon={IconName.CertificationMark}
 														>
 															<div className="flex items-center justify-between gap-4 p-3 text-sm text-[#2b3036] dark:text-[#f0f0f3]">
@@ -1998,7 +2062,7 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 						Object.keys(entityUpdatingProperties).length > 0 ? (
 							<div className="mt-6 rounded-lg border border-dashed border-zinc-200 p-3 dark:border-zinc-700">
 								<p className="mb-2 text-xs font-semibold uppercase text-secondary">
-									Entity updates (preview)
+									<LocalizedText message={'Entity updates (preview)'} />
 								</p>
 								<ul className="space-y-1 text-xs text-body dark:text-secondary">
 									{Object.entries(entityUpdatingProperties).map(([k, v]) => (

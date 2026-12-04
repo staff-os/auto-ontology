@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { type ReactNode, useEffect, useState } from 'react';
 import { semanticCompilationApi } from '@/api/settings';
 import { formatDate } from '@/common/date';
@@ -33,6 +35,8 @@ export const SemanticCompilationPanel = ({
 	onError: (message: string) => void;
 	children: ReactNode;
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const [confirmModalOpen, setConfirmModalOpen] = useState(false);
 	const [running, setRunning] = useState(false);
 	const [lastSuccessAt, setLastSuccessAt] = useState<string | null>(null);
@@ -79,7 +83,7 @@ export const SemanticCompilationPanel = ({
 		return (
 			<div className="flex items-center rounded-lg border border-zinc-200 px-4 py-3 dark:border-zinc-700">
 				<span className="text-sm font-medium text-heading dark:text-zinc-100">
-					Please connect any data source
+					<LocalizedText message={'Please connect any data source'} />
 				</span>
 			</div>
 		);
@@ -91,35 +95,40 @@ export const SemanticCompilationPanel = ({
 				<div className="flex items-center justify-between rounded-lg border border-zinc-200 px-4 py-3 dark:border-zinc-700">
 					<div className="flex flex-col">
 						<span className="text-sm font-medium text-heading dark:text-zinc-100">
-							{running && 'Semantic compilation is running'}
-							{!running && failed && 'Semantic compilation failed'}
-							{!running && !failed && 'Semantic compilation is ready'}
+							{running && translateUI('Semantic compilation is running')}
+							{!running && failed && translateUI('Semantic compilation failed')}
+							{!running && !failed && translateUI('Semantic compilation is ready')}
 						</span>
 						<span className="text-xs text-secondary">
 							{failed && !running
-								? `Last attempt: ${formatDate(lastFailureAt as string, 'MMM DD YYYY, HH:mm Z')}`
-								: `Last semantic compilation: ${
-										lastSuccessAt
+								? translateUI('Last attempt: {value0}', {
+										value0: formatDate(
+											lastFailureAt as string,
+											'MMM DD YYYY, HH:mm Z',
+										),
+									})
+								: translateUI('Last semantic compilation: {value0}', {
+										value0: lastSuccessAt
 											? formatDate(lastSuccessAt, 'MMM DD YYYY, HH:mm Z')
-											: '—'
-									}`}
+											: '—',
+									})}
 						</span>
 					</div>
 					{running ? (
-						<span title="Semantic Compilation Is Running">
+						<span title={translateUI('Semantic Compilation Is Running')}>
 							<Spinner className="h-4 w-4 shrink-0 text-[#76b900]" />
 						</span>
 					) : failed ? (
 						<span
 							className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-red-500/15 text-red-600 dark:text-red-400"
-							title="Semantic Compilation Failed"
+							title={translateUI('Semantic Compilation Failed')}
 						>
 							<Icon name={IconName.Close} className="h-3 w-3" />
 						</span>
 					) : (
 						<span
 							className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#76b900]/15 text-[#76b900]"
-							title="Semantic Compilation Is Ready"
+							title={translateUI('Semantic Compilation Is Ready')}
 						>
 							<Icon name={IconName.Check} className="h-3 w-3" />
 						</span>
@@ -133,11 +142,14 @@ export const SemanticCompilationPanel = ({
 				<div className="flex items-center justify-between rounded-lg border border-zinc-200 px-4 py-3 dark:border-zinc-700">
 					<div className="flex flex-col pr-4">
 						<span className="text-sm font-medium text-heading dark:text-zinc-100">
-							Reset Semantic Layer
+							<LocalizedText message={'Reset Semantic Layer'} />
 						</span>
 						<span className="text-xs text-secondary">
-							Deletes the semantic layer for every database, and rebuild it from
-							scratch.
+							<LocalizedText
+								message={
+									'Deletes the semantic layer for every database, and rebuild it from scratch.'
+								}
+							/>
 						</span>
 					</div>
 					<button
@@ -145,16 +157,18 @@ export const SemanticCompilationPanel = ({
 						onClick={() => setConfirmModalOpen(true)}
 						className="cursor-pointer rounded-lg border border-red-300 px-3 py-1.5 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 dark:border-red-900/60 dark:text-red-300 dark:hover:bg-red-950/40"
 					>
-						Reset
+						<LocalizedText message={'Reset'} />
 					</button>
 				</div>
 			)}
 
 			<ConfirmModal
 				open={confirmModalOpen}
-				title="Reset Semantic Layer"
-				message="This deletes the semantic layer and a rebuild will be triggered."
-				confirmLabel="Reset"
+				title={translateUI('Reset Semantic Layer')}
+				message={translateUI(
+					'This deletes the semantic layer and a rebuild will be triggered.',
+				)}
+				confirmLabel={translateUI('Reset')}
 				onConfirm={handleReset}
 				onCancel={() => setConfirmModalOpen(false)}
 			/>

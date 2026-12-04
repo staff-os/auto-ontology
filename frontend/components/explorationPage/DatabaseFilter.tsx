@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useEffect, useMemo, useState } from 'react';
 
 import { datasources } from '@/api/datasources';
@@ -33,6 +35,8 @@ export type DatabaseFilterProps = {
  * that catalog in full.
  */
 export const DatabaseFilter = ({ selected, onChange }: DatabaseFilterProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const [databases, setDatabases] = useState<Database[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [failed, setFailed] = useState(false);
@@ -56,7 +60,8 @@ export const DatabaseFilter = ({ selected, onChange }: DatabaseFilterProps) => {
 	);
 
 	const selectedName = databases.find((database) => database.id === selected)?.name;
-	const summary = selected === null ? 'All' : (selectedName ?? 'Filtered');
+	const summary =
+		selected === null ? translateUI('All') : (selectedName ?? translateUI('Filtered'));
 
 	const emptyMessage = failed
 		? 'Could not load databases'
@@ -77,7 +82,7 @@ export const DatabaseFilter = ({ selected, onChange }: DatabaseFilterProps) => {
 						theme={SelectButtonTheme.SelectField}
 						onClick={togglePanel}
 						aria-expanded={open}
-						aria-label="Filter by database"
+						aria-label={translateUI('Filter by database')}
 					>
 						<span className="flex min-w-0 items-center gap-2">
 							<Icon
@@ -103,7 +108,9 @@ export const DatabaseFilter = ({ selected, onChange }: DatabaseFilterProps) => {
 			{({ close }) => (
 				<div className="flex flex-col">
 					<div className="flex items-center justify-between gap-2 px-2 py-1">
-						<span className="text-xs font-semibold text-secondary">Filter By</span>
+						<span className="text-xs font-semibold text-secondary">
+							<LocalizedText message={'Filter By'} />
+						</span>
 						<Button
 							theme={ButtonTheme.Minimal}
 							size={Size.SMALL}
@@ -114,7 +121,7 @@ export const DatabaseFilter = ({ selected, onChange }: DatabaseFilterProps) => {
 							}}
 							disabled={emptyMessage !== null || selected === null}
 						>
-							Select All
+							<LocalizedText message={'Select All'} />
 						</Button>
 					</div>
 					{emptyMessage !== null ? (
@@ -141,7 +148,7 @@ export const DatabaseFilter = ({ selected, onChange }: DatabaseFilterProps) => {
 										className="h-4 w-4 text-secondary"
 									/>
 								</span>
-								All databases
+								<LocalizedText message={'All databases'} />
 							</label>
 							<DataTreeSelect
 								databases={databases}

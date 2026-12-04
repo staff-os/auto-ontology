@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { datasources } from '@/api/datasources';
@@ -83,6 +85,8 @@ const toDataIds = (databases: Database[], selection: Set<string>): string[] => {
  * picker goes on offering every kind, and the tabs report what was found.
  */
 export const DataFilter = ({ selected, onChange }: DataFilterProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const [databases, setDatabases] = useState<Database[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [failed, setFailed] = useState(false);
@@ -131,7 +135,12 @@ export const DataFilter = ({ selected, onChange }: DataFilterProps) => {
 	// count here is of databases and schemas mixed, stored at whichever level
 	// describes the selection, so "Selected (2)" could mean two schemas or two
 	// whole databases.
-	const summary = selected === null ? 'All' : selected.length === 0 ? 'None' : 'Filtered';
+	const summary =
+		selected === null
+			? translateUI('All')
+			: selected.length === 0
+				? translateUI('None')
+				: translateUI('Filtered');
 
 	const emptyMessage = failed
 		? 'Could not load databases'
@@ -154,7 +163,7 @@ export const DataFilter = ({ selected, onChange }: DataFilterProps) => {
 					theme={SelectButtonTheme.SelectField}
 					onClick={togglePanel}
 					aria-expanded={open}
-					aria-label="Filter by database or schema"
+					aria-label={translateUI('Filter by database or schema')}
 				>
 					<span className="truncate">{summary}</span>
 					<Icon
@@ -167,7 +176,9 @@ export const DataFilter = ({ selected, onChange }: DataFilterProps) => {
 			{() => (
 				<div className="flex flex-col">
 					<div className="flex items-center justify-between gap-2 px-2 py-1">
-						<span className="text-xs font-semibold text-secondary">Filter By</span>
+						<span className="text-xs font-semibold text-secondary">
+							<LocalizedText message={'Filter By'} />
+						</span>
 						<Button
 							theme={ButtonTheme.Minimal}
 							size={Size.SMALL}
@@ -175,7 +186,9 @@ export const DataFilter = ({ selected, onChange }: DataFilterProps) => {
 							onClick={() => onChange(selected === null ? [] : null)}
 							disabled={emptyMessage !== null}
 						>
-							{selected === null ? 'Deselect All' : 'Select All'}
+							{selected === null
+								? translateUI('Deselect All')
+								: translateUI('Select All')}
 						</Button>
 					</div>
 					{emptyMessage !== null ? (

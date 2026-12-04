@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
@@ -66,6 +68,8 @@ const getLoadingSkeletonCount = () =>
 	);
 
 export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: AnalysisViewProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const searchParams = useSearchParams();
 	const focusId = searchParams.get('focus');
 	// With only one kind on there is only one mode, whatever the URL asks for.
@@ -363,7 +367,7 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 			<header className="flex items-center gap-3 border-b border-zinc-200 px-6 py-4 dark:border-zinc-800">
 				<Icon name={IconName.ChartBar} className="h-5 w-5 text-body" />
 				<h1 className="text-xl font-semibold text-heading">
-					{isPql ? 'PQL Analyses' : 'Custom Analyses'}
+					{isPql ? translateUI('PQL Analyses') : translateUI('Custom Analyses')}
 				</h1>
 				{customAnalysisEnabled && pqlAnalysisEnabled && (
 					<div className="ml-4 flex items-center gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800">
@@ -392,7 +396,8 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 						shadow
 					>
 						<Icon name={IconName.Plus} className="h-4 w-4" />
-						Create New {MODE_LABEL[mode]} Analysis
+						<LocalizedText message={'Create New'} /> {MODE_LABEL[mode]}{' '}
+						<LocalizedText message={'Analysis'} />
 					</Button>
 				</div>
 			</header>
@@ -408,8 +413,12 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 					<InputsSearch
 						value={searchQuery}
 						onChange={setSearchQuery}
-						placeholder={`Search ${MODE_LABEL[mode]} Analyses…`}
-						aria-label={`Search ${MODE_LABEL[mode]} analyses`}
+						placeholder={translateUI('Search {value0} Analyses…', {
+							value0: translateUI(MODE_LABEL[mode]),
+						})}
+						aria-label={translateUI('Search {value0} analyses', {
+							value0: translateUI(MODE_LABEL[mode]),
+						})}
 						className="mb-6 w-full"
 					/>
 				)}
@@ -418,7 +427,9 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 					<div
 						className="flex min-h-[calc(100dvh-7rem)] flex-col gap-4"
 						role="status"
-						aria-label={`Loading ${MODE_LABEL[mode]} analyses`}
+						aria-label={translateUI('Loading {value0} analyses', {
+							value0: translateUI(MODE_LABEL[mode]),
+						})}
 					>
 						{Array.from({ length: loadingSkeletonCount }).map((_, index) => (
 							<SkeletonCard key={index} rows={4} />
@@ -429,7 +440,8 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 				{!loading && error != null && items.length === 0 && (
 					<div className="mx-auto max-w-lg rounded-2xl border border-error-bg bg-surface-default/90 px-8 py-10 text-center shadow-xl shadow-error-bg dark:border-error-bg dark:bg-zinc-950/80 dark:shadow-none">
 						<h2 className="text-xl font-semibold text-error-text">
-							Couldn&apos;t load {MODE_LABEL[mode]} analyses
+							<LocalizedText message={"Couldn't load"} /> {MODE_LABEL[mode]}{' '}
+							<LocalizedText message={'analyses'} />
 						</h2>
 						<pre className="mt-4 max-w-full overflow-x-auto rounded-lg border border-error-bg bg-error-bg p-3 text-left text-xs text-error-text dark:border-error-bg dark:bg-error-bg">
 							{error}
@@ -444,7 +456,7 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 								type="button"
 								onClick={reload}
 							>
-								Retry
+								<LocalizedText message={'Retry'} />
 							</Button>
 						</div>
 					</div>
@@ -455,8 +467,12 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 						variant={EmptyStateVariant.Borderless}
 						title={
 							debouncedSearchQuery
-								? `No ${MODE_LABEL[mode]} Analyses Match Your Search`
-								: `No ${MODE_LABEL[mode]} Analyses Created Yet`
+								? translateUI('No {value0} Analyses Match Your Search', {
+										value0: translateUI(MODE_LABEL[mode]),
+									})
+								: translateUI('No {value0} Analyses Created Yet', {
+										value0: translateUI(MODE_LABEL[mode]),
+									})
 						}
 					/>
 				)}
@@ -490,7 +506,7 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 										className="shrink-0"
 										items={[
 											{
-												label: 'Edit',
+												label: translateUI('Edit'),
 												icon: (
 													<Icon
 														name={IconName.Pencil}
@@ -500,7 +516,7 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 												onClick: () => openEditModal(a),
 											},
 											{
-												label: 'Delete',
+												label: translateUI('Delete'),
 												icon: (
 													<Icon
 														name={IconName.Trash}
@@ -518,7 +534,9 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 												iconOnly
 												type="button"
 												onClick={toggle}
-												aria-label={`Actions for ${a.name}`}
+												aria-label={translateUI('Actions for {value0}', {
+													value0: a.name,
+												})}
 											>
 												<Icon
 													name={IconName.DotsVertical}
@@ -556,8 +574,12 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 				onClose={handleClose}
 				title={
 					isEditing
-						? `Edit ${MODE_LABEL[mode]} Analysis`
-						: `Create New ${MODE_LABEL[mode]} Analysis`
+						? translateUI('Edit {value0} Analysis', {
+								value0: translateUI(MODE_LABEL[mode]),
+							})
+						: translateUI('Create New {value0} Analysis', {
+								value0: translateUI(MODE_LABEL[mode]),
+							})
 				}
 				submitLabel={submitting ? 'Saving…' : 'Save'}
 				onSubmit={handleSubmit}
@@ -566,29 +588,37 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 					isPql
 						? undefined
 						: {
-								label: validating ? 'Validating…' : 'Validate SQL',
+								label: validating
+									? translateUI('Validating…')
+									: translateUI('Validate SQL'),
 								onClick: handleValidateSql,
 								disabled: trimmedCode.length === 0 || validating,
 							}
 				}
 			>
 				<div>
-					<label className={FIELD_LABEL_CLASSNAME}>Name</label>
+					<label className={FIELD_LABEL_CLASSNAME}>
+						<LocalizedText message={'Name'} />
+					</label>
 					<input
 						type="text"
 						value={name}
 						onChange={(e) => setName(e.target.value)}
-						placeholder={`${MODE_LABEL[mode]} Analysis Name`}
+						placeholder={translateUI('{value0} Analysis Name', {
+							value0: translateUI(MODE_LABEL[mode]),
+						})}
 						className={FIELD_INPUT_CLASSNAME}
 					/>
 				</div>
 
 				<div>
-					<label className={FIELD_LABEL_CLASSNAME}>Description</label>
+					<label className={FIELD_LABEL_CLASSNAME}>
+						<LocalizedText message={'Description'} />
+					</label>
 					<textarea
 						value={description}
 						onChange={(e) => setDescription(e.target.value)}
-						placeholder="Add Short Description"
+						placeholder={translateUI('Add Short Description')}
 						rows={3}
 						className={`resize-y ${FIELD_INPUT_CLASSNAME}`}
 					/>
@@ -620,11 +650,14 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 				open={deletingItem !== null}
 				onCancel={handleDeleteClose}
 				onConfirm={handleDeleteConfirm}
-				title={`Delete ${MODE_LABEL[mode]} Analysis`}
+				title={translateUI('Delete {value0} Analysis', {
+					value0: translateUI(MODE_LABEL[mode]),
+				})}
 				message={
 					<>
-						Are you sure you want to delete <strong>{deletingItem?.name}</strong>? This
-						action cannot be undone.
+						<LocalizedText message={'Are you sure you want to delete'} />{' '}
+						<strong>{deletingItem?.name}</strong>
+						<LocalizedText message={'? This action cannot be undone.'} />
 					</>
 				}
 				confirming={deleting}

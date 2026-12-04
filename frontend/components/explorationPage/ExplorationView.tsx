@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
@@ -187,6 +189,8 @@ const GraphCanvas = dynamic(
 );
 
 export const ExplorationView = () => {
+	const { t: translateUI } = useTranslation();
+
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const semanticId = searchParams.get('semanticId');
@@ -612,7 +616,11 @@ export const ExplorationView = () => {
 				// the graph is shared instead of duplicated.
 				detailsResponse.data.queries.slice(0, TABLE_SQL_EXPAND_LIMIT).forEach((query) => {
 					const sqlNodeId = `sql:${query.id}`;
-					expansionNodes.push({ id: sqlNodeId, kind: 'sql', label: 'SQL Query' });
+					expansionNodes.push({
+						id: sqlNodeId,
+						kind: 'sql',
+						label: translateUI('SQL Query'),
+					});
 					expansionEdges.push({ source: tableNode.id, target: sqlNodeId });
 					newEntities.set(sqlNodeId, {
 						id: sqlNodeId,
@@ -632,7 +640,7 @@ export const ExplorationView = () => {
 			activeController.addExpansion(tableNode.id, expansionNodes, expansionEdges);
 			mergeExpandedNodes(newEntities);
 		},
-		[isExpansionStale, mergeExpandedNodes],
+		[translateUI, isExpansionStale, mergeExpandedNodes],
 	);
 
 	// Reverses `expandTableNode` on a double click of an already-expanded
@@ -1121,7 +1129,11 @@ export const ExplorationView = () => {
 				// would use for this Sql node (see `expandSqlAttributeNode`), so
 				// the two share one node instead of duplicating it.
 				const sqlNodeId = `sql:${sql.id}`;
-				expansionNodes.push({ id: sqlNodeId, kind: 'sql', label: 'SQL Query' });
+				expansionNodes.push({
+					id: sqlNodeId,
+					kind: 'sql',
+					label: translateUI('SQL Query'),
+				});
 				expansionEdges.push({ source: columnEntity.id, target: sqlNodeId });
 				newEntities.set(sqlNodeId, {
 					id: sqlNodeId,
@@ -1226,7 +1238,7 @@ export const ExplorationView = () => {
 			activeController.addExpansion(columnEntity.id, expansionNodes, expansionEdges);
 			mergeExpandedNodes(newEntities);
 		},
-		[isExpansionStale, mergeExpandedNodes],
+		[translateUI, isExpansionStale, mergeExpandedNodes],
 	);
 
 	// Reverses `expandColumnNode` — see `collapseExpansion`'s shared shape.
@@ -1288,7 +1300,11 @@ export const ExplorationView = () => {
 				// Prefixed like `column`/`attribute` above — a Sql node's own id
 				// could otherwise collide with some other kind's.
 				const sqlNodeId = `sql:${sql.id}`;
-				expansionNodes.push({ id: sqlNodeId, kind: 'sql', label: 'SQL Query' });
+				expansionNodes.push({
+					id: sqlNodeId,
+					kind: 'sql',
+					label: translateUI('SQL Query'),
+				});
 				expansionEdges.push({ source: attributeEntity.id, target: sqlNodeId });
 				newEntities.set(sqlNodeId, {
 					id: sqlNodeId,
@@ -1305,7 +1321,7 @@ export const ExplorationView = () => {
 			activeController.addExpansion(attributeEntity.id, expansionNodes, expansionEdges);
 			mergeExpandedNodes(newEntities);
 		},
-		[isExpansionStale, mergeExpandedNodes],
+		[translateUI, isExpansionStale, mergeExpandedNodes],
 	);
 
 	// Reverses `expandSqlAttributeNode` — see `collapseExpansion`'s shared
@@ -2147,13 +2163,13 @@ export const ExplorationView = () => {
 							onChange={setSearch}
 							placeholder={
 								layer === ExplorationLayer.Semantic
-									? 'Search terms…'
-									: 'Search data objects…'
+									? translateUI('Search terms…')
+									: translateUI('Search data objects…')
 							}
 							aria-label={
 								layer === ExplorationLayer.Semantic
-									? 'Search terms in exploration'
-									: 'Search data objects in exploration'
+									? translateUI('Search terms in exploration')
+									: translateUI('Search data objects in exploration')
 							}
 							className="shadow-menu"
 						/>
@@ -2203,7 +2219,7 @@ export const ExplorationView = () => {
 			{!loading && error != null && (
 				<div className="flex h-full items-center justify-center px-6 text-center">
 					<div className="rounded-xl border border-error-bg bg-surface-default px-8 py-6 text-sm text-error-text shadow-lg dark:border-error-bg dark:bg-zinc-900">
-						Couldn&apos;t load exploration: {error}
+						<LocalizedText message={"Couldn't load exploration:"} /> {error}
 					</div>
 				</div>
 			)}
@@ -2215,11 +2231,11 @@ export const ExplorationView = () => {
 					title={
 						layer === ExplorationLayer.Semantic
 							? selectedDatabaseId !== null
-								? 'No Terms Match This Filter'
-								: 'No Terms Created Yet'
+								? translateUI('No Terms Match This Filter')
+								: translateUI('No Terms Created Yet')
 							: selectedDatabaseId !== null
-								? 'No Data Objects Match This Filter'
-								: 'No Data Objects Found'
+								? translateUI('No Data Objects Match This Filter')
+								: translateUI('No Data Objects Found')
 					}
 				/>
 			)}
@@ -2308,27 +2324,29 @@ export const ExplorationView = () => {
 
 			<div className="absolute bottom-4 right-4 z-20 rounded-lg border border-zinc-200 bg-surface-default px-3 py-2 shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
 				<p className="text-xs text-secondary">
-					Viewing:{' '}
-					{layer === ExplorationLayer.Semantic ? 'Semantic Objects' : 'Data Objects'}
+					<LocalizedText message={'Viewing:'} />{' '}
+					{layer === ExplorationLayer.Semantic
+						? translateUI('Semantic Objects')
+						: translateUI('Data Objects')}
 				</p>
 				{layer === ExplorationLayer.Semantic ? (
 					<div className="mt-2 flex flex-col gap-1.5">
 						<LegendItem
 							kind="term"
 							icon={IconName.Terms}
-							label="Terms"
+							label={translateUI('Terms')}
 							count={graph.nodes.length}
 						/>
 						<div className="flex items-center gap-3">
 							<LegendItem
 								kind="columnAttribute"
 								icon={IconName.Key}
-								label="Column Attribute"
+								label={translateUI('Column Attribute')}
 							/>
 							<LegendItem
 								kind="sqlAttribute"
 								icon={IconName.ChartLine}
-								label="SQL Attribute"
+								label={translateUI('SQL Attribute')}
 							/>
 						</div>
 						{/* A Term's own expansion (see `expandTermNode`) grafts on Data
@@ -2340,16 +2358,28 @@ export const ExplorationView = () => {
 						Data-layer kinds here as well, same as the Data-layer section
 						below. */}
 						<div className="flex items-center gap-3">
-							<LegendItem kind="table" icon={IconName.Table} label="Table" />
-							<LegendItem kind="schema" icon={IconName.Schema} label="Schema" />
-							<LegendItem kind="column" icon={IconName.Column} label="Column" />
+							<LegendItem
+								kind="table"
+								icon={IconName.Table}
+								label={translateUI('Table')}
+							/>
+							<LegendItem
+								kind="schema"
+								icon={IconName.Schema}
+								label={translateUI('Schema')}
+							/>
+							<LegendItem
+								kind="column"
+								icon={IconName.Column}
+								label={translateUI('Column')}
+							/>
 						</div>
 						<div className="flex items-center gap-3">
 							<LegendItem kind="sql" icon={IconName.CodeBracket} label="SQL" />
 							<LegendItem
 								kind="customAnalysis"
 								icon={IconName.ChartBar}
-								label="Custom Analysis"
+								label={translateUI('Custom Analysis')}
 							/>
 						</div>
 					</div>
@@ -2357,9 +2387,12 @@ export const ExplorationView = () => {
 					<div className="mt-2 flex flex-col gap-1.5">
 						<div className="flex items-center gap-3">
 							{[
-								{ type: TableType.BASE_TABLE, label: 'Tables' },
-								{ type: TableType.VIEW, label: 'Views' },
-								{ type: TableType.MATERIALIZED_VIEW, label: 'Materialized' },
+								{ type: TableType.BASE_TABLE, label: translateUI('Tables') },
+								{ type: TableType.VIEW, label: translateUI('Views') },
+								{
+									type: TableType.MATERIALIZED_VIEW,
+									label: translateUI('Materialized'),
+								},
 							].map((item) => (
 								<LegendItem
 									key={item.type}
@@ -2371,13 +2404,21 @@ export const ExplorationView = () => {
 							))}
 						</div>
 						<div className="flex items-center gap-3">
-							<LegendItem kind="schema" icon={IconName.Schema} label="Schema" />
-							<LegendItem kind="column" icon={IconName.Column} label="Column" />
+							<LegendItem
+								kind="schema"
+								icon={IconName.Schema}
+								label={translateUI('Schema')}
+							/>
+							<LegendItem
+								kind="column"
+								icon={IconName.Column}
+								label={translateUI('Column')}
+							/>
 							<LegendItem kind="sql" icon={IconName.CodeBracket} label="SQL" />
 							<LegendItem
 								kind="customAnalysis"
 								icon={IconName.ChartBar}
-								label="Custom Analysis"
+								label={translateUI('Custom Analysis')}
 							/>
 						</div>
 						{/* A Table's own expansion (see `expandTableNode`) grafts on
@@ -2386,16 +2427,20 @@ export const ExplorationView = () => {
 						covers those same three Semantic-layer kinds here as well,
 						same as the Semantic-layer section above. */}
 						<div className="flex items-center gap-3">
-							<LegendItem kind="term" icon={IconName.Terms} label="Term" />
+							<LegendItem
+								kind="term"
+								icon={IconName.Terms}
+								label={translateUI('Term')}
+							/>
 							<LegendItem
 								kind="columnAttribute"
 								icon={IconName.Key}
-								label="Column Attribute"
+								label={translateUI('Column Attribute')}
 							/>
 							<LegendItem
 								kind="sqlAttribute"
 								icon={IconName.ChartLine}
-								label="SQL Attribute"
+								label={translateUI('SQL Attribute')}
 							/>
 						</div>
 					</div>

@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { datasources } from '@/api/datasources';
@@ -45,16 +47,19 @@ const addedOrNa = (value: string | null | undefined): string =>
 const schemaPath = (databaseId: string, schema: Schema): string =>
 	catalogPathFromFocusId(`${databaseId}|${schema.id}`);
 
-const SchemaStats = ({ schema }: { schema: Schema }) => (
-	<div className="grid grid-cols-2 gap-3">
-		<StatBox icon={IconName.Table} label="Tables">
-			{schema.tables_count ?? 0}
-		</StatBox>
-		<StatBox icon={IconName.Date} label="Added">
-			{addedOrNa(schema.created)}
-		</StatBox>
-	</div>
-);
+const SchemaStats = ({ schema }: { schema: Schema }) => {
+	const { t: translateUI } = useTranslation();
+	return (
+		<div className="grid grid-cols-2 gap-3">
+			<StatBox icon={IconName.Table} label={translateUI('Tables')}>
+				{schema.tables_count ?? 0}
+			</StatBox>
+			<StatBox icon={IconName.Date} label={translateUI('Added')}>
+				{addedOrNa(schema.created)}
+			</StatBox>
+		</div>
+	);
+};
 
 /** One schema as a card: its name and owner, then how many tables it holds. */
 const SchemaCard = ({ databaseId, schema, owners, disabled = false }: SchemaCardProps) => {
@@ -97,6 +102,8 @@ const SchemaCard = ({ databaseId, schema, owners, disabled = false }: SchemaCard
 
 /** One schema in edit mode: the description and owner can change. */
 const SchemaEditCard = ({ schema, owners, draft, onChange, disabled }: SchemaEditCardProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const ownerId = draft.owner_id !== undefined ? draft.owner_id : schema.owner_id;
 	const description = draft.description ?? schema.description ?? '';
 	return (
@@ -130,8 +137,10 @@ const SchemaEditCard = ({ schema, owners, draft, onChange, disabled }: SchemaEdi
 					readOnly={disabled}
 					onChange={(event) => onChange({ description: event.target.value })}
 					rows={Math.max(1, description.split('\n').length)}
-					placeholder="Add a description"
-					aria-label={`Description of ${schema.schema_name}`}
+					placeholder={translateUI('Add a description')}
+					aria-label={translateUI('Description of {value0}', {
+						value0: schema.schema_name,
+					})}
 					className="block w-full resize-none bg-transparent text-sm text-[#2b3036] outline-none placeholder:text-[#5a5e64] dark:text-[#f0f0f3] dark:placeholder:text-[#b8b8c1]"
 				/>
 			</div>
@@ -146,11 +155,21 @@ const SchemaList = ({ databaseId, schemas, owners, edit }: SchemaListProps) => (
 		<table className="w-full border-collapse text-sm">
 			<thead>
 				<tr>
-					<th className={`${TABLE_HEADER_CELL} w-px text-center`}>Type</th>
-					<th className={TABLE_HEADER_CELL}>Name</th>
-					<th className={`${TABLE_HEADER_CELL} w-px`}>Owner</th>
-					<th className={`${TABLE_HEADER_CELL} w-px`}>Tables</th>
-					<th className={`${TABLE_HEADER_CELL} w-px`}>Added</th>
+					<th className={`${TABLE_HEADER_CELL} w-px text-center`}>
+						<LocalizedText message={'Type'} />
+					</th>
+					<th className={TABLE_HEADER_CELL}>
+						<LocalizedText message={'Name'} />
+					</th>
+					<th className={`${TABLE_HEADER_CELL} w-px`}>
+						<LocalizedText message={'Owner'} />
+					</th>
+					<th className={`${TABLE_HEADER_CELL} w-px`}>
+						<LocalizedText message={'Tables'} />
+					</th>
+					<th className={`${TABLE_HEADER_CELL} w-px`}>
+						<LocalizedText message={'Added'} />
+					</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -162,7 +181,9 @@ const SchemaList = ({ databaseId, schemas, owners, edit }: SchemaListProps) => (
 					>
 						<td className={`${TABLE_CELL} whitespace-nowrap`}>
 							<Icon name={IconName.Schema} className="mx-auto h-6 w-6" aria-hidden />
-							<span className="sr-only">Schema</span>
+							<span className="sr-only">
+								<LocalizedText message={'Schema'} />
+							</span>
 						</td>
 						<td className={TABLE_CELL}>
 							{edit != null ? (
@@ -224,6 +245,8 @@ export const DatabaseSchemas = ({
 	onSaveSchema,
 	canEditSchema,
 }: DatabaseSchemasProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const [query, setQuery] = useState('');
 	const [view, setView] = useCatalogView();
 	// The tree loads a database's schemas lazily; read them here when it has not.
@@ -325,7 +348,7 @@ export const DatabaseSchemas = ({
 			<CatalogToolbar
 				query={query}
 				onQueryChange={setQuery}
-				searchLabel={`Search schemas in ${database.name}`}
+				searchLabel={translateUI('Search schemas in {value0}', { value0: database.name })}
 				view={view}
 				onViewChange={setView}
 				onEdit={
@@ -351,7 +374,7 @@ export const DatabaseSchemas = ({
 				</p>
 			) : null}
 			{loading ? (
-				<div role="status" aria-label="Loading schemas">
+				<div role="status" aria-label={translateUI('Loading schemas')}>
 					<SkeletonCard rows={3} />
 				</div>
 			) : failed ? (
@@ -359,13 +382,15 @@ export const DatabaseSchemas = ({
 					role="alert"
 					className="flex flex-1 flex-col items-center justify-center gap-3 text-sm text-[#2b3036] dark:text-[#f0f0f3]"
 				>
-					<p>Couldn&apos;t load schemas.</p>
+					<p>
+						<LocalizedText message={"Couldn't load schemas."} />
+					</p>
 					<button
 						type="button"
 						onClick={retry}
 						className="inline-flex h-9 items-center rounded-lg border border-[#76b900] px-4 text-[#76b900] transition-colors hover:border-transparent hover:bg-[var(--color-action-fill-hover)] hover:text-white dark:border-[#8ad21a] dark:text-[#8ad21a] dark:hover:bg-[var(--color-action-fill-hover)] dark:hover:text-[#202026]"
 					>
-						Retry
+						<LocalizedText message={'Retry'} />
 					</button>
 				</div>
 			) : visible.length === 0 ? (

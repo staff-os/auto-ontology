@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useEffect, useState } from 'react';
 
 import { termsApi } from '@/api/terms';
@@ -33,6 +35,8 @@ type ColumnAttributesModalProps = {
 
 /** Generic modal listing a Term's attribute Columns. Reusable from any page that has a term id. */
 export const ColumnAttributesModal = ({ term, onClose }: ColumnAttributesModalProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const termId = term?.id ?? null;
 	const [attributes, setAttributes] = useState<ColumnAttribute[]>([]);
 	const [total, setTotal] = useState(0);
@@ -73,7 +77,7 @@ export const ColumnAttributesModal = ({ term, onClose }: ColumnAttributesModalPr
 	const columns: TableColumn<ColumnAttribute>[] = [
 		{
 			key: 'name',
-			header: 'Attribute Name',
+			header: <LocalizedText message={'Attribute Name'} />,
 			cell: (row) => row.name,
 			title: (row) => row.name,
 			truncate: true,
@@ -81,14 +85,14 @@ export const ColumnAttributesModal = ({ term, onClose }: ColumnAttributesModalPr
 		},
 		{
 			key: 'description',
-			header: 'Description',
+			header: <LocalizedText message={'Description'} />,
 			cell: (row) => row.description || '—',
 			title: (row) => row.description ?? '',
 			truncate: true,
 		},
 		{
 			key: 'sample_values',
-			header: 'Sample Values',
+			header: <LocalizedText message={'Sample Values'} />,
 			width: 'w-56',
 			cell: (row) => <LabelList values={row.sample_values ?? []} />,
 		},
@@ -100,7 +104,8 @@ export const ColumnAttributesModal = ({ term, onClose }: ColumnAttributesModalPr
 				<div className="flex min-w-0 items-center gap-2">
 					<Icon name={IconName.Column} className="h-5 w-5 shrink-0 text-body" />
 					<Text as="h2" variant={TextVariant.Heading}>
-						{term?.name} — Attribute Columns ({total})
+						{term?.name} <LocalizedText message={'— Attribute Columns ('} />
+						{total})
 					</Text>
 				</div>
 				<Button
@@ -109,14 +114,14 @@ export const ColumnAttributesModal = ({ term, onClose }: ColumnAttributesModalPr
 					iconOnly
 					type="button"
 					onClick={onClose}
-					aria-label="Close attribute columns"
+					aria-label={translateUI('Close attribute columns')}
 				>
 					<Icon name={IconName.Close} className="h-4 w-4" />
 				</Button>
 			</header>
 			<div className="max-h-[70dvh] overflow-y-auto p-5">
 				{loading ? (
-					<div role="status" aria-label="Loading attribute columns">
+					<div role="status" aria-label={translateUI('Loading attribute columns')}>
 						<SkeletonTable columns={columns.length} rows={pageRowCount} />
 					</div>
 				) : error != null ? (
@@ -128,7 +133,7 @@ export const ColumnAttributesModal = ({ term, onClose }: ColumnAttributesModalPr
 						rowKey={(row) => row.id}
 						pagination={pagination}
 						containerClassName="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-700"
-						emptyMessage="No Attribute Columns"
+						emptyMessage={translateUI('No Attribute Columns')}
 					/>
 				)}
 			</div>

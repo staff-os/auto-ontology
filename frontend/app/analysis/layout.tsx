@@ -2,12 +2,10 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import type { Metadata } from 'next';
+import { localizedMetadata } from '@/lib/i18n/server';
 import { requireUser } from '@/auth/auth-guards';
 
-export const metadata: Metadata = {
-	title: 'Analysis',
-};
+export const generateMetadata = () => localizedMetadata('Analysis');
 
 export default async function AnalysisLayout({ children }: { children: React.ReactNode }) {
 	await requireUser();

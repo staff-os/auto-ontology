@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useState } from 'react';
 import { Button } from '@/common/Button';
 import { Modal } from '@/common/modal';
@@ -27,6 +29,8 @@ type InviteUserModalProps = {
 };
 
 export const InviteUserModal = ({ submitting, error, onClose, onInvite }: InviteUserModalProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const [email, setEmail] = useState('');
 	const [name, setName] = useState('');
 	const [role, setRole] = useState<Role>(Role.Viewer);
@@ -40,14 +44,21 @@ export const InviteUserModal = ({ submitting, error, onClose, onInvite }: Invite
 					onInvite({ email, name, role });
 				}}
 			>
-				<h2 className="text-sm font-semibold text-heading">Invite user</h2>
+				<h2 className="text-sm font-semibold text-heading">
+					<LocalizedText message={'Invite user'} />
+				</h2>
 				<p className="text-xs text-secondary">
-					Creates a one-time link. Copy it and send it yourself — no email is sent. They
-					set their own password on the link.
+					<LocalizedText
+						message={
+							'Creates a one-time link. Copy it and send it yourself — no email is sent. They set their own password on the link.'
+						}
+					/>
 				</p>
 
 				<label className="block space-y-1.5" htmlFor="invite-email">
-					<span className="text-xs font-semibold text-body">Email</span>
+					<span className="text-xs font-semibold text-body">
+						<LocalizedText message={'Email'} />
+					</span>
 					<input
 						id="invite-email"
 						className={inputClass}
@@ -61,7 +72,10 @@ export const InviteUserModal = ({ submitting, error, onClose, onInvite }: Invite
 
 				<label className="block space-y-1.5" htmlFor="invite-name">
 					<span className="text-xs font-semibold text-body">
-						Name <span className="font-normal text-secondary">(optional)</span>
+						<LocalizedText message={'Name'} />{' '}
+						<span className="font-normal text-secondary">
+							<LocalizedText message={'(optional)'} />
+						</span>
 					</span>
 					<input
 						id="invite-name"
@@ -74,7 +88,9 @@ export const InviteUserModal = ({ submitting, error, onClose, onInvite }: Invite
 				</label>
 
 				<label className="block space-y-1.5" htmlFor="invite-role">
-					<span className="text-xs font-semibold text-body">Role</span>
+					<span className="text-xs font-semibold text-body">
+						<LocalizedText message={'Role'} />
+					</span>
 					<select
 						id="invite-role"
 						className={inputClass}
@@ -83,8 +99,12 @@ export const InviteUserModal = ({ submitting, error, onClose, onInvite }: Invite
 							setRole(event.target.value === Role.Admin ? Role.Admin : Role.Viewer)
 						}
 					>
-						<option value={Role.Viewer}>Viewer</option>
-						<option value={Role.Admin}>Admin</option>
+						<option value={Role.Viewer}>
+							<LocalizedText message={'Viewer'} />
+						</option>
+						<option value={Role.Admin}>
+							<LocalizedText message={'Admin'} />
+						</option>
 					</select>
 				</label>
 
@@ -97,7 +117,7 @@ export const InviteUserModal = ({ submitting, error, onClose, onInvite }: Invite
 						type="button"
 						onClick={onClose}
 					>
-						Cancel
+						<LocalizedText message={'Cancel'} />
 					</Button>
 					<Button
 						theme={ButtonTheme.Primary}
@@ -105,7 +125,7 @@ export const InviteUserModal = ({ submitting, error, onClose, onInvite }: Invite
 						type="submit"
 						disabled={submitting}
 					>
-						{submitting ? 'Inviting…' : 'Invite'}
+						{submitting ? translateUI('Inviting…') : translateUI('Invite')}
 					</Button>
 				</div>
 			</form>

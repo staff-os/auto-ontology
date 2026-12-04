@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useCallback, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -90,6 +92,8 @@ const DELETE_OPTIONS = [
  * goes to the backend and starts the paging over.
  */
 export default function RulesSettingsPage() {
+	const { t: translateUI } = useTranslation();
+
 	const router = useRouter();
 	const [information, setInformation] = useState<Rule | null>(null);
 	const [renaming, setRenaming] = useState<Rule | null>(null);
@@ -211,7 +215,9 @@ export default function RulesSettingsPage() {
 				error={rules.length > 0 ? error : null}
 			>
 				<div className="w-full space-y-5">
-					<h1 className="text-base font-semibold text-heading">Rules</h1>
+					<h1 className="text-base font-semibold text-heading">
+						<LocalizedText message={'Rules'} />
+					</h1>
 
 					{/* A box for narrowing a list, so there is none until there is a
 					    list: the empty state is a page about making the first rule,
@@ -223,8 +229,8 @@ export default function RulesSettingsPage() {
 						<InputsSearch
 							value={query}
 							onChange={setQuery}
-							placeholder="Search Rules…"
-							aria-label="Search rules"
+							placeholder={translateUI('Search Rules…')}
+							aria-label={translateUI('Search rules')}
 							className="w-full"
 						/>
 					) : null}
@@ -236,7 +242,11 @@ export default function RulesSettingsPage() {
 					) : null}
 
 					{loading ? (
-						<div className="py-2" role="status" aria-label="Loading rules">
+						<div
+							className="py-2"
+							role="status"
+							aria-label={translateUI('Loading rules')}
+						>
 							<SkeletonRows rows={4} />
 						</div>
 					) : null}
@@ -247,19 +257,21 @@ export default function RulesSettingsPage() {
 							illustration={<Placeholders.NoRules />}
 							title={
 								debouncedQuery
-									? 'No Rules Match Your Search'
-									: 'No Rules Created Yet'
+									? translateUI('No Rules Match Your Search')
+									: translateUI('No Rules Created Yet')
 							}
 							description={
 								debouncedQuery
 									? undefined
-									: 'Rules are created on the Discovery page. Search for the items you would like to tag, then create a new rule from the results.'
+									: translateUI(
+											'Rules are created on the Discovery page. Search for the items you would like to tag, then create a new rule from the results.',
+										)
 							}
 							action={
 								debouncedQuery
 									? undefined
 									: {
-											label: 'Go to Discovery',
+											label: translateUI('Go to Discovery'),
 											onClick: () => router.push('/discovery'),
 										}
 							}
@@ -285,7 +297,7 @@ export default function RulesSettingsPage() {
 											<PopoverMenu
 												items={[
 													{
-														label: 'Information',
+														label: translateUI('Information'),
 														icon: (
 															<Icon
 																name={IconName.Exploration}
@@ -295,7 +307,7 @@ export default function RulesSettingsPage() {
 														onClick: () => setInformation(rule),
 													},
 													{
-														label: 'Rename Rule',
+														label: translateUI('Rename Rule'),
 														icon: (
 															<Icon
 																name={IconName.Pencil}
@@ -305,7 +317,7 @@ export default function RulesSettingsPage() {
 														onClick: () => openRename(rule),
 													},
 													{
-														label: 'Delete Rule',
+														label: translateUI('Delete Rule'),
 														icon: (
 															<Icon
 																name={IconName.Trash}
@@ -330,7 +342,10 @@ export default function RulesSettingsPage() {
 														iconOnly
 														type="button"
 														onClick={toggle}
-														aria-label={`Actions for ${rule.name}`}
+														aria-label={translateUI(
+															'Actions for {value0}',
+															{ value0: rule.name },
+														)}
 													>
 														<Icon
 															name={IconName.DotsVertical}
@@ -346,10 +361,14 @@ export default function RulesSettingsPage() {
 											name={IconName.Users}
 											className="h-3.5 w-3.5 shrink-0"
 										/>
-										<span>Created By</span>
+										<span>
+											<LocalizedText message={'Created By'} />
+										</span>
 										<RuleAuthor author={rule.created_by_user} />
 										<span className="ml-auto flex items-center gap-3">
-											<span>Last Modified</span>
+											<span>
+												<LocalizedText message={'Last Modified'} />
+											</span>
 											<span className="text-body">
 												{formatDate(rule.modified)}
 											</span>
@@ -370,7 +389,7 @@ export default function RulesSettingsPage() {
 			<ModalCreateNewItem
 				open={renaming !== null}
 				onClose={closeRename}
-				title="Rename Rule"
+				title={translateUI('Rename Rule')}
 				submitLabel={renamingSaving ? 'Saving…' : 'Save'}
 				canSubmit={canRename}
 				onSubmit={handleRename}
@@ -382,21 +401,25 @@ export default function RulesSettingsPage() {
 						className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-heading"
 					>
 						<Icon name={IconName.Lightning} className="h-4 w-4 text-secondary" />
-						Rule Name
+						<LocalizedText message={'Rule Name'} />
 					</label>
 					<input
 						id="rule-name"
 						type="text"
 						value={name}
 						onChange={(event) => setName(event.target.value)}
-						placeholder="Type Rule Name"
+						placeholder={translateUI('Type Rule Name')}
 						className="w-full rounded-lg border border-zinc-200 bg-surface-default px-3 py-2 text-sm text-body outline-none transition-colors placeholder:text-secondary focus:border-action focus:ring-2 focus:ring-action/30 dark:border-zinc-700 dark:bg-zinc-900"
 					/>
 					{/* The tags and the search are on the information card, and are not
 					    editable — worth saying inside the dialog that changes the one
 					    thing about a rule that is. */}
 					<p className="mt-1.5 text-xs text-secondary">
-						Renaming does not change what the rule matches or the tags it applies.
+						<LocalizedText
+							message={
+								'Renaming does not change what the rule matches or the tags it applies.'
+							}
+						/>
 					</p>
 				</div>
 
@@ -418,17 +441,22 @@ export default function RulesSettingsPage() {
 			    given the choice of whether to accept it. */}
 			<ConfirmModal
 				open={confirmDelete !== null}
-				title="Delete Rule"
+				title={translateUI('Delete Rule')}
 				className="w-[520px] max-w-full"
 				message={
 					confirmDelete == null ? (
 						''
 					) : (
 						<>
-							<p>{`Are you sure you want to delete "${confirmDelete.name}"? This action cannot be undone.`}</p>
+							<p>
+								{translateUI(
+									'Are you sure you want to delete "{value0}"? This action cannot be undone.',
+									{ value0: confirmDelete.name },
+								)}
+							</p>
 							<fieldset className="mt-4">
 								<legend className="text-xs font-semibold text-heading">
-									The tags this rule applied
+									<LocalizedText message={'The tags this rule applied'} />
 								</legend>
 								<div className="mt-2 space-y-2">
 									{DELETE_OPTIONS.map((option) => (
@@ -446,10 +474,10 @@ export default function RulesSettingsPage() {
 											/>
 											<span>
 												<span className="block text-sm font-semibold text-heading">
-													{option.label}
+													{translateUI(option.label)}
 												</span>
 												<span className="block text-xs text-secondary">
-													{option.description}
+													{translateUI(option.description)}
 												</span>
 											</span>
 										</label>
@@ -461,7 +489,9 @@ export default function RulesSettingsPage() {
 				}
 				// The button says which of the two is about to happen, so the last
 				// thing read before pressing it is the choice that was made.
-				confirmLabel={keepTags ? 'Delete Rule Only' : 'Delete All'}
+				confirmLabel={
+					keepTags ? translateUI('Delete Rule Only') : translateUI('Delete All')
+				}
 				onConfirm={handleConfirmDelete}
 				onCancel={() => {
 					if (deleting) return;

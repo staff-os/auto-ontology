@@ -4,6 +4,7 @@
 
 'use client';
 
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useEffect, useRef } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -92,6 +93,8 @@ export const TermEditCard = ({
 	onChange,
 	disabled,
 }: TermEditCardProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const ownerId = draft.owner_id !== undefined ? draft.owner_id : term.owner_id;
 	const description = draft.description ?? term.description ?? '';
 	const tags = draft.tags ?? term.tags ?? [];
@@ -140,8 +143,8 @@ export const TermEditCard = ({
 					readOnly={disabled}
 					onChange={(event) => onChange({ description: event.target.value })}
 					rows={Math.max(1, description.split('\n').length)}
-					placeholder="Add a description"
-					aria-label={`Description of ${term.name}`}
+					placeholder={translateUI('Add a description')}
+					aria-label={translateUI('Description of {value0}', { value0: term.name })}
 					className="block w-full resize-none bg-transparent text-sm text-[#2b3036] outline-none placeholder:text-[#5a5e64] dark:text-[#f0f0f3] dark:placeholder:text-[#b8b8c1]"
 				/>
 			</div>

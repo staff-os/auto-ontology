@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useEffect, useState } from 'react';
 import { rulesApi } from '@/api/rules';
 import {
@@ -94,15 +96,17 @@ const DiscoveryResults = ({
 	error,
 	onRetry,
 }: DiscoveryResultsProps) => {
+	const { t: translateUI } = useTranslation();
+
 	if (loading) return <GlobalSearchResultsSkeleton />;
 
 	if (error !== null) {
 		return (
 			<EmptyState
 				variant={EmptyStateVariant.Borderless}
-				title="Search Is Unavailable"
+				title={translateUI('Search Is Unavailable')}
 				description={error}
-				action={{ label: 'Try Again', onClick: onRetry }}
+				action={{ label: translateUI('Try Again'), onClick: onRetry }}
 			/>
 		);
 	}
@@ -124,11 +128,17 @@ const DiscoveryResults = ({
 		<EmptyState
 			variant={EmptyStateVariant.Borderless}
 			illustration={<Placeholders.NoResults />}
-			title={searched ? 'No Results Match Your Search' : 'Search Auto Ontology'}
+			title={
+				searched
+					? translateUI('No Results Match Your Search')
+					: translateUI('Search Auto Ontology')
+			}
 			description={
 				searched
-					? "Don't give up, search harder!"
-					: 'Find terms, attributes, analyses and catalog objects by name, description or synonym.'
+					? translateUI("Don't give up, search harder!")
+					: translateUI(
+							'Find terms, attributes, analyses and catalog objects by name, description or synonym.',
+						)
 			}
 		/>
 	);
@@ -182,6 +192,8 @@ export const DiscoveryView = ({
 	handoverId = '',
 	hiddenSearchTypes = [],
 }: DiscoveryViewProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const [query, setQuery] = useState(initialQuery);
 	const [filters, setFilters] = useState<DiscoveryFilters>(DEFAULT_DISCOVERY_FILTERS);
 	const [applied, setApplied] = useState<DiscoverySearch | null>(() =>
@@ -381,7 +393,9 @@ export const DiscoveryView = ({
 		<div className="flex h-full w-full flex-col bg-surface-default dark:bg-[#0b0b0d]">
 			<header className="flex shrink-0 items-center gap-3 border-b border-zinc-200 px-6 py-4 dark:border-zinc-800">
 				<Icon name={IconName.Discovery} className="h-5 w-5 text-body" />
-				<h1 className="text-xl font-semibold text-heading">Discovery</h1>
+				<h1 className="text-xl font-semibold text-heading">
+					<LocalizedText message={'Discovery'} />
+				</h1>
 			</header>
 			<div className="flex min-h-0 flex-1">
 				<BackPanelLayout
@@ -411,13 +425,13 @@ export const DiscoveryView = ({
 							<InputsSearch
 								value={query}
 								onChange={setQuery}
-								placeholder="Search…"
-								aria-label="Search Auto Ontology"
+								placeholder={translateUI('Search…')}
+								aria-label={translateUI('Search Auto Ontology')}
 								autoFocus
 								className="min-w-0 flex-1"
 							/>
 							<Button type="submit" disabled={!canSearch}>
-								Apply
+								<LocalizedText message={'Apply'} />
 							</Button>
 							{applied !== null && (
 								<Button
@@ -425,7 +439,7 @@ export const DiscoveryView = ({
 									type="button"
 									onClick={resetAll}
 								>
-									Reset
+									<LocalizedText message={'Reset'} />
 								</Button>
 							)}
 							{/* A rule tags whatever the current search matched, so it can
@@ -437,12 +451,19 @@ export const DiscoveryView = ({
 								items.length > 0 &&
 								(untaggedSearch ? (
 									<p className="shrink-0 text-xs text-secondary">
-										A search for untagged objects cannot be saved as a rule
+										<LocalizedText
+											message={
+												'A search for untagged objects cannot be saved as a rule'
+											}
+										/>
 									</p>
 								) : taggableCount === 0 ? (
 									<p className="shrink-0 text-xs text-secondary">
-										These results cannot carry tags, so a rule cannot be saved
-										from them
+										<LocalizedText
+											message={
+												'These results cannot carry tags, so a rule cannot be saved from them'
+											}
+										/>
 									</p>
 								) : (
 									<RuleTagPopover
@@ -463,7 +484,11 @@ export const DiscoveryView = ({
 										/>
 									) : countsFailed && !countsLoading ? (
 										<div className="flex items-center gap-2 px-2 pb-2 text-sm text-secondary">
-											<span>Result counts are unavailable.</span>
+											<span>
+												<LocalizedText
+													message={'Result counts are unavailable.'}
+												/>
+											</span>
 											<Button
 												theme={ButtonTheme.Minimal}
 												size={Size.SMALL}
@@ -473,7 +498,7 @@ export const DiscoveryView = ({
 													setCountsAttempt((value) => value + 1);
 												}}
 											>
-												Try Again
+												<LocalizedText message={'Try Again'} />
 											</Button>
 										</div>
 									) : (
@@ -483,8 +508,11 @@ export const DiscoveryView = ({
 							)}
 						{showLimitBanner && (
 							<p className="shrink-0 px-6 py-2 text-sm text-secondary">
-								Viewing the top {GLOBAL_SEARCH_LIST_LIMIT} results. Try filtering
-								for more accurate results.
+								<LocalizedText message={'Viewing the top'} />{' '}
+								{GLOBAL_SEARCH_LIST_LIMIT}{' '}
+								<LocalizedText
+									message={'results. Try filtering for more accurate results.'}
+								/>
 							</p>
 						)}
 						<div className="min-h-0 flex-1 overflow-y-auto px-3" aria-busy={loading}>

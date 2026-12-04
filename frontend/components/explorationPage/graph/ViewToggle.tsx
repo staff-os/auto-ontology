@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { Button } from '@/common/Button';
 import { Size, ButtonTheme } from '@/enums/button';
 import { Icon, IconName } from '@/common/icons';
@@ -15,6 +17,8 @@ type ViewToggleProps = {
 };
 
 export const ViewToggle = ({ layer, onToggle }: ViewToggleProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const isSemantic = layer === ExplorationLayer.Semantic;
 
 	return (
@@ -27,7 +31,8 @@ export const ViewToggle = ({ layer, onToggle }: ViewToggleProps) => {
 			shadow
 		>
 			<Icon name={isSemantic ? IconName.Database : IconName.Terms} className="h-4 w-4" />
-			Switch to {isSemantic ? 'Data Objects' : 'Semantic Objects'}
+			<LocalizedText message={'Switch to'} />{' '}
+			{isSemantic ? translateUI('Data Objects') : translateUI('Semantic Objects')}
 		</Button>
 	);
 };

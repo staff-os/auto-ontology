@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { Button } from '@/common/Button';
 import { Icon, IconName } from '@/common/icons';
@@ -45,6 +47,8 @@ export const FileUpload = ({
 	'aria-label': ariaLabel = 'Upload a file',
 	className = '',
 }: FileUploadProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const disabled = disabledProp || uploading;
 	const [isDragOver, setIsDragOver] = useState(false);
 	const fileInputRef = useRef<HTMLInputElement>(null);
@@ -117,7 +121,7 @@ export const FileUpload = ({
 			} ${className}`}
 		>
 			{uploading ? (
-				<Spinner aria-label="Uploading" />
+				<Spinner aria-label={translateUI('Uploading')} />
 			) : (
 				<Icon name={IconName.Upload} className="h-6 w-6 text-secondary" />
 			)}
@@ -134,7 +138,7 @@ export const FileUpload = ({
 							event.stopPropagation();
 							handleClear();
 						}}
-						aria-label="Remove selected file"
+						aria-label={translateUI('Remove selected file')}
 					>
 						<Icon name={IconName.Close} className="h-3.5 w-3.5" />
 					</Button>
@@ -143,9 +147,9 @@ export const FileUpload = ({
 				<>
 					<p className="text-sm text-body">
 						<span className="font-semibold text-action-fill dark:text-action">
-							{label}
+							{translateUI(label)}
 						</span>{' '}
-						or drag and drop
+						<LocalizedText message={'or drag and drop'} />
 					</p>
 					{description ? <p className="text-xs text-secondary">{description}</p> : null}
 				</>

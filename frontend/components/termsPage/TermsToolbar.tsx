@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useState } from 'react';
 
 import { EditActions } from '@/components/dataPage/CatalogListParts';
@@ -58,6 +60,8 @@ const FilterDropdown = ({
 	selected: string[];
 	onChange: (values: string[]) => void;
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const [query, setQuery] = useState('');
 	const searchable = options.length > SEARCH_THRESHOLD;
 	const needle = query.trim().toLowerCase();
@@ -67,13 +71,15 @@ const FilterDropdown = ({
 			{searchable && (
 				<>
 					<div className="py-1.5 pr-4 pl-4 text-sm">
-						<span className="text-[#5a5e64] dark:text-[#b8b8c1]">Filter By</span>
+						<span className="text-[#5a5e64] dark:text-[#b8b8c1]">
+							<LocalizedText message={'Filter By'} />
+						</span>
 					</div>
 					<div className="px-2 pb-1.5">
 						<InputsSearch
 							value={query}
 							onChange={setQuery}
-							aria-label="Search filter options"
+							aria-label={translateUI('Search filter options')}
 							className="w-full"
 						/>
 					</div>
@@ -82,7 +88,9 @@ const FilterDropdown = ({
 			<div role="menu" className="max-h-64 overflow-y-auto py-1.5">
 				{shown.length === 0 ? (
 					<p className="py-1.5 pl-4 text-sm text-[#5a5e64] dark:text-[#b8b8c1]">
-						{options.length === 0 ? 'Nothing to filter by' : 'No matches'}
+						{options.length === 0
+							? translateUI('Nothing to filter by')
+							: translateUI('No matches')}
 					</p>
 				) : (
 					shown.map((option) => (
@@ -119,6 +127,8 @@ const FilterMenu = ({
 	onChange: (filters: TermFilters) => void;
 	options: TermFilterOptions;
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const [expanded, setExpanded] = useState<string | null>(null);
 	const active = hasActiveFilters(filters);
 
@@ -132,7 +142,7 @@ const FilterMenu = ({
 				<button
 					type="button"
 					onClick={toggle}
-					aria-label="Filter"
+					aria-label={translateUI('Filter')}
 					aria-haspopup="dialog"
 					aria-expanded={open}
 					className={`inline-flex items-center justify-center transition-colors ${TOOLBAR_BUTTON}`}
@@ -149,7 +159,9 @@ const FilterMenu = ({
 			{() => (
 				<div>
 					<div className="flex h-7 items-center justify-between pr-4 pl-4 text-sm">
-						<span className="text-[#5a5e64] dark:text-[#b8b8c1]">Filter By</span>
+						<span className="text-[#5a5e64] dark:text-[#b8b8c1]">
+							<LocalizedText message={'Filter By'} />
+						</span>
 						{active && (
 							<button
 								type="button"
@@ -159,7 +171,7 @@ const FilterMenu = ({
 								}}
 								className={LINK_BUTTON}
 							>
-								Reset
+								<LocalizedText message={'Reset'} />
 							</button>
 						)}
 					</div>
@@ -175,7 +187,7 @@ const FilterMenu = ({
 									onClick={() => setExpanded(isOpen ? null : group.key)}
 									className="group flex w-full items-center justify-between py-1 pr-3 pl-4 text-left text-sm text-[#4c5054] dark:text-[#f0f0f3]"
 								>
-									<span>{group.label}</span>
+									<span>{translateUI(group.label)}</span>
 									{/* "AO-IL Select" pill: 1px action-main border, 12px action-main text, a 24px arrow; fills on hover or while open. */}
 									<span
 										className={`inline-flex items-center gap-1 rounded-lg border py-px pr-1 pl-2 text-xs leading-[18px] transition-colors ${
@@ -184,7 +196,9 @@ const FilterMenu = ({
 												: 'border-[#76b900] text-[#76b900] group-hover:border-transparent group-hover:bg-[var(--color-action-fill-hover)] group-hover:text-white dark:border-[#8ad21a] dark:text-[#8ad21a] dark:group-hover:text-[#202026]'
 										}`}
 									>
-										{selected.length === 0 ? 'All' : 'Filtered'}
+										{selected.length === 0
+											? translateUI('All')
+											: translateUI('Filtered')}
 										<Icon
 											name={IconName.ChevronDown}
 											className={`h-6 w-6 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
@@ -227,14 +241,16 @@ export const TermsToolbar = ({
 	onEdit,
 	editing,
 }: TermsToolbarProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const isCard = viewMode === TermsViewMode.Card;
 	return (
 		<div className="mb-5 flex flex-wrap items-center justify-between gap-2">
 			<InputsSearch
 				value={searchQuery}
 				onChange={onSearchChange}
-				placeholder="Search Terms…"
-				aria-label="Search terms"
+				placeholder={translateUI('Search Terms…')}
+				aria-label={translateUI('Search terms')}
 				className="w-full max-w-[350px]"
 			/>
 			<div className="flex items-center gap-2">
@@ -253,7 +269,11 @@ export const TermsToolbar = ({
 					onClick={() =>
 						onViewModeChange(isCard ? TermsViewMode.Table : TermsViewMode.Card)
 					}
-					aria-label={isCard ? 'Switch to table view' : 'Switch to card view'}
+					aria-label={
+						isCard
+							? translateUI('Switch to table view')
+							: translateUI('Switch to card view')
+					}
 					className={`inline-flex items-center justify-center transition-colors ${TOOLBAR_BUTTON}`}
 				>
 					<Icon

@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useState } from 'react';
@@ -89,6 +91,8 @@ const TagAuthorCell = ({ author }: { author: TagAuthor | null | undefined }) => 
 };
 
 const TagsList = () => {
+	const { t: translateUI } = useTranslation();
+
 	const router = useRouter();
 	// This page is the only one that writes the vocabulary, and every picker in
 	// the app reads it. Each write below tells the cache so, which is what
@@ -238,7 +242,7 @@ const TagsList = () => {
 	const columns: TableColumn<Tag>[] = [
 		{
 			key: 'name',
-			header: 'Name',
+			header: <LocalizedText message={'Name'} />,
 			// A real link rather than the row's click handler alone: it keeps
 			// middle-click and "open in new tab" on the tag's name. The row stays
 			// clickable too, so the whole width still opens the tag.
@@ -257,13 +261,13 @@ const TagsList = () => {
 		},
 		{
 			key: 'created_by',
-			header: 'Created By',
+			header: <LocalizedText message={'Created By'} />,
 			width: 'w-40',
 			cell: (tag) => <TagAuthorCell author={tag.created_by_user} />,
 		},
 		{
 			key: 'created',
-			header: 'Created Date',
+			header: <LocalizedText message={'Created Date'} />,
 			width: 'w-32',
 			nowrap: true,
 			headerClassName: 'text-right',
@@ -272,7 +276,7 @@ const TagsList = () => {
 		},
 		{
 			key: 'modified_by',
-			header: 'Modified By',
+			header: <LocalizedText message={'Modified By'} />,
 			width: 'w-40',
 			// Blank rather than an author for a tag nothing has edited: there is no
 			// editor at all, which is the same thing the date column says as "Never".
@@ -283,7 +287,7 @@ const TagsList = () => {
 		},
 		{
 			key: 'modified',
-			header: 'Modified Date',
+			header: <LocalizedText message={'Modified Date'} />,
 			width: 'w-32',
 			nowrap: true,
 			headerClassName: 'text-right',
@@ -292,7 +296,7 @@ const TagsList = () => {
 		},
 		{
 			key: 'actions',
-			header: 'Actions',
+			header: <LocalizedText message={'Actions'} />,
 			width: 'w-20',
 			nowrap: true,
 			headerClassName: 'text-right',
@@ -307,12 +311,12 @@ const TagsList = () => {
 						<PopoverMenu
 							items={[
 								{
-									label: 'Rename Tag',
+									label: translateUI('Rename Tag'),
 									icon: <Icon name={IconName.Pencil} className="h-3.5 w-3.5" />,
 									onClick: () => openRenameModal(tag),
 								},
 								{
-									label: 'Delete Tag',
+									label: translateUI('Delete Tag'),
 									icon: <Icon name={IconName.Trash} className="h-3.5 w-3.5" />,
 									onClick: () => handleRequestDelete(tag),
 									danger: true,
@@ -325,7 +329,9 @@ const TagsList = () => {
 									iconOnly
 									type="button"
 									onClick={toggle}
-									aria-label={`Actions for ${tag.name}`}
+									aria-label={translateUI('Actions for {value0}', {
+										value0: tag.name,
+									})}
 								>
 									<Icon name={IconName.DotsVertical} className="h-4 w-4" />
 								</Button>
@@ -349,7 +355,9 @@ const TagsList = () => {
 			>
 				<div className="w-full space-y-5">
 					<div className="flex items-center gap-3">
-						<h1 className="text-base font-semibold text-heading">Tags</h1>
+						<h1 className="text-base font-semibold text-heading">
+							<LocalizedText message={'Tags'} />
+						</h1>
 						{tags.length > 0 || searching ? (
 							<div className="ml-auto">
 								<Button
@@ -361,7 +369,7 @@ const TagsList = () => {
 									shadow
 								>
 									<Icon name={IconName.Plus} className="h-4 w-4" />
-									Create New Tag
+									<LocalizedText message={'Create New Tag'} />
 								</Button>
 							</div>
 						) : null}
@@ -377,8 +385,8 @@ const TagsList = () => {
 						<InputsSearch
 							value={query}
 							onChange={setQuery}
-							placeholder="Search Tags…"
-							aria-label="Search tags"
+							placeholder={translateUI('Search Tags…')}
+							aria-label={translateUI('Search tags')}
 							className="w-full"
 						/>
 					) : null}
@@ -390,7 +398,11 @@ const TagsList = () => {
 					) : null}
 
 					{loading ? (
-						<div className="py-2" role="status" aria-label="Loading tags">
+						<div
+							className="py-2"
+							role="status"
+							aria-label={translateUI('Loading tags')}
+						>
 							<SkeletonRows rows={4} />
 						</div>
 					) : tags.length > 0 ? (
@@ -412,17 +424,23 @@ const TagsList = () => {
 						<EmptyState
 							variant={EmptyStateVariant.Inline}
 							icon={IconName.Tag}
-							title={searching ? 'No Tags Match Your Search' : 'No Tags Yet'}
+							title={
+								searching
+									? translateUI('No Tags Match Your Search')
+									: translateUI('No Tags Yet')
+							}
 							description={
 								searching
 									? undefined
-									: 'Tags label catalog items so they can be found and governed together.'
+									: translateUI(
+											'Tags label catalog items so they can be found and governed together.',
+										)
 							}
 							action={
 								searching
 									? undefined
 									: {
-											label: 'Create New Tag',
+											label: translateUI('Create New Tag'),
 											icon: IconName.Plus,
 											onClick: openCreateModal,
 										}
@@ -436,7 +454,7 @@ const TagsList = () => {
 			<ModalCreateNewItem
 				open={dialog !== null}
 				onClose={closeDialog}
-				title={renaming == null ? 'Create New Tag' : 'Rename Tag'}
+				title={renaming == null ? translateUI('Create New Tag') : translateUI('Rename Tag')}
 				submitLabel={renaming == null ? 'Create' : 'Save'}
 				canSubmit={canSubmit}
 				onSubmit={handleSubmit}
@@ -448,9 +466,9 @@ const TagsList = () => {
 						className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-heading"
 					>
 						<Icon name={IconName.Tag} className="h-6 w-6 text-secondary" />
-						Tag Name
+						<LocalizedText message={'Tag Name'} />
 						<span className="font-normal text-secondary">
-							(Max. {MAX_TAG_NAME_LENGTH})
+							<LocalizedText message={'(Max.'} /> {MAX_TAG_NAME_LENGTH})
 						</span>
 					</label>
 					<input
@@ -465,7 +483,7 @@ const TagsList = () => {
 							// makes it stale rather than helpful.
 							setSubmitError(null);
 						}}
-						placeholder="Type Tag Name"
+						placeholder={translateUI('Type Tag Name')}
 						className={`w-full rounded-lg border bg-surface-default px-3 py-2 text-sm text-body outline-none transition-colors placeholder:text-secondary dark:bg-zinc-900 ${submitError == null ? 'border-zinc-200 focus:border-action focus:ring-2 focus:ring-action/30 dark:border-zinc-700' : 'border-error focus:border-error focus:ring-2 focus:ring-error/30 dark:border-error dark:focus:border-error dark:focus:ring-error/30'}`}
 					/>
 				</div>
@@ -483,11 +501,14 @@ const TagsList = () => {
 
 			<ConfirmModal
 				open={confirmDeleteTag !== null}
-				title="Delete Tag"
+				title={translateUI('Delete Tag')}
 				message={
 					confirmDeleteTag == null
 						? ''
-						: `Are you sure you want to delete "${confirmDeleteTag.name}"? This action cannot be undone.`
+						: translateUI(
+								'Are you sure you want to delete "{value0}"? This action cannot be undone.',
+								{ value0: confirmDeleteTag.name },
+							)
 				}
 				onConfirm={handleConfirmDelete}
 				onCancel={handleCancelDelete}
@@ -499,16 +520,21 @@ const TagsList = () => {
 };
 
 /** The panel while the boundary above resolves, so the Suspense fallback matches. */
-export const TagsSettingsSkeleton = () => (
-	<main className={TAGS_PANEL_CLASSNAME}>
-		<div className={`w-full space-y-5 ${TAGS_PANEL_PADDING}`}>
-			<h1 className="text-base font-semibold text-heading">Tags</h1>
-			<div className="py-2" role="status" aria-label="Loading tags">
-				<SkeletonRows rows={4} />
+export const TagsSettingsSkeleton = () => {
+	const { t: translateUI } = useTranslation();
+	return (
+		<main className={TAGS_PANEL_CLASSNAME}>
+			<div className={`w-full space-y-5 ${TAGS_PANEL_PADDING}`}>
+				<h1 className="text-base font-semibold text-heading">
+					<LocalizedText message={'Tags'} />
+				</h1>
+				<div className="py-2" role="status" aria-label={translateUI('Loading tags')}>
+					<SkeletonRows rows={4} />
+				</div>
 			</div>
-		</div>
-	</main>
-);
+		</main>
+	);
+};
 
 /**
  * The Tags settings screen: the list, or one tag named by `?focus=`.

@@ -4,6 +4,8 @@
 
 'use client';
 
+import { LocalizedText } from '@/common/LocalizedText';
+import { useTranslation } from '@/contexts/LocaleContext';
 import { useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -70,10 +72,13 @@ const bulkActionLabel = (allSelected: boolean): string =>
 	allSelected ? 'Deselect All' : 'Select All';
 
 /** What the closed select field says about a selection. */
-const selectionSummary = (selected: string[] | null): string => {
-	if (selected === null) return 'All';
-	if (selected.length === 0) return 'None';
-	return `Selected (${selected.length})`;
+const selectionSummary = (
+	selected: string[] | null,
+	t: ReturnType<typeof useTranslation>['t'],
+): string => {
+	if (selected === null) return t('All');
+	if (selected.length === 0) return t('None');
+	return t('Selected ({value0})', { value0: selected.length });
 };
 
 /**
@@ -138,6 +143,8 @@ const ObjectsFilter = ({
 	onChange: (selected: SearchObjectType[] | null) => void;
 	types: readonly SearchObjectType[];
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const effective = selected ?? types;
 	const allSelected = selected === null;
 
@@ -162,9 +169,9 @@ const ObjectsFilter = ({
 					theme={SelectButtonTheme.SelectField}
 					onClick={toggle}
 					aria-expanded={open}
-					aria-label="Filter by object type"
+					aria-label={translateUI('Filter by object type')}
 				>
-					<span className="truncate">{selectionSummary(selected)}</span>
+					<span className="truncate">{selectionSummary(selected, translateUI)}</span>
 					<Icon
 						name={IconName.ChevronRight}
 						className="h-4 w-4 shrink-0 rotate-90 text-secondary"
@@ -175,14 +182,16 @@ const ObjectsFilter = ({
 			{() => (
 				<div className="flex flex-col">
 					<div className="flex items-center justify-between gap-2 px-2 py-1">
-						<span className="text-xs font-semibold text-secondary">Filter By</span>
+						<span className="text-xs font-semibold text-secondary">
+							<LocalizedText message={'Filter By'} />
+						</span>
 						<Button
 							theme={ButtonTheme.Minimal}
 							size={Size.SMALL}
 							type="button"
 							onClick={() => onChange(allSelected ? [] : null)}
 						>
-							{bulkActionLabel(allSelected)}
+							{translateUI(bulkActionLabel(allSelected))}
 						</Button>
 					</div>
 					{types.map((type) => {
@@ -202,7 +211,9 @@ const ObjectsFilter = ({
 									name={SEARCH_TYPE_ICON[type]}
 									className="h-4 w-4 shrink-0 text-secondary"
 								/>
-								<span className="truncate">{SEARCH_TYPE_TAB_LABEL[type]}</span>
+								<span className="truncate">
+									{translateUI(SEARCH_TYPE_TAB_LABEL[type])}
+								</span>
 							</label>
 						);
 					})}
@@ -254,6 +265,8 @@ const TagsFilter = ({
 	selected: string[] | null;
 	onChange: (selected: string[] | null) => void;
 }) => {
+	const { t: translateUI } = useTranslation();
+
 	const [search, setSearch] = useState('');
 	// The vocabulary the rest of the app already holds — the layout prefetches
 	// it, so this panel usually opens on the tags rather than on "Loading".
@@ -301,7 +314,7 @@ const TagsFilter = ({
 	// Named by count rather than by name: tag names run to 25 characters and
 	// the field is one column of a narrow panel, so a single name would be
 	// truncated to nothing recognisable and two would not fit at all.
-	const summary = selectionSummary(selected);
+	const summary = selectionSummary(selected, translateUI);
 
 	return (
 		<Popover
@@ -313,7 +326,7 @@ const TagsFilter = ({
 					theme={SelectButtonTheme.SelectField}
 					onClick={togglePanel}
 					aria-expanded={open}
-					aria-label="Filter by tag"
+					aria-label={translateUI('Filter by tag')}
 				>
 					<span className="truncate">{summary}</span>
 					<Icon
@@ -326,7 +339,9 @@ const TagsFilter = ({
 			{() => (
 				<div className="flex flex-col">
 					<div className="flex items-center justify-between gap-2 px-2 py-1">
-						<span className="text-xs font-semibold text-secondary">Filter By</span>
+						<span className="text-xs font-semibold text-secondary">
+							<LocalizedText message={'Filter By'} />
+						</span>
 						<Button
 							theme={ButtonTheme.Minimal}
 							size={Size.SMALL}
@@ -334,22 +349,22 @@ const TagsFilter = ({
 							onClick={() => onChange(allSelected ? [] : null)}
 							disabled={!ready}
 						>
-							{bulkActionLabel(allSelected)}
+							{translateUI(bulkActionLabel(allSelected))}
 						</Button>
 					</div>
 					<div className="px-1 pb-1">
 						<InputsSearch
 							value={search}
 							onChange={setSearch}
-							placeholder="Search tags…"
-							aria-label="Search tags"
+							placeholder={translateUI('Search tags…')}
+							aria-label={translateUI('Search tags')}
 							className="w-full"
 						/>
 					</div>
 					<div className="max-h-56 overflow-y-auto [scrollbar-gutter:stable]">
 						{untaggedMatches && (
 							<TagOption
-								label="(Blanks)"
+								label={translateUI('(Blanks)')}
 								checked={effective.includes(UNTAGGED_TAG_FILTER)}
 								onToggle={() => toggle(UNTAGGED_TAG_FILTER)}
 							/>
@@ -390,6 +405,8 @@ export const DiscoveryFiltersPanel = ({
 	onReset,
 	hiddenTypes = [],
 }: DiscoveryFiltersPanelProps) => {
+	const { t: translateUI } = useTranslation();
+
 	const changedCount = changedDiscoveryFilterCount(filters);
 	const types = SEARCH_TYPE_TAB_ORDER.filter((type) => !hiddenTypes.includes(type));
 
@@ -397,7 +414,9 @@ export const DiscoveryFiltersPanel = ({
 		<div className="flex h-full min-h-0 flex-col">
 			<div className="flex shrink-0 items-center justify-between gap-2 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
 				<span className="flex items-center gap-1.5">
-					<span className="text-base font-semibold text-heading">Filters</span>
+					<span className="text-base font-semibold text-heading">
+						<LocalizedText message={'Filters'} />
+					</span>
 					<Icon name={IconName.Filter} className="h-4 w-4 text-body" />
 				</span>
 				{changedCount > 0 && (
@@ -407,14 +426,15 @@ export const DiscoveryFiltersPanel = ({
 						type="button"
 						onClick={onReset}
 					>
-						Reset All ({changedCount})
+						<LocalizedText message={'Reset All ('} />
+						{changedCount})
 					</Button>
 				)}
 			</div>
 			<div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto py-3">
 				<FilterRow
 					icon={IconName.Exploration}
-					title="Objects"
+					title={translateUI('Objects')}
 					changed={filters.objects !== null}
 				>
 					<ObjectsFilter
@@ -423,13 +443,21 @@ export const DiscoveryFiltersPanel = ({
 						types={types}
 					/>
 				</FilterRow>
-				<FilterRow icon={IconName.Tag} title="Tags" changed={filters.tags !== null}>
+				<FilterRow
+					icon={IconName.Tag}
+					title={translateUI('Tags')}
+					changed={filters.tags !== null}
+				>
 					<TagsFilter
 						selected={filters.tags}
 						onChange={(tags) => onChange({ ...filters, tags })}
 					/>
 				</FilterRow>
-				<FilterRow icon={IconName.Table} title="Data" changed={filters.data !== null}>
+				<FilterRow
+					icon={IconName.Table}
+					title={translateUI('Data')}
+					changed={filters.data !== null}
+				>
 					<DataFilter
 						selected={filters.data}
 						onChange={(data) => onChange({ ...filters, data })}
@@ -437,13 +465,13 @@ export const DiscoveryFiltersPanel = ({
 				</FilterRow>
 				<FilterRow
 					icon={IconName.Pencil}
-					title="Search In Description"
+					title={translateUI('Search In Description')}
 					changed={filters.description !== DEFAULT_DISCOVERY_FILTERS.description}
 				>
 					<Toggle
 						checked={filters.description}
 						onChange={(description) => onChange({ ...filters, description })}
-						aria-label="Search in description"
+						aria-label={translateUI('Search in description')}
 					/>
 				</FilterRow>
 			</div>
