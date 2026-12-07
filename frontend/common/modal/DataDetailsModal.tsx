@@ -142,13 +142,13 @@ export const DataDetailsModal = ({ target, type, onClose }: DataDetailsModalProp
 						href={catalogPathFromFocusId(
 							`${target.databaseId}|${target.schemaId}|${target.id}|${row.id}`,
 						)}
-						className="flex h-6 w-6 items-center justify-center rounded text-secondary transition-colors hover:bg-zinc-100 hover:text-action dark:hover:bg-zinc-700"
+						className="flex h-6 w-6 items-center justify-center rounded text-secondary transition-colors hover:bg-zinc-100 hover:text-action-text dark:hover:bg-zinc-700"
 						aria-label={translateUI('Open {value0} in Data', {
 							value0: row.column_name,
 						})}
 						title={translateUI('Open {value0} in Data', { value0: row.column_name })}
 					>
-						<Icon name={IconName.ExternalLink} className="h-3.5 w-3.5" />
+						<Icon name={IconName.ExternalLink} className="h-6 w-6" />
 					</NextLink>
 				) : null,
 		},
@@ -175,11 +175,11 @@ export const DataDetailsModal = ({ target, type, onClose }: DataDetailsModalProp
 			cell: (row) => (
 				<NextLink
 					href={`/terms?focus=${encodeURIComponent(row.id)}`}
-					className="flex h-6 w-6 items-center justify-center rounded text-secondary transition-colors hover:bg-zinc-100 hover:text-action dark:hover:bg-zinc-700"
+					className="flex h-6 w-6 items-center justify-center rounded text-secondary transition-colors hover:bg-zinc-100 hover:text-action-text dark:hover:bg-zinc-700"
 					aria-label={translateUI('Open {value0} term', { value0: row.name })}
 					title={translateUI('Open {value0} term', { value0: row.name })}
 				>
-					<Icon name={IconName.ExternalLink} className="h-3.5 w-3.5" />
+					<Icon name={IconName.ExternalLink} className="h-6 w-6" />
 				</NextLink>
 			),
 		},
@@ -257,7 +257,7 @@ export const DataDetailsModal = ({ target, type, onClose }: DataDetailsModalProp
 									? IconName.Terms
 									: IconName.Link
 						}
-						className="h-5 w-5 shrink-0 text-body"
+						className="h-6 w-6 shrink-0 text-body"
 					/>
 					<Text as="h2" variant={TextVariant.Heading}>
 						{target?.name} ({title})
@@ -271,7 +271,7 @@ export const DataDetailsModal = ({ target, type, onClose }: DataDetailsModalProp
 					onClick={onClose}
 					aria-label={translateUI('Close {value0}', { value0: title })}
 				>
-					<Icon name={IconName.Close} className="h-4 w-4" />
+					<Icon name={IconName.Close} className="h-6 w-6" />
 				</Button>
 			</header>
 			<div className="max-h-[70dvh] overflow-y-auto p-5">

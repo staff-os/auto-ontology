@@ -6,7 +6,7 @@
 
 import { LocalizedText } from '@/common/LocalizedText';
 import { useTranslation } from '@/contexts/LocaleContext';
-import type { ChangeEvent } from 'react';
+import { Checkbox } from '@/common/Checkbox';
 
 import { EmptyState } from '@/common/EmptyState';
 import { IconName } from '@/common/icons';
@@ -39,15 +39,13 @@ export const ConnectionSelectDataStep = ({
 		);
 	}
 
-	const toggle =
-		(name: string) =>
-		({ target }: ChangeEvent<HTMLInputElement>) => {
-			if (target.checked) {
-				onSelectionChange([...selectedDatabases, name]);
-			} else {
-				onSelectionChange(selectedDatabases.filter((d) => d !== name));
-			}
-		};
+	const toggle = (name: string, checked: boolean) => {
+		if (checked) {
+			onSelectionChange([...selectedDatabases, name]);
+		} else {
+			onSelectionChange(selectedDatabases.filter((d) => d !== name));
+		}
+	};
 
 	return (
 		<div className="flex flex-col gap-2 p-2">
@@ -58,11 +56,10 @@ export const ConnectionSelectDataStep = ({
 				{availableDatabases.map((name) => (
 					<li key={name}>
 						<label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 hover:bg-zinc-50 dark:hover:bg-zinc-800/80">
-							<input
-								type="checkbox"
+							<Checkbox
 								checked={selectedDatabases.includes(name)}
-								onChange={toggle(name)}
-								className="h-4 w-4 rounded border-zinc-200 text-action focus:ring-action/30"
+								onChange={(checked) => toggle(name, checked)}
+								aria-label={name}
 							/>
 							<span className="text-sm text-heading">{name}</span>
 						</label>

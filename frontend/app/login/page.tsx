@@ -6,6 +6,7 @@
 
 import { LocalizedText } from '@/common/LocalizedText';
 import { useTranslation } from '@/contexts/LocaleContext';
+import { TextInput } from '@/common/Input';
 import { Suspense, useEffect, useState } from 'react';
 import { LanguageSwitcher } from '@/common/LanguageSwitcher';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -17,9 +18,6 @@ import { authApi, type SsoProvider } from '@/api/auth';
 import { useSession } from '@/auth/auth-client';
 import { resumeAuthorizeFromApp } from '@/auth/oauth-loopback';
 import { SkeletonVariant } from '@/enums/skeleton';
-
-const inputClass =
-	'w-full rounded-md border border-zinc-200 bg-surface-default px-3 py-2 text-sm text-body outline-none transition-colors placeholder:text-secondary focus:border-action focus:ring-2 focus:ring-action/30 dark:border-zinc-700 dark:bg-zinc-900';
 
 const LoginLoading = () => {
 	const { t: translateUI } = useTranslation();
@@ -172,14 +170,13 @@ const LoginForm = () => {
 				>
 					<LocalizedText message={'Email'} />
 				</label>
-				<input
+				<TextInput
 					id="email"
 					type="email"
 					autoComplete="email"
 					required
 					value={email}
 					onChange={(event) => setEmail(event.target.value)}
-					className={inputClass}
 				/>
 			</div>
 			<div className="flex flex-col gap-1.5">
@@ -189,14 +186,13 @@ const LoginForm = () => {
 				>
 					<LocalizedText message={'Password'} />
 				</label>
-				<input
+				<TextInput
 					id="password"
 					type="password"
 					autoComplete="current-password"
 					required
 					value={password}
 					onChange={(event) => setPassword(event.target.value)}
-					className={inputClass}
 				/>
 			</div>
 

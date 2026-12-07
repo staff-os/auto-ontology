@@ -6,6 +6,7 @@
 
 import { LocalizedText } from '@/common/LocalizedText';
 import { useTranslation } from '@/contexts/LocaleContext';
+import { Checkbox } from '@/common/Checkbox';
 import { Button } from '@/common/Button';
 import { Size, ButtonTheme } from '@/enums/button';
 import { Icon, IconName } from '@/common/icons';
@@ -41,7 +42,7 @@ export const ConnectionInfoCard = ({
 			: [
 					{
 						label: translateUI('Edit'),
-						icon: <Icon name={IconName.Pencil} className="h-3.5 w-3.5" />,
+						icon: <Icon name={IconName.Pencil} className="h-6 w-6" />,
 						onClick: () => onEdit(connection),
 					},
 				]),
@@ -50,7 +51,7 @@ export const ConnectionInfoCard = ({
 			: [
 					{
 						label: translateUI('Remove'),
-						icon: <Icon name={IconName.Trash} className="h-3.5 w-3.5" />,
+						icon: <Icon name={IconName.Trash} className="h-6 w-6" />,
 						onClick: () => onDelete(connection.database_name),
 						danger: true,
 					},
@@ -67,7 +68,7 @@ export const ConnectionInfoCard = ({
 		<article className="flex h-fit flex-col rounded-lg border border-zinc-200/90 bg-surface-default shadow-sm dark:border-zinc-700/90 dark:bg-zinc-950">
 			<header className="flex w-full items-center justify-between gap-2 px-4 py-5">
 				<div className="flex min-w-0 items-center gap-1">
-					<Icon name={IconName.Database} className="h-5 w-5 shrink-0 text-body" />
+					<Icon name={IconName.Database} className="h-6 w-6 shrink-0 text-body" />
 					<Text
 						as="h3"
 						text={connection.database_name}
@@ -76,7 +77,7 @@ export const ConnectionInfoCard = ({
 				</div>
 				<div className="relative shrink-0">
 					{menuDisabled ? (
-						<Icon name={IconName.DotsVertical} className="h-4 w-4 text-disabled" />
+						<Icon name={IconName.DotsVertical} className="h-6 w-6 text-disabled" />
 					) : (
 						<PopoverMenu
 							className="relative"
@@ -92,7 +93,7 @@ export const ConnectionInfoCard = ({
 										value0: connection.database_name,
 									})}
 								>
-									<Icon name={IconName.DotsVertical} className="h-4 w-4" />
+									<Icon name={IconName.DotsVertical} className="h-6 w-6" />
 								</Button>
 							)}
 						/>
@@ -102,15 +103,14 @@ export const ConnectionInfoCard = ({
 			{showSsoFederation && (
 				<div className="border-t border-zinc-200/90 px-4 py-3 dark:border-zinc-700/90">
 					<label className="flex cursor-pointer items-start gap-2">
-						<input
-							type="checkbox"
+						<Checkbox
 							checked={ssoFederationOn}
 							disabled={disabled || ssoFederationPending}
-							onChange={({ target }) =>
-								onSsoFederationChange(connection.database_name, target.checked)
+							onChange={(checked) =>
+								onSsoFederationChange(connection.database_name, checked)
 							}
 							data-testid={`sso-federation-${connection.database_name}`}
-							className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-zinc-200 accent-action disabled:cursor-default dark:border-zinc-700"
+							aria-label="SSO federation"
 						/>
 						<span className="min-w-0">
 							<span className="block text-xs font-semibold text-heading">

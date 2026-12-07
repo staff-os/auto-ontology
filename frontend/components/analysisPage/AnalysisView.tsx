@@ -6,6 +6,7 @@
 
 import { LocalizedText } from '@/common/LocalizedText';
 import { useTranslation } from '@/contexts/LocaleContext';
+import { TextInput, Textarea } from '@/common/Input';
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
@@ -43,9 +44,6 @@ type AnalysisItem = {
 	description: string;
 	code: string;
 };
-
-const FIELD_INPUT_CLASSNAME =
-	'w-full rounded-lg border border-zinc-200 bg-surface-default px-3 py-2 text-sm text-body outline-none transition-colors placeholder:text-secondary focus:border-action focus:ring-2 focus:ring-action/30 dark:border-zinc-700 dark:bg-zinc-900';
 
 const FIELD_LABEL_CLASSNAME = 'mb-1.5 block text-sm font-semibold text-heading';
 
@@ -365,7 +363,7 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 	return (
 		<div className="flex h-full w-full flex-col bg-surface-default dark:bg-[#0b0b0d]">
 			<header className="flex items-center gap-3 border-b border-zinc-200 px-6 py-4 dark:border-zinc-800">
-				<Icon name={IconName.ChartBar} className="h-5 w-5 text-body" />
+				<Icon name={IconName.ChartBar} className="h-6 w-6 text-body" />
 				<h1 className="text-xl font-semibold text-heading">
 					{isPql ? translateUI('PQL Analyses') : translateUI('Custom Analyses')}
 				</h1>
@@ -395,7 +393,7 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 						iconPosition="left"
 						shadow
 					>
-						<Icon name={IconName.Plus} className="h-4 w-4" />
+						<Icon name={IconName.Plus} className="h-6 w-6" />
 						<LocalizedText message={'Create New'} /> {MODE_LABEL[mode]}{' '}
 						<LocalizedText message={'Analysis'} />
 					</Button>
@@ -493,7 +491,7 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 									<div className="flex min-w-0 flex-1 items-center gap-2">
 										<Icon
 											name={IconName.ChartBar}
-											className="h-4 w-4 shrink-0 text-body"
+											className="h-6 w-6 shrink-0 text-body"
 										/>
 										<Text
 											as="h2"
@@ -510,7 +508,7 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 												icon: (
 													<Icon
 														name={IconName.Pencil}
-														className="h-3.5 w-3.5"
+														className="h-6 w-6"
 													/>
 												),
 												onClick: () => openEditModal(a),
@@ -520,7 +518,7 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 												icon: (
 													<Icon
 														name={IconName.Trash}
-														className="h-3.5 w-3.5"
+														className="h-6 w-6"
 													/>
 												),
 												onClick: () => openDeleteModal(a),
@@ -540,7 +538,7 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 											>
 												<Icon
 													name={IconName.DotsVertical}
-													className="h-4 w-4"
+													className="h-6 w-6"
 												/>
 											</Button>
 										)}
@@ -600,14 +598,13 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 					<label className={FIELD_LABEL_CLASSNAME}>
 						<LocalizedText message={'Name'} />
 					</label>
-					<input
+					<TextInput
 						type="text"
 						value={name}
 						onChange={(e) => setName(e.target.value)}
 						placeholder={translateUI('{value0} Analysis Name', {
 							value0: translateUI(MODE_LABEL[mode]),
 						})}
-						className={FIELD_INPUT_CLASSNAME}
 					/>
 				</div>
 
@@ -615,12 +612,11 @@ export const AnalysisView = ({ customAnalysisEnabled, pqlAnalysisEnabled }: Anal
 					<label className={FIELD_LABEL_CLASSNAME}>
 						<LocalizedText message={'Description'} />
 					</label>
-					<textarea
+					<Textarea
 						value={description}
 						onChange={(e) => setDescription(e.target.value)}
 						placeholder={translateUI('Add Short Description')}
 						rows={3}
-						className={`resize-y ${FIELD_INPUT_CLASSNAME}`}
 					/>
 				</div>
 

@@ -6,6 +6,9 @@
 
 import { LocalizedText } from '@/common/LocalizedText';
 import { useTranslation } from '@/contexts/LocaleContext';
+import { Textarea } from '@/common/Input';
+import { Button } from '@/common/Button';
+import { ButtonTheme } from '@/enums/button';
 import {
 	createContext,
 	useCallback,
@@ -151,7 +154,7 @@ const TableCard = ({ href, table, owners, blockNavigation = false }: TableCardPr
 						name={IconName.Table}
 						className="h-6 w-6 shrink-0 text-[#171b20] dark:text-white"
 					/>
-					<span className="truncate text-xl leading-5 font-semibold text-[#171b20] dark:text-white">
+					<span className="truncate text-xl leading-7 font-semibold text-[#171b20] dark:text-white">
 						{table.name}
 					</span>
 					<CertificationBadge
@@ -207,7 +210,7 @@ const TableEditCard = ({ table, owners, draft, onChange, disabled }: TableEditCa
 						name={IconName.Table}
 						className="h-6 w-6 shrink-0 text-[#171b20] dark:text-white"
 					/>
-					<span className="truncate text-xl leading-5 font-semibold text-[#171b20] dark:text-white">
+					<span className="truncate text-xl leading-7 font-semibold text-[#171b20] dark:text-white">
 						{table.name}
 					</span>
 					<CertificationBadge status={certificationOf(table)} iconOnly decorative />
@@ -241,14 +244,13 @@ const TableEditCard = ({ table, owners, draft, onChange, disabled }: TableEditCa
 			</div>
 			{/* "Background/Text Edit" with a dashed "Text/Text Edit" border, as in the design. */}
 			<div className="rounded-lg border border-dashed border-[var(--color-text-edit)] bg-[var(--color-surface-text-edit)] px-2 py-1">
-				<textarea
+				<Textarea
 					value={description}
 					readOnly={disabled}
 					onChange={(event) => onChange({ description: event.target.value })}
 					rows={Math.max(1, description.split('\n').length)}
 					placeholder={translateUI('Add a description')}
 					aria-label={translateUI('Description of {value0}', { value0: table.name })}
-					className="block w-full resize-none bg-transparent text-sm text-[#2b3036] outline-none placeholder:text-[#5a5e64] dark:text-[#f0f0f3] dark:placeholder:text-[#b8b8c1]"
 				/>
 			</div>
 			<div className="flex items-center gap-2">
@@ -529,6 +531,7 @@ export const SchemaTables = ({
 				<CatalogToolbar
 					query={query}
 					onQueryChange={setQuery}
+					searchPlaceholder={translateUI('Search Tables…')}
 					searchLabel={translateUI('Search tables in {value0}', {
 						value0: schema.schema_name,
 					})}
@@ -563,13 +566,9 @@ export const SchemaTables = ({
 						<p>
 							<LocalizedText message={"Couldn't load tables."} />
 						</p>
-						<button
-							type="button"
-							onClick={retry}
-							className="inline-flex h-9 items-center rounded-lg border border-[#76b900] px-4 text-[#76b900] transition-colors hover:border-transparent hover:bg-[var(--color-action-fill-hover)] hover:text-white dark:border-[#8ad21a] dark:text-[#8ad21a] dark:hover:bg-[var(--color-action-fill-hover)] dark:hover:text-[#202026]"
-						>
+						<Button theme={ButtonTheme.Outline} onClick={retry}>
 							<LocalizedText message={'Retry'} />
-						</button>
+						</Button>
 					</div>
 				) : visible.length === 0 ? (
 					<NoResults className="flex-1" />

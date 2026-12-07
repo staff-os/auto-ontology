@@ -4,12 +4,13 @@
 
 'use client';
 
-import { LocalizedText } from '@/common/LocalizedText';
 import { useTranslation } from '@/contexts/LocaleContext';
 import { useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { Button } from '@/common/Button';
 import { Icon, IconName } from '@/common/icons';
 import { Spinner } from '@/common/Spinner';
+import { Text } from '@/common/Text';
+import { TextVariant } from '@/enums/text';
 import { ButtonTheme, Size } from '@/enums/button';
 
 export type FileUploadProps = {
@@ -96,35 +97,22 @@ export const FileUpload = ({
 
 	return (
 		<div
-			role="button"
-			tabIndex={disabled ? -1 : 0}
-			onClick={handleBrowseClick}
-			onKeyDown={(event) => {
-				if (event.key !== 'Enter' && event.key !== ' ') return;
-				event.preventDefault();
-				handleBrowseClick();
-			}}
 			onDragOver={handleDragOver}
 			onDragLeave={handleDragLeave}
 			onDrop={handleDrop}
 			aria-disabled={disabled || undefined}
 			aria-busy={uploading || undefined}
-			aria-label={ariaLabel}
-			className={`flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-4 py-8 text-center transition-colors focus-visible:ring-2 focus-visible:ring-action/40 focus-visible:outline-none ${
+			className={`flex min-h-[200px] flex-col items-center justify-center gap-2.5 rounded-lg border border-dashed px-3 py-5 text-center transition-colors focus-visible:ring-2 focus-visible:ring-action/40 focus-visible:outline-none ${
 				disabled
-					? `cursor-default border-zinc-200 dark:border-zinc-800 ${uploading ? '' : 'opacity-60'}`
-					: `cursor-pointer ${
+					? `cursor-default border-text-edit bg-surface-text-edit ${uploading ? '' : 'opacity-60'}`
+					: `${
 							isDragOver
 								? 'border-action bg-action-light-hover'
-								: 'border-zinc-200 hover:border-secondary dark:border-zinc-700 dark:hover:border-secondary'
+								: 'border-text-edit bg-surface-text-edit hover:border-link'
 						}`
 			} ${className}`}
 		>
-			{uploading ? (
-				<Spinner aria-label={translateUI('Uploading')} />
-			) : (
-				<Icon name={IconName.Upload} className="h-6 w-6 text-secondary" />
-			)}
+			{uploading ? <Spinner aria-label={translateUI('Uploading')} /> : null}
 			{value ? (
 				<div className="flex items-center gap-2">
 					<span className="text-sm font-semibold text-heading">{value.name}</span>
@@ -140,18 +128,32 @@ export const FileUpload = ({
 						}}
 						aria-label={translateUI('Remove selected file')}
 					>
-						<Icon name={IconName.Close} className="h-3.5 w-3.5" />
+						<Icon name={IconName.Close} className="h-6 w-6" />
 					</Button>
 				</div>
 			) : (
 				<>
-					<p className="text-sm text-body">
-						<span className="font-semibold text-action-fill dark:text-action">
+					<div className="text-sm text-body">
+						<Text as="p" variant={TextVariant.Strong} text={translateUI('Drag and drop')} />
+						<Text as="p" variant={TextVariant.Body} text={translateUI('-or-')} />
+					</div>
+					{uploading ? null : (
+						<Button
+							theme={ButtonTheme.HyperlinkOutline}
+							size={Size.REGULAR}
+							type="button"
+							iconPosition="left"
+							disabled={disabled}
+							onClick={handleBrowseClick}
+							aria-label={translateUI(ariaLabel)}
+						>
+							<Icon name={IconName.Upload} className="h-6 w-6" />
 							{translateUI(label)}
-						</span>{' '}
-						<LocalizedText message={'or drag and drop'} />
-					</p>
-					{description ? <p className="text-xs text-secondary">{description}</p> : null}
+						</Button>
+					)}
+					{description ? (
+						<Text as="p" variant={TextVariant.Note} text={description} />
+					) : null}
 				</>
 			)}
 			<input

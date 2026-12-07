@@ -30,7 +30,7 @@ export const ViewToggle = ({ layer, onToggle }: ViewToggleProps) => {
 			iconPosition="left"
 			shadow
 		>
-			<Icon name={isSemantic ? IconName.Database : IconName.Terms} className="h-4 w-4" />
+			<Icon name={isSemantic ? IconName.Database : IconName.Terms} className="h-6 w-6" />
 			<LocalizedText message={'Switch to'} />{' '}
 			{isSemantic ? translateUI('Data Objects') : translateUI('Semantic Objects')}
 		</Button>

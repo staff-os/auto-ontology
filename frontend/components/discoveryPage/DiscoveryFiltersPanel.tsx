@@ -10,11 +10,7 @@ import { useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 import { Button, SelectButton } from '@/common/Button';
-import {
-	SEARCH_TYPE_ICON,
-	SEARCH_TYPE_TAB_LABEL,
-	SEARCH_TYPE_TAB_ORDER,
-} from '@/common/globalSearchMeta';
+import { SEARCH_TYPE_TAB_LABEL, SEARCH_TYPE_TAB_ORDER } from '@/common/globalSearchMeta';
 import { Icon, IconName } from '@/common/icons';
 import { Popover } from '@/common/Popover';
 import { InputsSearch } from '@/common/InputsSearch';
@@ -23,7 +19,7 @@ import { DEFAULT_DISCOVERY_FILTERS } from '@/constants/discovery';
 import { UNTAGGED_TAG_FILTER } from '@/constants/search';
 import { ButtonTheme, SelectButtonTheme, Size } from '@/enums/button';
 import { PopoverAlign } from '@/enums/popover';
-import type { SearchObjectType } from '@/enums/search';
+import { SearchObjectType } from '@/enums/search';
 import { tagQueries } from '@/lib/queries/tags';
 import type { DiscoveryFilters } from '@/types/discovery';
 import { DataFilter } from './DataFilter';
@@ -109,7 +105,7 @@ type FilterRowProps = {
 const FilterRow = ({ icon, title, changed, children }: FilterRowProps) => (
 	<div className="flex items-center justify-between gap-2 px-4 py-1">
 		<span className="flex min-w-0 items-center gap-1.5">
-			<Icon name={icon} className="h-4 w-4 shrink-0 text-secondary" />
+			<Icon name={icon} className="h-6 w-6 shrink-0 text-secondary" />
 			<span className="truncate text-sm text-body">{title}</span>
 			{changed && (
 				<span
@@ -121,6 +117,72 @@ const FilterRow = ({ icon, title, changed, children }: FilterRowProps) => (
 		<span className={`flex shrink-0 justify-end ${CONTROL_WIDTH}`}>{children}</span>
 	</div>
 );
+
+/**
+ * The object list's sections, in the order the design system lays them out.
+ *
+ * Only kinds the search can send are listed: the design's BI objects, queries
+ * and documents have no `SearchObjectType`, so offering them would narrow the
+ * panel without narrowing the query.
+ */
+const OBJECT_FILTER_GROUPS: { title: string; types: SearchObjectType[] }[] = [
+	{
+		title: 'All Semantic Objects',
+		types: [
+			SearchObjectType.Term,
+			SearchObjectType.Attribute,
+			SearchObjectType.SqlAttribute,
+			SearchObjectType.Analysis,
+			SearchObjectType.PqlAnalysis,
+		],
+	},
+	{
+		title: 'All Data Objects',
+		types: [
+			SearchObjectType.Db,
+			SearchObjectType.Schema,
+			SearchObjectType.Table,
+			SearchObjectType.View,
+			SearchObjectType.Column,
+		],
+	},
+	{ title: 'System', types: [SearchObjectType.Tag] },
+];
+
+const OBJECT_FILTER_ICON: Record<SearchObjectType, IconName> = {
+	[SearchObjectType.Term]: IconName.Terms,
+	[SearchObjectType.Attribute]: IconName.Attributes,
+	[SearchObjectType.SqlAttribute]: IconName.SystemQuery,
+	[SearchObjectType.Analysis]: IconName.SystemAnalysis,
+	[SearchObjectType.PqlAnalysis]: IconName.SystemMetric,
+	[SearchObjectType.Db]: IconName.Database,
+	[SearchObjectType.Schema]: IconName.Schema,
+	[SearchObjectType.Table]: IconName.Table,
+	[SearchObjectType.View]: IconName.View,
+	[SearchObjectType.Column]: IconName.Column,
+	[SearchObjectType.Tag]: IconName.Tag,
+};
+
+type ObjectOptionProps = {
+	type: SearchObjectType;
+	checked: boolean;
+	onToggle: () => void;
+};
+
+const ObjectOption = ({ type, checked, onToggle }: ObjectOptionProps) => {
+	const { t: translateUI } = useTranslation();
+
+	return (
+		<label className="flex w-full cursor-pointer items-center justify-between gap-2 py-1 pr-2 pl-3 text-sm leading-5 text-body focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-action hover:bg-zinc-100 dark:hover:bg-zinc-700">
+			<input type="checkbox" checked={checked} onChange={onToggle} className="sr-only" />
+			<span className="flex min-w-0 items-center gap-1">
+				<Icon name={OBJECT_FILTER_ICON[type]} className="h-6 w-6 shrink-0" aria-hidden />
+				<span className="truncate">{translateUI(SEARCH_TYPE_TAB_LABEL[type])}</span>
+			</span>
+			{checked && <Icon name={IconName.Checked} className="h-6 w-6 shrink-0" aria-hidden />}
+		</label>
+	);
+};
 
 /**
  * Which kinds of object a search may hit.
@@ -147,6 +209,10 @@ const ObjectsFilter = ({
 
 	const effective = selected ?? types;
 	const allSelected = selected === null;
+	const groups = OBJECT_FILTER_GROUPS.map((group) => ({
+		...group,
+		types: group.types.filter((type) => types.includes(type)),
+	})).filter((group) => group.types.length > 0);
 
 	const toggleType = (type: SearchObjectType) => {
 		const next = effective.includes(type)
@@ -163,7 +229,9 @@ const ObjectsFilter = ({
 			// stretched to it: the field is sized to the panel's column and a
 			// list of ten object names is not.
 			align={PopoverAlign.Right}
-			panelClassName="w-56 max-h-80 overflow-y-auto p-1"
+			panelClassName="max-h-[70vh] w-56 overflow-y-auto py-1.5"
+			placement="auto"
+			restoreFocus
 			trigger={({ open, toggle }) => (
 				<SelectButton
 					theme={SelectButtonTheme.SelectField}
@@ -174,15 +242,15 @@ const ObjectsFilter = ({
 					<span className="truncate">{selectionSummary(selected, translateUI)}</span>
 					<Icon
 						name={IconName.ChevronRight}
-						className="h-4 w-4 shrink-0 rotate-90 text-secondary"
+						className="h-6 w-6 shrink-0 rotate-90 text-secondary"
 					/>
 				</SelectButton>
 			)}
 		>
 			{() => (
 				<div className="flex flex-col">
-					<div className="flex items-center justify-between gap-2 px-2 py-1">
-						<span className="text-xs font-semibold text-secondary">
+					<div className="flex items-center gap-5 px-4 py-1.5 text-sm leading-5 whitespace-nowrap">
+						<span className="text-secondary">
 							<LocalizedText message={'Filter By'} />
 						</span>
 						<Button
@@ -194,29 +262,24 @@ const ObjectsFilter = ({
 							{translateUI(bulkActionLabel(allSelected))}
 						</Button>
 					</div>
-					{types.map((type) => {
-						const checked = effective.includes(type);
-						return (
-							<label
-								key={type}
-								className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-body hover:bg-zinc-100 dark:hover:bg-zinc-800"
-							>
-								<input
-									type="checkbox"
-									checked={checked}
-									onChange={() => toggleType(type)}
-									className="h-4 w-4 shrink-0 accent-action"
+					<div className="py-1.5" role="separator">
+						<div className="h-px bg-(--color-menu-divider)" />
+					</div>
+					{groups.map((group) => (
+						<div key={group.title} role="group" aria-label={translateUI(group.title)}>
+							<p className="py-1.5 pl-4 text-xs leading-[18px] text-secondary">
+								{translateUI(group.title)}
+							</p>
+							{group.types.map((type) => (
+								<ObjectOption
+									key={type}
+									type={type}
+									checked={effective.includes(type)}
+									onToggle={() => toggleType(type)}
 								/>
-								<Icon
-									name={SEARCH_TYPE_ICON[type]}
-									className="h-4 w-4 shrink-0 text-secondary"
-								/>
-								<span className="truncate">
-									{translateUI(SEARCH_TYPE_TAB_LABEL[type])}
-								</span>
-							</label>
-						);
-					})}
+							))}
+						</div>
+					))}
 				</div>
 			)}
 		</Popover>
@@ -331,7 +394,7 @@ const TagsFilter = ({
 					<span className="truncate">{summary}</span>
 					<Icon
 						name={IconName.ChevronRight}
-						className="h-4 w-4 shrink-0 rotate-90 text-secondary"
+						className="h-6 w-6 shrink-0 rotate-90 text-secondary"
 					/>
 				</SelectButton>
 			)}
@@ -417,7 +480,7 @@ export const DiscoveryFiltersPanel = ({
 					<span className="text-base font-semibold text-heading">
 						<LocalizedText message={'Filters'} />
 					</span>
-					<Icon name={IconName.Filter} className="h-4 w-4 text-body" />
+					<Icon name={IconName.Filter} className="h-6 w-6 text-body" />
 				</span>
 				{changedCount > 0 && (
 					<Button

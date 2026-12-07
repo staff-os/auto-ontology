@@ -5,9 +5,9 @@
 
 import { useTranslation } from '@/contexts/LocaleContext';
 import { type FC, useState } from 'react';
-import { ChevronLeft, ChevronRight } from '@/adapters/ui/icons';
 import { ResultChart } from './ResultChart';
 import type { ChartCarouselSpec } from './types';
+import { Icon, IconName } from '@/common/icons';
 
 /** A pageable set of related line charts (e.g. several peers' trends over time). */
 export const ResultChartCarousel: FC<{ spec: ChartCarouselSpec }> = ({ spec }) => {
@@ -35,7 +35,7 @@ export const ResultChartCarousel: FC<{ spec: ChartCarouselSpec }> = ({ spec }) =
 						title={translateUI('Previous Chart')}
 						onClick={previous}
 					>
-						<ChevronLeft className="h-4 w-4" />
+						<Icon name={IconName.ChevronLeft} className="h-6 w-6" />
 					</button>
 					<span className="result-chart-carousel-count" aria-live="polite">
 						{active + 1} / {count}
@@ -47,7 +47,7 @@ export const ResultChartCarousel: FC<{ spec: ChartCarouselSpec }> = ({ spec }) =
 						title={translateUI('Next Chart')}
 						onClick={next}
 					>
-						<ChevronRight className="h-4 w-4" />
+						<Icon name={IconName.ChevronRight} className="h-6 w-6" />
 					</button>
 				</div>
 			</div>

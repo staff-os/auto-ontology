@@ -25,7 +25,7 @@ type GlobalSearchTabsProps = {
 
 const tabClass = (selected: boolean) =>
 	selected
-		? 'inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-action px-2.5 py-1.5 text-light'
+		? 'inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-action px-2.5 py-1.5 text-on-main'
 		: 'inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-surface-default px-2.5 py-1.5 text-body shadow-sm ring-1 ring-zinc-200 hover:bg-action-light-hover hover:text-action-fill dark:bg-zinc-800 dark:ring-zinc-700 dark:hover:bg-action-light-hover';
 
 export const totalGlobalSearchCount = (counts: Record<string, number>): number =>
@@ -66,7 +66,7 @@ export const GlobalSearchTabs = ({ counts, selected, onSelect }: GlobalSearchTab
 				onClick={() => onSelect(GLOBAL_SEARCH_ALL_TAB)}
 				className={tabClass(selected === GLOBAL_SEARCH_ALL_TAB)}
 			>
-				<Icon name={IconName.Exploration} className="h-3.5 w-3.5 shrink-0" />
+				<Icon name={IconName.Exploration} className="h-6 w-6 shrink-0" />
 				<span className="text-sm font-semibold">
 					<LocalizedText message={'All'} />
 				</span>
@@ -83,7 +83,7 @@ export const GlobalSearchTabs = ({ counts, selected, onSelect }: GlobalSearchTab
 						onClick={() => onSelect(type)}
 						className={tabClass(isSelected)}
 					>
-						<Icon name={SEARCH_TYPE_ICON[type]} className="h-3.5 w-3.5 shrink-0" />
+						<Icon name={SEARCH_TYPE_ICON[type]} className="h-6 w-6 shrink-0" />
 						<span className="text-sm font-semibold">
 							{translateUI(SEARCH_TYPE_TAB_LABEL[type])}
 						</span>
